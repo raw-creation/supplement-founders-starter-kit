@@ -1,0 +1,151 @@
+{% comment %}
+  pp-feature-pair.liquid
+  Two-column statement: left side claim, right side counter-claim / explanation.
+  "We are the manufacturer. You are the customer. Nothing in between."
+{% endcomment %}
+
+<section class="pp-pair pp-section" aria-label="Statement">
+  <div class="pp-container">
+
+    {% if section.settings.eyebrow != blank or section.settings.heading != blank %}
+      <header class="pp-pair__header">
+        {% if section.settings.eyebrow != blank %}
+          <p class="pp-eyebrow">{{ section.settings.eyebrow }}</p>
+        {% endif %}
+        {% if section.settings.heading != blank %}
+          <h2 class="pp-pair__heading">{{ section.settings.heading }}</h2>
+        {% endif %}
+      </header>
+    {% endif %}
+
+    <div class="pp-pair__grid">
+      <div class="pp-pair__col pp-pair__col--a">
+        <p class="pp-eyebrow">{{ section.settings.a_eyebrow | default: 'TRADITIONAL' }}</p>
+        <p class="pp-pair__body">{{ section.settings.a_body }}</p>
+      </div>
+      <div class="pp-pair__arrow" aria-hidden="true">
+        {% render 'pp-icon', name: 'arrow-right', size: 28 %}
+      </div>
+      <div class="pp-pair__col pp-pair__col--b">
+        <p class="pp-eyebrow">{{ section.settings.b_eyebrow | default: 'PILLSANDPOWDERS' }}</p>
+        <p class="pp-pair__body pp-pair__body--emphasis">{{ section.settings.b_body }}</p>
+      </div>
+    </div>
+
+    {% if section.settings.footnote != blank %}
+      <p class="pp-pair__footnote pp-small">{{ section.settings.footnote }}</p>
+    {% endif %}
+
+  </div>
+</section>
+
+<style>
+  .pp-pair__header { display: flex; flex-direction: column; gap: var(--pp-s-3); margin-bottom: var(--pp-s-7); max-width: 680px; }
+  .pp-pair__heading {
+    font-family: var(--pp-font-heading);
+    font-weight: var(--pp-fw-semibold);
+    font-size: var(--pp-fs-h2);
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    color: var(--pp-ink);
+    margin: 0;
+    max-width: 22ch;
+  }
+
+  .pp-pair__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--pp-s-5);
+    align-items: start;
+  }
+  @media (min-width: 750px) {
+    .pp-pair__grid {
+      grid-template-columns: 1fr auto 1fr;
+      gap: var(--pp-s-7);
+      align-items: center;
+    }
+  }
+
+  .pp-pair__col { display: flex; flex-direction: column; gap: var(--pp-s-3); padding: var(--pp-s-5); border: var(--pp-border); }
+  .pp-pair__col--a { background: var(--pp-bg); }
+  .pp-pair__col--b { background: var(--pp-accent-soft); border-color: var(--pp-accent); }
+
+  .pp-pair__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--pp-accent);
+    transform: rotate(90deg);
+    min-height: 40px;
+  }
+  @media (min-width: 750px) { .pp-pair__arrow { transform: rotate(0); min-height: auto; } }
+
+  .pp-pair__body {
+    font-family: var(--pp-font-heading);
+    font-weight: var(--pp-fw-semibold);
+    font-size: clamp(18px, 2vw, 24px);
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    margin: 0;
+    color: var(--pp-ink);
+  }
+
+  .pp-pair__body--emphasis { color: var(--pp-accent-ink); }
+
+  .pp-pair .pp-pair__footnote { margin: var(--pp-s-6) 0 0 0; color: var(--pp-mute); line-height: 1.5; }
+  @media (min-width: 750px) { .pp-pair .pp-pair__footnote { margin-top: var(--pp-s-7); } }
+</style>
+
+{% schema %}
+{
+  "name": "PP Feature pair",
+  "tag": "section",
+  "class": "pp-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "a_eyebrow",
+      "label": "Left eyebrow",
+      "default": "TRADITIONAL"
+    },
+    {
+      "type": "textarea",
+      "id": "a_body",
+      "label": "Left body",
+      "default": "A brand buys from a manufacturer. Adds packaging, marketing, and retail margin. You pay for all of it."
+    },
+    {
+      "type": "text",
+      "id": "b_eyebrow",
+      "label": "Right eyebrow",
+      "default": "PILLSANDPOWDERS"
+    },
+    {
+      "type": "textarea",
+      "id": "b_body",
+      "label": "Right body",
+      "default": "We are the manufacturer. We ship directly to you. No middleman. No margin stacked on margin."
+    },
+    {
+      "type": "text",
+      "id": "footnote",
+      "label": "Footnote"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PP Feature pair"
+    }
+  ]
+}
+{% endschema %}

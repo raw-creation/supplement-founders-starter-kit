@@ -1,0 +1,145 @@
+{% comment %}
+  pp-button.liquid
+  Tek buton primitifi. Varyantlar: primary (ink), secondary (bordered), link (underline only).
+
+  Parameters:
+    label      - text (required)
+    href       - URL (if present renders as <a>, else <button>)
+    variant    - 'primary' | 'secondary' | 'link' (default: primary)
+    size       - 'sm' | 'md' | 'lg' (default: md)
+    type       - button type attr (default: button)
+    name       - optional name attr
+    disabled   - bool
+    full_width - bool
+    class      - extra class names
+
+  Usage:
+    {% render 'pp-button', label: 'Order', href: product.url %}
+    {% render 'pp-button', label: 'Add to cart', variant: 'primary', type: 'submit' %}
+{% endcomment %}
+
+{%- liquid
+  assign pp_variant = variant | default: 'primary'
+  assign pp_size = size | default: 'md'
+  assign pp_type = type | default: 'button'
+  assign pp_classes = 'pp-btn pp-btn--' | append: pp_variant | append: ' pp-btn--' | append: pp_size
+  if full_width
+    assign pp_classes = pp_classes | append: ' pp-btn--full'
+  endif
+  if class
+    assign pp_classes = pp_classes | append: ' ' | append: class
+  endif
+-%}
+
+<style>
+  .pp-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--pp-s-2);
+    font-family: var(--pp-font);
+    font-weight: var(--pp-fw-medium);
+    font-size: var(--pp-fs-button);
+    line-height: var(--pp-lh-tight);
+    letter-spacing: var(--pp-ls-button);
+    border-radius: var(--pp-radius-0);
+    cursor: pointer;
+    transition: background-color var(--pp-t-fast) var(--pp-ease),
+                color var(--pp-t-fast) var(--pp-ease),
+                border-color var(--pp-t-fast) var(--pp-ease);
+    text-decoration: none;
+    white-space: nowrap;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  .pp-btn--sm { padding: var(--pp-s-2) var(--pp-s-4); min-height: 36px; }
+  .pp-btn--md { padding: var(--pp-s-3) var(--pp-s-5); min-height: 44px; }
+  .pp-btn--lg { padding: var(--pp-s-4) var(--pp-s-6); min-height: 52px; font-size: var(--pp-fs-body); }
+
+  .pp-btn--full { display: flex; width: 100%; }
+
+  /* Increased selector specificity (class + class) beats .pp a color:inherit */
+  .pp-btn.pp-btn--primary,
+  a.pp-btn--primary,
+  button.pp-btn--primary {
+    background: var(--pp-ink);
+    color: var(--pp-bg);
+    border: 1px solid var(--pp-ink);
+  }
+  .pp-btn.pp-btn--primary:hover,
+  a.pp-btn--primary:hover,
+  button.pp-btn--primary:hover {
+    background: var(--pp-accent-ink);
+    color: var(--pp-bg);
+    border-color: var(--pp-accent-ink);
+    text-decoration: none;
+  }
+
+  .pp-btn.pp-btn--secondary,
+  a.pp-btn--secondary,
+  button.pp-btn--secondary {
+    background: transparent;
+    color: var(--pp-ink);
+    border: 1px solid var(--pp-ink);
+  }
+  .pp-btn.pp-btn--secondary:hover,
+  a.pp-btn--secondary:hover,
+  button.pp-btn--secondary:hover {
+    background: var(--pp-ink);
+    color: var(--pp-bg);
+    text-decoration: none;
+  }
+
+  .pp-btn.pp-btn--link,
+  a.pp-btn--link,
+  button.pp-btn--link {
+    padding: 0;
+    min-height: 0;
+    background: transparent;
+    border: none;
+    color: var(--pp-ink);
+    text-decoration: underline;
+    text-decoration-color: var(--pp-accent);
+    text-underline-offset: 0.25em;
+    letter-spacing: 0;
+  }
+  .pp-btn.pp-btn--link:hover,
+  a.pp-btn--link:hover,
+  button.pp-btn--link:hover {
+    color: var(--pp-ink);
+    text-decoration-color: var(--pp-ink);
+  }
+
+  /* On dark backgrounds (e.g. accent-colored section), flip primary */
+  [data-pp-bg="dark"] .pp-btn--primary,
+  [data-pp-bg="accent"] .pp-btn--primary {
+    background: var(--pp-bg);
+    color: var(--pp-ink);
+    border-color: var(--pp-bg);
+  }
+  [data-pp-bg="dark"] .pp-btn--primary:hover,
+  [data-pp-bg="accent"] .pp-btn--primary:hover {
+    background: var(--pp-accent-soft);
+    color: var(--pp-accent-ink);
+    border-color: var(--pp-accent-soft);
+  }
+
+  .pp-btn[disabled], .pp-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+</style>
+
+{%- if href -%}
+  <a href="{{ href }}" class="{{ pp_classes }}"{% if disabled %} aria-disabled="true"{% endif %}>{{ label }}</a>
+{%- else -%}
+  <button
+    type="{{ pp_type }}"
+    class="{{ pp_classes }}"
+    {%- if name %} name="{{ name }}"{% endif -%}
+    {%- if disabled %} disabled{% endif -%}
+  >
+    {{ label }}
+  </button>
+{%- endif -%}

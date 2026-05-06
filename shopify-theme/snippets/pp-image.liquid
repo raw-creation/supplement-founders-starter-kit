@@ -1,0 +1,66 @@
+{% comment %}
+  pp-image.liquid
+  Responsive, lazy-loaded image with explicit aspect, srcset, alt required.
+
+  Parameters:
+    image      - Shopify image object (required)
+    alt        - alt text (required if decorative is not true)
+    decorative - bool, if true alt="" role="presentation"
+    sizes      - sizes attr string (default '100vw')
+    widths     - array of widths for srcset (default '320,480,640,960,1280,1600,2000')
+    loading    - 'lazy' | 'eager' (default lazy)
+    fetchpriority - 'high' | 'low' | 'auto' (default auto)
+    class      - extra class
+    aspect     - 'auto' | '1/1' | '4/3' | '16/9' | custom (default auto - uses image's own ratio)
+
+  Usage:
+    {% render 'pp-image', image: product.featured_image, alt: product.title %}
+    {% render 'pp-image', image: section.settings.hero, alt: 'Norfolk workshop', loading: 'eager', fetchpriority: 'high' %}
+{% endcomment %}
+
+{%- liquid
+  if image == blank
+    echo ''
+  else
+    assign pp_widths = widths | default: '320,480,640,960,1280,1600,2000'
+    assign pp_sizes = sizes | default: '100vw'
+    assign pp_loading = loading | default: 'lazy'
+    assign pp_priority = fetchpriority | default: 'auto'
+    assign pp_aspect = aspect | default: 'auto'
+    assign pp_class = 'pp-img'
+    if class
+      assign pp_class = pp_class | append: ' ' | append: class
+    endif
+
+    if decorative
+      assign pp_alt = ''
+    else
+      assign pp_alt = alt | default: image.alt | default: ''
+    endif
+  endif
+-%}
+
+{%- if image != blank -%}
+  <img
+    src="{{ image | image_url: width: 800 }}"
+    srcset="
+      {%- assign widths_array = pp_widths | split: ',' -%}
+      {%- for w in widths_array -%}
+        {%- assign width_int = w | plus: 0 -%}
+        {%- if width_int <= image.width -%}
+          {{ image | image_url: width: width_int }} {{ width_int }}w{% unless forloop.last %},{% endunless %}
+        {%- endif -%}
+      {%- endfor -%}
+    "
+    sizes="{{ pp_sizes }}"
+    width="{{ image.width }}"
+    height="{{ image.height }}"
+    alt="{{ pp_alt | escape }}"
+    {% if decorative %}role="presentation" aria-hidden="true"{% endif %}
+    loading="{{ pp_loading }}"
+    fetchpriority="{{ pp_priority }}"
+    decoding="async"
+    class="{{ pp_class }}"
+    {% if pp_aspect != 'auto' %}style="aspect-ratio: {{ pp_aspect }}; object-fit: cover;"{% endif %}
+  >
+{%- endif -%}

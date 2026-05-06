@@ -1,0 +1,237 @@
+{% comment %}
+  pp-hero-workshop.liquid
+  Home hero. Split layout: left side text (eyebrow, H1, sub, CTAs), right side workshop image.
+  On mobile: text stacks on top, image below. Above-the-fold priority on image.
+{% endcomment %}
+
+<section class="pp-hero" aria-label="Hero">
+  <div class="pp-container pp-hero__grid">
+
+    <div class="pp-hero__text">
+      {% if section.settings.eyebrow != blank %}
+        <p class="pp-eyebrow pp-hero__eyebrow">{{ section.settings.eyebrow }}</p>
+      {% endif %}
+
+      {% if section.settings.heading != blank %}
+        <h1 class="pp-hero__heading">{{ section.settings.heading }}</h1>
+      {% endif %}
+
+      {% if section.settings.subheading != blank %}
+        <p class="pp-hero__sub">{{ section.settings.subheading }}</p>
+      {% endif %}
+
+      <div class="pp-hero__actions">
+        {% if section.settings.cta_primary_label != blank %}
+          {% render 'pp-button',
+            label: section.settings.cta_primary_label,
+            href: section.settings.cta_primary_link,
+            variant: 'primary',
+            size: 'lg'
+          %}
+        {% endif %}
+        {% if section.settings.cta_secondary_label != blank %}
+          {% render 'pp-button',
+            label: section.settings.cta_secondary_label,
+            href: section.settings.cta_secondary_link,
+            variant: 'link'
+          %}
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="pp-hero__media">
+      {%- if section.settings.video_url != blank -%}
+        <video
+          class="pp-hero__img pp-hero__video"
+          autoplay loop muted playsinline preload="auto"
+          {% if section.settings.image != blank %}poster="{{ section.settings.image | image_url: width: 1200 }}"{% endif %}
+          aria-label="{{ section.settings.image_alt | default: 'Pills and Powders workshop' }}">
+          <source src="{{ section.settings.video_url }}" type="video/mp4">
+        </video>
+      {%- elsif section.settings.image != blank -%}
+        {% render 'pp-image',
+          image: section.settings.image,
+          alt: section.settings.image_alt,
+          loading: 'eager',
+          fetchpriority: 'high',
+          sizes: '(min-width: 990px) 50vw, 100vw',
+          class: 'pp-hero__img'
+        %}
+      {%- else -%}
+        <img
+          src="{{ 'pp-placeholder-hero.svg' | asset_url }}"
+          alt="{{ section.settings.image_alt | default: 'Pills and Powders workshop' }}"
+          class="pp-hero__img pp-hero__img--placeholder"
+          width="1600"
+          height="1000"
+          loading="eager"
+          fetchpriority="high">
+      {%- endif -%}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .pp-hero {
+    padding-top: var(--pp-s-7);
+    padding-bottom: var(--pp-s-7);
+  }
+  @media (min-width: 750px) {
+    .pp-hero { padding-top: var(--pp-s-8); padding-bottom: var(--pp-s-8); }
+  }
+
+  .pp-hero__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--pp-s-6);
+    align-items: center;
+  }
+  @media (min-width: 990px) {
+    .pp-hero__grid { grid-template-columns: 1fr 1fr; gap: var(--pp-s-8); }
+  }
+
+  .pp-hero__text { display: flex; flex-direction: column; gap: var(--pp-s-4); }
+
+  .pp-hero__eyebrow { margin: 0; }
+
+  .pp-hero__heading {
+    font-family: var(--pp-font-heading);
+    font-weight: var(--pp-fw-semibold);
+    font-size: var(--pp-fs-h1);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--pp-ink);
+    margin: 0;
+    max-width: 14ch;
+  }
+
+  .pp-hero__sub {
+    font-size: var(--pp-fs-lede);
+    line-height: 1.5;
+    color: var(--pp-mute);
+    max-width: 46ch;
+    margin: 0;
+  }
+
+  .pp-hero__actions { display: flex; align-items: center; gap: var(--pp-s-5); flex-wrap: wrap; margin-top: var(--pp-s-3); }
+
+  .pp-hero__media {
+    order: -1;
+  }
+  @media (min-width: 990px) {
+    .pp-hero__media { order: 0; }
+  }
+
+  .pp-hero__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    display: block;
+  }
+  @media (min-width: 990px) {
+    .pp-hero__img { aspect-ratio: 5/4; }
+  }
+  .pp-hero__video { background: var(--pp-surface); }
+
+  .pp-hero__placeholder {
+    aspect-ratio: 4/3;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--pp-s-2);
+    background: var(--pp-surface);
+    border: var(--pp-border);
+  }
+  @media (min-width: 990px) {
+    .pp-hero__placeholder { aspect-ratio: 5/4; }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "PP Hero workshop",
+  "tag": "section",
+  "class": "pp-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "NORFOLK · UK"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "H1 heading",
+      "default": "Stop paying too much for pills and powders."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "We make them. Right here in our Norfolk workshop. And we ship them straight to your door. No middleman. No influencers. No BS."
+    },
+    {
+      "type": "header",
+      "content": "Primary CTA"
+    },
+    {
+      "type": "text",
+      "id": "cta_primary_label",
+      "label": "Label",
+      "default": "Shop today's batch"
+    },
+    {
+      "type": "url",
+      "id": "cta_primary_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Secondary CTA"
+    },
+    {
+      "type": "text",
+      "id": "cta_secondary_label",
+      "label": "Label",
+      "default": "See how it works"
+    },
+    {
+      "type": "url",
+      "id": "cta_secondary_link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Hero image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image (poster + fallback)",
+      "info": "Workshop photo — 1600 × 1000 or larger. Used as video poster and image fallback."
+    },
+    {
+      "type": "url",
+      "id": "video_url",
+      "label": "Video URL (MP4)",
+      "info": "Shopify Files CDN URL. If set, plays autoplay/loop/muted instead of image."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Media alt text",
+      "default": "Pills and Powders workshop in Norfolk"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PP Hero workshop"
+    }
+  ]
+}
+{% endschema %}

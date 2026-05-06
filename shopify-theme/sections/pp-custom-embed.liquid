@@ -1,0 +1,182 @@
+<section class="pp-vote pp-section" aria-label="Vote">
+  <div class="pp-container-narrow">
+
+    <header class="pp-vote__header">
+      {% if section.settings.eyebrow != blank %}
+        <p class="pp-eyebrow">{{ section.settings.eyebrow }}</p>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h1 class="pp-vote__heading">{{ section.settings.heading }}</h1>
+      {% endif %}
+      {% if section.settings.helper != blank %}
+        <p class="pp-vote__helper">{{ section.settings.helper }}</p>
+      {% endif %}
+    </header>
+
+    <div class="pp-vote__body">
+      {%- if section.settings.embed_src != blank -%}
+        <div class="pp-vote__iframe-wrap">
+          <iframe
+            src="{{ section.settings.embed_src }}"
+            loading="lazy"
+            title="Vote form"
+            referrerpolicy="no-referrer"
+            allow="clipboard-write"
+            class="pp-vote__iframe">
+          </iframe>
+        </div>
+      {%- else -%}
+        <form method="post" action="/contact#contact_form" id="vote_form" accept-charset="UTF-8" class="pp-vote__form" novalidate>
+          <input type="hidden" name="form_type" value="contact">
+          <input type="hidden" name="utf8" value="&#10003;">
+          <input type="hidden" name="contact[subject]" value="Vote submission">
+          <input type="hidden" name="contact[tags]" value="vote">
+
+          <label class="pp-vote__label">
+            <span>Your email</span>
+            <input type="email" name="contact[email]" required class="pp-vote__input" autocomplete="email" placeholder="you@example.com">
+          </label>
+
+          <fieldset class="pp-vote__choices">
+            <legend class="pp-vote__legend">What should we make next?</legend>
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'choice' -%}
+                <label class="pp-vote__choice" {{ block.shopify_attributes }}>
+                  <input type="radio" name="contact[vote]" value="{{ block.settings.label | escape }}" required>
+                  <span>{{ block.settings.label }}</span>
+                </label>
+              {%- endif -%}
+            {%- endfor -%}
+          </fieldset>
+
+          {% if section.settings.show_freetext %}
+            <label class="pp-vote__label">
+              <span>Anything else? (optional)</span>
+              <textarea name="contact[message]" rows="3" class="pp-vote__input pp-vote__textarea" placeholder="Suggest a supplement we should make."></textarea>
+            </label>
+          {% endif %}
+
+          <div class="pp-vote__submit">
+            {% render 'pp-button', label: section.settings.submit_label | default: 'Submit vote', type: 'submit', variant: 'primary', size: 'lg' %}
+          </div>
+        </form>
+      {%- endif -%}
+    </div>
+
+    {% if section.settings.footnote != blank %}
+      <p class="pp-vote__footnote pp-small">{{ section.settings.footnote }}</p>
+    {% endif %}
+
+  </div>
+</section>
+
+<style>
+  .pp-vote__header { display: flex; flex-direction: column; gap: var(--pp-s-3); margin-bottom: var(--pp-s-6); max-width: 640px; }
+  .pp-vote__heading { font-family: var(--pp-font-heading); font-weight: var(--pp-fw-semibold); font-size: var(--pp-fs-h1); line-height: 1.08; letter-spacing: -0.025em; margin: 0; color: var(--pp-ink); max-width: 18ch; }
+  .pp-vote__helper { font-size: var(--pp-fs-lede); color: var(--pp-mute); line-height: 1.55; margin: 0; max-width: 54ch; }
+
+  .pp-vote__iframe-wrap { position: relative; width: 100%; border: var(--pp-border); }
+  .pp-vote__iframe { width: 100%; min-height: 640px; border: 0; display: block; }
+
+  .pp-vote__form { display: flex; flex-direction: column; gap: var(--pp-s-5); max-width: 560px; }
+  .pp-vote__label { display: flex; flex-direction: column; gap: var(--pp-s-2); font-size: var(--pp-fs-small); color: var(--pp-ink); font-weight: var(--pp-fw-medium); }
+  .pp-vote__input {
+    font-family: var(--pp-font);
+    font-size: var(--pp-fs-body);
+    padding: var(--pp-s-3) var(--pp-s-4);
+    border: var(--pp-border-ink);
+    background: var(--pp-bg);
+    color: var(--pp-ink);
+    border-radius: var(--pp-radius-0);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .pp-vote__input:focus { outline: 2px solid var(--pp-accent); outline-offset: 2px; }
+  .pp-vote__textarea { min-height: 96px; resize: vertical; line-height: var(--pp-lh-body); }
+
+  .pp-vote__choices { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--pp-s-3); }
+  .pp-vote__legend { font-size: var(--pp-fs-small); font-weight: var(--pp-fw-medium); margin-bottom: var(--pp-s-3); color: var(--pp-ink); }
+  .pp-vote__choice { display: flex; align-items: center; gap: var(--pp-s-3); padding: var(--pp-s-3) var(--pp-s-4); border: var(--pp-border); cursor: pointer; transition: border-color var(--pp-t-fast); }
+  .pp-vote__choice:hover { border-color: var(--pp-ink); }
+  .pp-vote__choice input[type="radio"] { accent-color: var(--pp-accent); width: 18px; height: 18px; }
+
+  .pp-vote__submit { margin-top: var(--pp-s-3); }
+  .pp-vote__footnote { margin-top: var(--pp-s-5); color: var(--pp-mute); max-width: 540px; }
+</style>
+
+{% schema %}
+{
+  "name": "PP Custom Embed",
+  "tag": "section",
+  "class": "pp-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "VOTE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What should we make next?"
+    },
+    {
+      "type": "textarea",
+      "id": "helper",
+      "label": "Helper paragraph",
+      "default": "Voting closes every Friday. The winning batch goes into production the following week."
+    },
+    {
+      "type": "url",
+      "id": "embed_src",
+      "label": "External embed URL (Tally / Typeform)",
+      "info": "If set, shows an iframe instead of the built-in form."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_freetext",
+      "label": "Show free-text suggestion field",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "submit_label",
+      "label": "Submit button label",
+      "default": "Submit vote"
+    },
+    {
+      "type": "text",
+      "id": "footnote",
+      "label": "Footnote",
+      "default": "We read every vote. Results are announced in our newsletter."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "choice",
+      "name": "Custom embed choice",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Choice label"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "PP Custom Embed",
+      "blocks": [
+        { "type": "choice", "settings": { "label": "Vitamin D3 + K2" } },
+        { "type": "choice", "settings": { "label": "Zinc + Copper" } },
+        { "type": "choice", "settings": { "label": "Ashwagandha" } },
+        { "type": "choice", "settings": { "label": "Omega 3 (algae)" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

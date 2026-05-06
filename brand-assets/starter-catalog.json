@@ -1,0 +1,2393 @@
+{
+  "$schema_version": "2.0",
+  "$schema_doc": "Starter Kit product catalog. Each product entry is fully self-contained: the new-product skill walks this array, generates compliant copy from the fields here, creates the Shopify product, and uploads a placeholder image. To add product N+1, append an entry with the same shape — no skill change needed.",
+  "_compliance_framework": {
+    "regulations": [
+      "EC 1924/2006 (nutrition and health claims)",
+      "EU 432/2012 (authorised list)",
+      "UK FSA guidance",
+      "NVWA"
+    ],
+    "core_rule": "Only authorised health claims (with conditions of use met) may appear in marketing. Botanicals: soft positioning only — no effects language. No disease, treat, prevent, cure, anti-inflammatory, repair, or relieve language anywhere. If a claim is not in this catalog's authorised_health_claims array for a product, it cannot appear in that product's copy.",
+    "mandatory_safety_text": [
+      "Food supplements should not be used as a substitute for a varied, balanced diet and a healthy lifestyle.",
+      "Do not exceed the recommended daily dose.",
+      "Keep out of reach of young children."
+    ],
+    "always_include_warnings": [
+      "Not suitable for children",
+      "Not during pregnancy or breastfeeding",
+      "Consult a doctor if using medications",
+      "Do not use if you are allergic to any of the ingredients"
+    ]
+  },
+  "_manufacturing_attribution": {
+    "manufacturer": "Rawcreation Ltd",
+    "address": "Boundary Road, Great Yarmouth NR31 0FB, England",
+    "label_text": "Manufactured in the UK by Rawcreation Ltd, Boundary Road, NR31 0FB UK",
+    "shopify_attribution_target": "product_description_footer",
+    "vendor_strategy": "user_brand"
+  },
+  "_categories": [
+    {
+      "id": "daily-nutrition",
+      "label": "Daily Nutrition"
+    },
+    {
+      "id": "sleep-stress",
+      "label": "Sleep & Stress"
+    },
+    {
+      "id": "performance",
+      "label": "Performance"
+    },
+    {
+      "id": "recovery",
+      "label": "Recovery"
+    },
+    {
+      "id": "protein",
+      "label": "Protein"
+    },
+    {
+      "id": "functional-coffee",
+      "label": "Functional Coffee"
+    }
+  ],
+  "products": [
+    {
+      "slug": "green-juice-dnf",
+      "display_name": "Green Juice: Daily Nutritional Foundation",
+      "miljan_source_docs": {
+        "product_overview": "Starter Kit Products/PILLS & POWDERS/Green Juice DNF/GREEN JUICE DNF - Product Overview.docx",
+        "legal_marketing_instruction": "Starter Kit Products/PILLS & POWDERS/Green Juice DNF/Green Juice DNF - Legal Marketing Instruction Document - Copy.docx",
+        "label_text": "Starter Kit Products/PILLS & POWDERS/Green Juice DNF/Green Juice DNF - Label Text.docx"
+      },
+      "category": "daily-nutrition",
+      "form": "powder",
+      "format_descriptor": "300 g pouch · 30 servings",
+      "pack_size": {
+        "amount": 300,
+        "unit": "g"
+      },
+      "servings_per_pack": 30,
+      "serving_size": {
+        "amount": 10,
+        "unit": "g"
+      },
+      "servings_per_day": 1,
+      "directions": "Mix 1 measuring scoop (10 g) with 250 ml water, juice, hot vegan milk or your favourite beverage. Stir, shake, or blend until fully dissolved.",
+      "shelf_life_after_opening_months": 12,
+      "suggested_price_gbp": 42,
+      "vegan": true,
+      "gluten_free": true,
+      "added_sugar": false,
+      "allergens": [],
+      "specifications": [
+        "Vegan",
+        "Gluten-free",
+        "Natural flavours",
+        "No added sugar"
+      ],
+      "ingredients_short": "44+ plant ingredients, 25 vitamins and minerals, 8 billion CFU probiotic blend, digestive enzymes",
+      "ingredients_full_label": "Powder from: Herbs & Grasses 3,365 mg (33.6%) — Wheatgrass (5%), Lemongrass (5%), Barleygrass (4%), Moringa (3.5%), Ashwagandha, Turmeric, Peppermint, Ginger, Nettle, Matcha, Dandelion, Black Pepper. Fruits 2,060 mg (20.6%) — Banana (9.6%), Orange (3%), Lucuma, Camu Camu, Baobab. Vegetables 1,710 mg (17.1%) — Beetroot (7%), Broccoli (2%), Carrot, Spinach, Kale. Algae 1,250 mg (12.5%) — Spirulina, Chlorella. Vitamins & Choline 884.5 mg (8.8%). Minerals 441 mg (4.4%). Probiotics 8 billion CFU (100 mg). Enzymes 25 mg — Alpha-amylase (from Aspergillus sp.), Promod® D24MDP protease (from Bacillus sp.). Natural Thickeners & Sweeteners 180 mg — Apple pectin, Stevia.",
+      "nutritional_per_100g": {
+        "energy_kj": 1246,
+        "energy_kcal": 288,
+        "fat_g": 0.55,
+        "saturated_fat_g": 0.22,
+        "carbohydrate_g": 67.5,
+        "sugars_g": 18.41,
+        "protein_g": 16.97,
+        "fibre_g": 23.3,
+        "salt_g": 0.7
+      },
+      "nutritional_per_serving": {
+        "energy_kj": 111.78,
+        "energy_kcal": 26.54,
+        "fat_g": 0.14,
+        "saturated_fat_g": 0.05,
+        "carbohydrate_g": 3.86,
+        "sugars_g": 1.7,
+        "protein_g": 1.6,
+        "fibre_g": 1.72,
+        "salt_g": 0.05
+      },
+      "actives_per_serving": [
+        {
+          "name": "Vitamin A (as beta-carotene)",
+          "amount": "600 µg RAE",
+          "nrv_pct": 75
+        },
+        {
+          "name": "Vitamin C (as calcium ascorbate)",
+          "amount": "450 mg",
+          "nrv_pct": 562
+        },
+        {
+          "name": "Vitamin D3 (cholecalciferol from algae)",
+          "amount": "25 µg (1,000 IU)",
+          "nrv_pct": 500
+        },
+        {
+          "name": "Vitamin E (as d-alpha tocopheryl succinate)",
+          "amount": "25 mg",
+          "nrv_pct": 208
+        },
+        {
+          "name": "Vitamin K2 (as menaquinone-7)",
+          "amount": "40 µg",
+          "nrv_pct": 53
+        },
+        {
+          "name": "Vitamin B1 (as thiamin HCl)",
+          "amount": "5 mg",
+          "nrv_pct": 454
+        },
+        {
+          "name": "Vitamin B2 (as riboflavin-5-phosphate)",
+          "amount": "2.5 mg",
+          "nrv_pct": 178
+        },
+        {
+          "name": "Niacin (as inositol hexanicotinate)",
+          "amount": "25 mg NE",
+          "nrv_pct": 156
+        },
+        {
+          "name": "Vitamin B5 (as calcium D-pantothenate)",
+          "amount": "12 mg",
+          "nrv_pct": 200
+        },
+        {
+          "name": "Vitamin B6 (as pyridoxal-5-phosphate)",
+          "amount": "3 mg",
+          "nrv_pct": 214
+        },
+        {
+          "name": "Folate (as L-5-MTHF calcium)",
+          "amount": "400 µg",
+          "nrv_pct": 200
+        },
+        {
+          "name": "Vitamin B12 (as methylcobalamin)",
+          "amount": "24 µg",
+          "nrv_pct": 960
+        },
+        {
+          "name": "Biotin (as D-biotin)",
+          "amount": "350 µg",
+          "nrv_pct": 700
+        },
+        {
+          "name": "Zinc (as zinc L-methionine)",
+          "amount": "4 mg",
+          "nrv_pct": 40
+        },
+        {
+          "name": "Selenium (as L-selenomethionine)",
+          "amount": "25 µg",
+          "nrv_pct": 45
+        },
+        {
+          "name": "Copper (as copper bisglycinate)",
+          "amount": "200 µg",
+          "nrv_pct": 20
+        },
+        {
+          "name": "Manganese (as manganese bisglycinate)",
+          "amount": "500 µg",
+          "nrv_pct": 25
+        },
+        {
+          "name": "Chromium (as chromium picolinate)",
+          "amount": "40 µg",
+          "nrv_pct": 100
+        },
+        {
+          "name": "Potassium (as potassium citrate)",
+          "amount": "150 mg",
+          "nrv_pct": 7.5
+        },
+        {
+          "name": "Choline L-bitartrate",
+          "amount": "212 mg",
+          "nrv_pct": null
+        },
+        {
+          "name": "Probiotic Blend (8 strains)",
+          "amount": "8 Billion CFU",
+          "nrv_pct": null
+        },
+        {
+          "name": "Alpha-Amylase (from Aspergillus sp.)",
+          "amount": "12.5 mg (338 U)",
+          "nrv_pct": null
+        },
+        {
+          "name": "Protease (Promod® D24MDP)",
+          "amount": "12.5 mg (1.75 U)",
+          "nrv_pct": null
+        }
+      ],
+      "authorized_health_claims": [
+        {
+          "claim": "Contributes to normal energy-yielding metabolism",
+          "supporting_nutrients": [
+            "Vitamin B1",
+            "Vitamin B2",
+            "Niacin",
+            "Vitamin B5",
+            "Vitamin B6",
+            "Vitamin B12",
+            "Biotin",
+            "Chromium"
+          ],
+          "regulation": "EU 432/2012",
+          "marketing_note": "Core energy message — usable as headline."
+        },
+        {
+          "claim": "Contributes to the reduction of tiredness and fatigue",
+          "supporting_nutrients": [
+            "Vitamin C",
+            "Vitamin B2",
+            "Niacin",
+            "Vitamin B5",
+            "Vitamin B6",
+            "Vitamin B12",
+            "Folate"
+          ],
+          "regulation": "EU 432/2012",
+          "marketing_note": "Allowed headline claim."
+        },
+        {
+          "claim": "Contributes to the normal function of the immune system",
+          "supporting_nutrients": [
+            "Vitamin A",
+            "Vitamin C",
+            "Vitamin D",
+            "Vitamin B6",
+            "Vitamin B12",
+            "Folate",
+            "Selenium",
+            "Zinc",
+            "Copper"
+          ],
+          "regulation": "EU 432/2012",
+          "marketing_note": "Immune support — allowed; never use 'boosts' or 'prevents'."
+        },
+        {
+          "claim": "Contributes to the protection of cells from oxidative stress",
+          "supporting_nutrients": [
+            "Vitamin C",
+            "Vitamin E",
+            "Selenium",
+            "Zinc"
+          ],
+          "regulation": "EU 432/2012",
+          "marketing_note": "Antioxidant support — allowed."
+        },
+        {
+          "claim": "Contributes to normal psychological function",
+          "supporting_nutrients": [
+            "Niacin",
+            "Vitamin B6",
+            "Vitamin B12",
+            "Folate",
+            "Biotin"
+          ],
+          "regulation": "EU 432/2012",
+          "marketing_note": "Mental performance angle."
+        }
+      ],
+      "botanical_soft_positioning": [
+        {
+          "botanical": "Probiotics (Lactobacillus / Bifidobacterium strains)",
+          "allowed": "Includes a multi-strain probiotic blend (8B CFU)",
+          "forbidden": "Treats IBS / fixes bloating / cures constipation"
+        },
+        {
+          "botanical": "Digestive enzymes (alpha-amylase, protease)",
+          "allowed": "Includes digestive enzymes",
+          "forbidden": "Fixes bloating / treats food intolerances"
+        },
+        {
+          "botanical": "Spirulina / Chlorella",
+          "allowed": "Source of natural plant nutrients",
+          "forbidden": "Detoxifies the body / cleanses organs / lowers cholesterol"
+        },
+        {
+          "botanical": "Wheatgrass / Barleygrass / Moringa",
+          "allowed": "Plant diversity for daily wellness; rich in phytonutrients",
+          "forbidden": "Reduces inflammation / heals gut / cures any disease"
+        },
+        {
+          "botanical": "Turmeric / Ginger",
+          "allowed": "Plant diversity",
+          "forbidden": "Reduces inflammation / treats joint pain"
+        },
+        {
+          "botanical": "Ashwagandha",
+          "allowed": "Plant included in the blend",
+          "forbidden": "Adaptogen / reduces stress / treats anxiety"
+        }
+      ],
+      "non_authorized_phrases_to_avoid": [
+        "detox",
+        "cleanse",
+        "cleansing",
+        "removes toxins",
+        "boosts immunity",
+        "boosts energy instantly",
+        "prevents colds",
+        "prevents disease",
+        "cures bloating",
+        "fixes digestion",
+        "anti-inflammatory",
+        "reduces inflammation",
+        "replaces fruits and vegetables",
+        "meal replacement",
+        "adaptogen",
+        "treats stress",
+        "cures anxiety"
+      ],
+      "compliant_brand_story": "Green Juice DNF combines nutrient-rich plant powders, essential vitamins, minerals, and friendly bacteria into a convenient daily drink. With ingredients that contribute to normal energy metabolism, immune function, and antioxidant protection, it provides a simple way to support vitality and wellbeing — every single day.",
+      "non_compliant_example_for_training": "A powerful detox drink that eliminates toxins, cures bloating, prevents colds, and fixes digestion while replacing fruits and vegetables. (Why illegal: medical, detox, prevent-disease, and meal-replacement claims.)",
+      "compliant_headlines": [
+        "Daily nutrition. Every scoop.",
+        "Energy. Immunity. Simplicity.",
+        "The easiest way to support your wellbeing.",
+        "Start your day the green way.",
+        "A simple step toward better nutrition."
+      ],
+      "key_benefits": [
+        {
+          "label": "Energy & Metabolism",
+          "claim_ref": "Contributes to normal energy-yielding metabolism",
+          "narrative": "B-complex vitamins (B1, B2, B3, B5, B6, B12, biotin) and chromium contribute to normal energy-yielding metabolism."
+        },
+        {
+          "label": "Reduced tiredness",
+          "claim_ref": "Contributes to the reduction of tiredness and fatigue",
+          "narrative": "Vitamin C, B2, niacin, B5, B6, B12, and folate contribute to the reduction of tiredness and fatigue."
+        },
+        {
+          "label": "Immune function",
+          "claim_ref": "Contributes to the normal function of the immune system",
+          "narrative": "Vitamins A, C, D, B6, B12, folate, selenium, zinc, and copper contribute to the normal function of the immune system."
+        },
+        {
+          "label": "Antioxidant protection",
+          "claim_ref": "Contributes to the protection of cells from oxidative stress",
+          "narrative": "Vitamins C and E, selenium, and zinc contribute to the protection of cells from oxidative stress."
+        },
+        {
+          "label": "Plant diversity",
+          "claim_ref": null,
+          "narrative": "44+ plant ingredients, including 8-strain probiotic blend, digestive enzymes, and apple pectin."
+        }
+      ],
+      "target_audience": [
+        "Adults seeking convenient daily nutritional support",
+        "People with busy or stressful lifestyles",
+        "Vegans and vegetarians",
+        "Those who want to increase plant variety in their diet"
+      ],
+      "usp_bullets": [
+        "44+ plant ingredients in one daily scoop",
+        "25 essential vitamins and minerals",
+        "8 billion CFU probiotic blend (8 strains)",
+        "Vegan, gluten-free, no added sugar"
+      ],
+      "warnings": [
+        "Not suitable for children",
+        "Not during pregnancy or breastfeeding",
+        "Consult a doctor if using medications",
+        "Not a substitute for a varied diet"
+      ],
+      "placeholder_image": {
+        "shape": "pouch",
+        "label_lines": [
+          "GREEN JUICE",
+          "DAILY NUTRITIONAL FOUNDATION"
+        ],
+        "format_line": "300 g · 30 servings"
+      },
+      "shopify_metafields_extra": {},
+      "purpose_of_use": "Green Juice Daily Nutritional Foundation is an all-in-one, plant-based daily drink mix designed to energize, revitalize, and support immune function while protecting cells from oxidative stress. It combines over 44 ingredients, including vitamins, minerals, herbs, grasses, fruits, vegetables, algae, probiotics, and digestive enzymes—offering a natural foundation for everyday health and energy. With a comprehensive blend of superfoods (spirulina, chlorella, moringa, wheatgrass), vitamins (A, C, D3, E, K2, and B-complex) and minerals (zinc, chromium, selenium, manganese, copper, potassium), and bioactive nutrients (probiotics, enzymes, choline, and phytonutrients), Green Juice DNF delivers broad-spectrum support for vitality, metabolism, antioxidant and immune defense. This formula is ideal for those who want to:",
+      "target_audience_full": [
+        "Individuals with busy or stressful lifestyles",
+        "Those who want to increase fruit and vegetable intake conveniently",
+        "People looking for an energy-boosting and immune-supporting daily drink",
+        "Vegans, vegetarians, and health-conscious individuals seeking a complete nutritional foundation"
+      ],
+      "designed_for_bullets": [
+        "Promotes daily energy and overall vitality",
+        "Supports immune system function naturally",
+        "Support digestion and nutrient absorption",
+        "Aids in protection against free radicals and oxidative stress",
+        "Maintain long-term cellular and metabolic health"
+      ],
+      "key_health_benefits_long": [
+        {
+          "label": "Energy & Metabolism Support",
+          "narrative": "With B-complex vitamins (B1, B2, B3, B5, B6, B12, Biotin) and minerals like chromium and potassium, Green Juice contributes to normal energy-yielding metabolism, helping to reduce tiredness and fatigue throughout the day."
+        },
+        {
+          "label": "Immune Function & Vitality",
+          "narrative": "Vitamins A, C, D3, B6, B12, folate, selenium, zinc, and copper support the normal function of the immune system, helping the body stay resilient against daily stressors and environmental challenges."
+        },
+        {
+          "label": "Antioxidant Protection",
+          "narrative": "Powerful antioxidants including vitamins C and E, beta-carotene, and selenium contribute to the protection of cells from oxidative stress and help maintain overall vitality."
+        },
+        {
+          "label": "Digestive & Gut Health",
+          "narrative": "The formula includes an 8-strain probiotic blend (8 Billion CFU) combined with digestive enzymes (alpha-amylase, protease) and apple pectin, supporting healthy digestion, nutrient utilization, and gut balance."
+        },
+        {
+          "label": "Superfood & Phytonutrient Synergy",
+          "narrative": "Green botanicals such as moringa, spirulina, chlorella, and barleygrass deliver natural chlorophyll, minerals, and phytonutrients that promote detoxification, alkalinity, and cellular energy."
+        }
+      ],
+      "scientific_evidence": [
+        {
+          "citation": "Sim M, Hong S, Jung S, et al. Vitamin C supplementation promotes mental vitality in healthy young adults: results from a cross-sectional analysis and a randomized, double-blind, placebo-controlled trial. Eur J Nutr. 2022;61(1):447-459. doi:10.1007/s00394-021-02656-3",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34476568/",
+          "summary": "A study led by researchers from Seoul National University, published in the European Journal of Nutrition, explored the impact of vitamin C on mental vitality in healthy young adults. The research involved two parts: an initial analysis of 214 individuals aged 20-39, which found that higher blood levels of vitamin C were linked to better attention. Following this, a controlled trial with participants having low vitamin C levels showed that those who took 500 mg of vitamin C twice daily for four weeks experienced improved attention and work engagement compared to those who received a placebo. These findings suggest that adequate vitamin C intake may enhance mental energy and focus."
+        },
+        {
+          "citation": "Johnston CS, Barkyoumb GM, Schumacher SS. Vitamin C supplementation slightly improves physical activity levels and reduces cold incidence in men with marginal vitamin C status: a randomized controlled trial. Nutrients. 2014;6(7):2572-2583. Published 2014 Jul 9. doi:10.3390/nu6072572",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25010554/",
+          "summary": "A study conducted by researchers at Arizona State University, published in the journal Nutrients, investigated the effects of vitamin C supplementation on physical activity and common cold occurrences in young men with low vitamin C levels. In this eight-week study, 15 participants took 1,000 mg of vitamin C daily, while 13 received a placebo. The results showed that the vitamin C group experienced a modest increase in physical activity levels and reported fewer colds compared to the placebo group. These findings suggest that vitamin C supplementation may offer health benefits for individuals with low to adequate vitamin C status."
+        },
+        {
+          "citation": "Pullar JM, Carr AC, Bozonet SM, Vissers MCM. High Vitamin C Status Is Associated with Elevated Mood in Male Tertiary Students. Antioxidants (Basel). 2018;7(7):91. Published 2018 Jul 16. doi:10.3390/antiox7070091",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6071228/",
+          "summary": "A study conducted by researchers at the University of Otago in Christchurch, New Zealand, and published in the journal Antioxidants examined the relationship between vitamin C levels and mood among male university students. The study involved 139 male students aged 18 to 35, measuring their fasting blood vitamin C levels and assessing their mood using the Profile of Mood States (POMS) questionnaire. The findings revealed that higher vitamin C levels were associated with a better overall mood and lower scores for feelings of depression, confusion, and anger. These results suggest that maintaining adequate vitamin C levels may positively influence mood in young adult males."
+        },
+        {
+          "citation": "Brody S, Preut R, Schommer K, Schürmeyer TH. A randomized controlled trial of high dose ascorbic acid for reduction of blood pressure, cortisol, and subjective responses to psychological stress. Psychopharmacology (Berl). 2002;159(3):319-324. doi:10.1007/s00213-001-0929-6",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11862365/",
+          "summary": "A study conducted by researchers at the University of Trier in Germany, published in the journal Psychopharmacology, examined the effects of high-dose vitamin C on stress responses in healthy young adults. In this randomized, double-blind, placebo-controlled trial, participants took either 3,000 mg of sustained-release vitamin C daily or a placebo for 14 days. The results showed that those who received vitamin C experienced lower blood pressure and reported feeling less stressed during a public speaking task compared to the placebo group. Additionally, the vitamin C group had a quicker return to normal cortisol levels, a hormone related to stress. These findings suggest that high-dose vitamin C supplementation may help reduce physical and psychological responses to stress."
+        },
+        {
+          "citation": "Alkhalidi F. A comparative study to assess the use of chromium in type 2 diabetes mellitus. J Med Life. 2023;16(8):1178-1182. doi:10.25122/jml-2023-0081",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10652672/",
+          "summary": "A study led by Fatima Alkhalidi from the University of Al-Qadisiyah in Iraq, published in the Journal of Medicine and Life, investigated the effects of chromium supplementation on blood sugar control in adults with type 2 diabetes. In this single-blind randomized clinical trial, participants aged 40 to 60 with uncontrolled diabetes were divided into two groups: one received 200 micrograms of chromium daily alongside their regular diabetes medication, while the other group continued with medication alone. After four months, the chromium-supplemented group showed a significant decrease in HbA1c levels from 10.4% to 7.2%, indicating improved long-term blood sugar control. Additionally, their fasting blood sugar levels approached normal ranges. These findings suggest that adding chromium supplements to standard diabetes treatment may enhance blood sugar management in individuals with type 2 diabetes."
+        },
+        {
+          "citation": "Abdollahi M, Farshchi A, Nikfar S, Seyedifar M. Effect of chromium on glucose and lipid profiles in patients with type 2 diabetes; a meta-analysis review of randomized trials. J Pharm Pharm Sci. 2013;16(1):99-114. doi:10.18433/j3g022",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23683609/",
+          "summary": "A meta-analysis conducted by researchers at Tehran University of Medical Sciences, published in the Journal of Pharmacy & Pharmaceutical Sciences, evaluated the impact of chromium supplementation on blood sugar and cholesterol levels in individuals with type 2 diabetes. The analysis included seven randomized clinical trials where participants received more than 250 micrograms of chromium daily for at least three months. The findings revealed that chromium supplementation led to a significant reduction in fasting blood sugar levels compared to a placebo. However, there were no notable changes in HbA1c—a marker of long-term blood sugar control—or in lipid profiles, including total cholesterol and triglycerides. These results suggest that while chromium may help lower fasting blood sugar, it does not significantly affect long-term glucose control or cholesterol levels in people with type 2 diabetes."
+        },
+        {
+          "citation": "Asbaghi O, Fatemeh N, Mahnaz RK, et al. Effects of chromium supplementation on glycemic control in patients with type 2 diabetes: a systematic review and meta-analysis of randomized controlled trials. Pharmacol Res. 2020;161:105098. doi:10.1016/j.phrs.2020.105098",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32730903/",
+          "summary": "A meta-analysis conducted by researchers at Lorestan University of Medical Sciences in Iran, published in Pharmacological Research, examined the impact of chromium supplementation on blood sugar control in individuals with type 2 diabetes. The analysis included 28 randomized controlled trials and found that chromium supplementation significantly reduced fasting blood glucose levels by an average of 19 mg/dL, insulin levels by 12.35 pmol/L, HbA1c by 0.71%, and insulin resistance as measured by HOMA-IR. These findings suggest that chromium supplementation may improve blood sugar control in patients with type 2 diabetes."
+        },
+        {
+          "citation": "Mitsou EK, Kougia E, Nomikos T, Yannakoulia M, Mountzouris KC, Kyriacou A. Effect of banana consumption on faecal microbiota: a randomised, controlled trial. Anaerobe. 2011;17(6):384-387. doi:10.1016/j.anaerobe.2011.03.018",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21524710/",
+          "summary": "A study conducted by researchers at Harokopio University in Greece, published in the journal Anaerobe, investigated the effects of daily banana consumption on gut health in women with weight concerns. In this randomized, controlled trial, participants consumed either a banana, a banana-flavored drink, or a control drink daily for 60 days. The results showed that women who ate bananas experienced increased levels of beneficial gut bacteria, specifically bifidobacteria, and reported reduced bloating after meals compared to the control group. These findings suggest that incorporating bananas into the daily diet may promote a healthier gut microbiome and improve digestive comfort in women facing weight challenges."
+        },
+        {
+          "citation": "Naeini F, Zarezadeh M, Mohiti S, Tutunchi H, Ebrahimi Mamaghani M, Ostadrahimi A. Spirulina supplementation as an adjuvant therapy in enhancement of antioxidant capacity: A systematic review and meta-analysis of controlled clinical trials. Int J Clin Pract. 2021;75(10):e14618. doi:10.1111/ijcp.14618",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34235823/",
+          "summary": "A systematic review and meta-analysis conducted by researchers at Tabriz University of Medical Sciences in Iran, published in the International Journal of Clinical Practice, examined the effects of spirulina supplementation on antioxidant status. The analysis included nine controlled clinical trials with a total of 415 participants. The findings indicated that spirulina supplementation had a marginally significant effect on increasing total antioxidant capacity (TAC) and superoxide dismutase (SOD) activity, both of which are important markers of the body's antioxidant defense system. However, no significant effect was observed on glutathione peroxidase (GPx) activity. These results suggest that spirulina consumption may modestly enhance certain aspects of the body's antioxidant capacity."
+        },
+        {
+          "citation": "Sherafati N, Bideshki MV, Behzadi M, Mobarak S, Asadi M, Sadeghi O. Effect of supplementation with Chlorella vulgaris on lipid profile in adults: A systematic review and dose-response meta-analysis of randomized controlled trials. Complement Ther Med. 2022;66:102822. doi:10.1016/j.ctim.2022.102822",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35331862/",
+          "summary": "A systematic review and meta-analysis conducted by researchers at Yasuj University of Medical Sciences in Iran, published in Complementary Therapies in Medicine, examined the effects of Chlorella vulgaris supplementation on cholesterol levels in adults. The analysis included 10 randomized controlled trials with a total of 539 participants. The findings revealed that Chlorella vulgaris supplementation significantly reduced total cholesterol (by approximately 7.47 mg/dL) and low-density lipoprotein cholesterol (LDL-C) levels (by about 7.71 mg/dL). However, there were no significant changes in triglycerides or high-density lipoprotein cholesterol (HDL-C) levels. These results suggest that Chlorella vulgaris supplementation may help lower total and LDL cholesterol levels in adults."
+        },
+        {
+          "citation": "Zeng Y, Pu X, Yang J, et al. Preventive and Therapeutic Role of Functional Ingredients of Barley Grass for Chronic Diseases in Human Beings. Oxid Med Cell Longev. 2018;2018:3232080. Published 2018 Apr 4. doi:10.1155/2018/3232080",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5904770/",
+          "summary": "A comprehensive review by researchers at the Yunnan Academy of Agricultural Sciences in China, published in Oxidative Medicine and Cellular Longevity, explored the health benefits of barley grass. The study highlights that barley grass is rich in nutrients like gamma-aminobutyric acid (GABA), flavonoids, superoxide dismutase (SOD), vitamins A, B1, C, and E, and minerals such as potassium and calcium. These components contribute to various health benefits, including improved sleep quality, blood sugar regulation, blood pressure control, enhanced immunity, liver protection, and anti-inflammatory effects. The findings suggest that incorporating barley grass into the diet may help prevent and manage chronic diseases."
+        },
+        {
+          "citation": "Ben-Arye E, Goldin E, Wengrower D, Stamper A, Kohn R, Berry E. Wheat grass juice in the treatment of active distal ulcerative colitis: a randomized double-blind placebo-controlled trial. Scand J Gastroenterol. 2002;37(4):444-449. doi:10.1080/003655202317316088",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11989836/",
+          "summary": "A study led by Dr. E. Ben-Arye from the Technion-Israel Institute of Technology, published in the Scandinavian Journal of Gastroenterology, investigated the effects of wheatgrass juice on patients with active distal ulcerative colitis. In this randomized, double-blind, placebo-controlled trial, 23 participants consumed either 100 milliliters of wheatgrass juice or a placebo daily for one month. The results showed that those who drank wheatgrass juice experienced significant reductions in disease activity and rectal bleeding without serious side effects. These findings suggest that wheatgrass juice may be a safe and effective addition to conventional treatments for active distal ulcerative colitis."
+        },
+        {
+          "citation": "Pareek A, Pant M, Gupta MM, et al. Moringa oleifera: An Updated Comprehensive Review of Its Pharmacological Activities, Ethnomedicinal, Phytopharmaceutical Formulation, Clinical, Phytochemical, and Toxicological Aspects. Int J Mol Sci. 2023;24(3):2098. Published 2023 Jan 20. doi:10.3390/ijms24032098",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36768420/",
+          "summary": "A comprehensive review by researchers from Banasthali Vidyapith in India, published in the International Journal of Molecular Sciences, delves into the extensive medicinal properties of Moringa oleifera, commonly known as the \"miracle tree.\" The study highlights that various parts of the plant—such as leaves, seeds, bark, and roots—are rich in bioactive compounds like alkaloids, flavonoids, vitamins, and terpenes. These constituents contribute to Moringa oleifera's diverse health benefits, including liver protection, heart health support, anti-inflammatory effects, and potential anticancer properties. The review emphasizes the plant's traditional uses in treating ailments like wounds, pain, ulcers, and infections, while also noting the need for further scientific exploration to fully understand its therapeutic potential."
+        },
+        {
+          "citation": "Langley PC, Pergolizzi JV Jr, Taylor R Jr, Ridgway C. Antioxidant and associated capacities of Camu camu (Myrciaria dubia): a systematic review. J Altern Complement Med. 2015;21(1):8-14. doi:10.1089/acm.2014.0130",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4296744/",
+          "summary": "A systematic review conducted by researchers from Maimon Research LLC and published in the Journal of Alternative and Complementary Medicine examined the potential health benefits of camu camu (Myrciaria dubia), a fruit native to the Amazon rainforest. The study highlights camu camu's exceptionally high vitamin C content and its strong antioxidant and anti-inflammatory properties. These attributes suggest that incorporating camu camu into one's diet may help manage inflammation, combat oxidative stress, and support overall health. The researchers advocate for increased awareness and consumption of camu camu among consumers, patients, and healthcare providers to harness its potential benefits."
+        },
+        {
+          "citation": "Prakash A, Baskaran R. Acerola, an untapped functional superfruit: a review on latest frontiers. J Food Sci Technol. 2018;55(9):3373-3384. doi:10.1007/s13197-018-3309-5",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6098779/",
+          "summary": "A comprehensive review by researchers at the Central Food Technological Research Institute in Mysore, India, published in the Journal of Food Science and Technology, highlights the exceptional nutritional profile of acerola (Malpighia emarginata DC.), often referred to as a \"superfruit.\" The study emphasizes that acerola is one of the richest natural sources of vitamin C, containing between 1,500 to 4,500 mg per 100 grams—approximately 50 to 100 times more than oranges or lemons. Beyond its high ascorbic acid content, acerola is abundant in phytonutrients such as carotenoids, phenolics, anthocyanins, and flavonoids, which contribute to its strong antioxidant properties. These compounds are associated with various health benefits, including skin whitening effects, anti-aging properties, and the potential to combat multidrug resistance. Despite its impressive nutrient profile and functional food potential, acerola remains underutilized in many parts of the world. The researchers advocate for increased awareness and utilization of acerola, suggesting that its incorporation into diets could offer significant health advantages."
+        }
+      ]
+    },
+    {
+      "slug": "magnesium-relax-and-release",
+      "display_name": "Magnesium Relax & Release",
+      "miljan_source_docs": {
+        "product_overview": "Starter Kit Products/PILLS & POWDERS/Magnesium Relax & Release/Magnesium Relax & Release - Product Overview.docx",
+        "label_text": "Starter Kit Products/PILLS & POWDERS/Magnesium Relax & Release/Magnesium Relax & Release capsules - Label Text.docx"
+      },
+      "category": "sleep-stress",
+      "form": "capsules",
+      "format_descriptor": "90 capsules · 30 servings",
+      "pack_size": {
+        "amount": 90,
+        "unit": "capsules"
+      },
+      "servings_per_pack": 30,
+      "serving_size": {
+        "amount": 3,
+        "unit": "capsules"
+      },
+      "servings_per_day": 1,
+      "directions": "Take 3 capsules daily with food.",
+      "shelf_life_after_opening_months": 24,
+      "suggested_price_gbp": 24,
+      "vegan": true,
+      "gluten_free": true,
+      "added_sugar": false,
+      "allergens": [],
+      "specifications": [
+        "No added sugar",
+        "No artificial sweeteners",
+        "No artificial flavours",
+        "HMPC capsule shell"
+      ],
+      "ingredients_short": "Magnesium bisglycinate enhanced with L-Taurine, L-Glycine, Zinc and Vitamin B6",
+      "ingredients_full_label": "Magnesium Bisglycinate Buffered (85% magnesium bisglycinate + 15% magnesium oxide), L-Taurine, L-Glycine, Zinc L-methionine, Vitamin B6 (pyridoxal-5'-phosphate), HMPC capsule.",
+      "nutritional_per_100g": null,
+      "nutritional_per_serving": null,
+      "actives_per_serving": [
+        {
+          "name": "Magnesium (as magnesium bisglycinate buffered)",
+          "amount": "300 mg",
+          "nrv_pct": 80
+        },
+        {
+          "name": "Vitamin B6 (pyridoxal-5'-phosphate)",
+          "amount": "10 mg",
+          "nrv_pct": 714
+        },
+        {
+          "name": "Zinc (zinc L-methionine)",
+          "amount": "10 mg",
+          "nrv_pct": 100
+        },
+        {
+          "name": "L-Taurine",
+          "amount": "200 mg",
+          "nrv_pct": null
+        },
+        {
+          "name": "L-Glycine",
+          "amount": "200 mg",
+          "nrv_pct": null
+        }
+      ],
+      "authorized_health_claims": [
+        {
+          "claim": "Magnesium contributes to normal muscle function",
+          "supporting_nutrients": [
+            "Magnesium"
+          ],
+          "regulation": "EU 432/2012"
+        },
+        {
+          "claim": "Magnesium contributes to the normal functioning of the nervous system",
+          "supporting_nutrients": [
+            "Magnesium"
+          ],
+          "regulation": "EU 432/2012"
+        },
+        {
+          "claim": "Magnesium contributes to electrolyte balance",
+          "supporting_nutrients": [
+            "Magnesium"
+          ],
+          "regulation": "EU 432/2012"
+        },
+        {
+          "claim": "Magnesium contributes to the reduction of tiredness and fatigue",
+          "supporting_nutrients": [
+            "Magnesium"
+          ],
+          "regulation": "EU 432/2012"
+        },
+        {
+          "claim": "Magnesium contributes to normal energy-yielding metabolism",
+          "supporting_nutrients": [
+            "Magnesium"
+          ],
+          "regulation": "EU 432/2012"
+        },
+        {
+          "claim": "Magnesium contributes to normal psychological function",
+          "supporting_nutrients": [
+            "Magnesium"
+          ],
+          "regulation": "EU 432/2012"
+        },
+        {
+          "claim": "Magnesium contributes to the maintenance of normal bones and teeth",
+          "supporting_nutrients": [
+            "Magnesium"
+          ],
+          "regulation": "EU 432/2012"
+        },
+        {
+          "claim": "Magnesium contributes to normal protein synthesis",
+          "supporting_nutrients": [
+            "Magnesium"
+          ],
+          "regulation": "EU 432/2012"
+        },
+        {
+          "claim": "Vitamin B6 contributes to normal psychological function",
+          "supporting_nutrients": [
+            "Vitamin B6"
+          ],
+          "regulation": "EU 432/2012"
+        },
+        {
+          "claim": "Vitamin B6 contributes to normal functioning of the nervous system",
+          "supporting_nutrients": [
+            "Vitamin B6"
+          ],
+          "regulation": "EU 432/2012"
+        },
+        {
+          "claim": "Vitamin B6 contributes to the reduction of tiredness and fatigue",
+          "supporting_nutrients": [
+            "Vitamin B6"
+          ],
+          "regulation": "EU 432/2012"
+        },
+        {
+          "claim": "Vitamin B6 contributes to the regulation of hormonal activity",
+          "supporting_nutrients": [
+            "Vitamin B6"
+          ],
+          "regulation": "EU 432/2012"
+        },
+        {
+          "claim": "Vitamin B6 contributes to normal red blood cell formation",
+          "supporting_nutrients": [
+            "Vitamin B6"
+          ],
+          "regulation": "EU 432/2012"
+        },
+        {
+          "claim": "Vitamin B6 contributes to normal energy-yielding metabolism",
+          "supporting_nutrients": [
+            "Vitamin B6"
+          ],
+          "regulation": "EU 432/2012"
+        },
+        {
+          "claim": "Zinc contributes to normal cognitive function",
+          "supporting_nutrients": [
+            "Zinc"
+          ],
+          "regulation": "EU 432/2012"
+        },
+        {
+          "claim": "Zinc contributes to the protection of cells from oxidative stress",
+          "supporting_nutrients": [
+            "Zinc"
+          ],
+          "regulation": "EU 432/2012"
+        },
+        {
+          "claim": "Zinc contributes to the normal function of the immune system",
+          "supporting_nutrients": [
+            "Zinc"
+          ],
+          "regulation": "EU 432/2012"
+        }
+      ],
+      "botanical_soft_positioning": [
+        {
+          "botanical": "L-Taurine",
+          "allowed": "Amino acid included in the blend",
+          "forbidden": "Treats anxiety / improves sleep / reduces stress"
+        },
+        {
+          "botanical": "L-Glycine",
+          "allowed": "Amino acid included in the blend",
+          "forbidden": "Improves sleep quality / treats insomnia"
+        }
+      ],
+      "non_authorized_phrases_to_avoid": [
+        "stress relief",
+        "stress reliever",
+        "muscle relaxation",
+        "relaxes muscles",
+        "sleep support",
+        "improves sleep",
+        "promotes sleep",
+        "treats insomnia",
+        "anti-anxiety",
+        "calms nerves",
+        "reduces anxiety",
+        "anti-inflammatory",
+        "pain relief",
+        "cures cramps",
+        "stops cramping"
+      ],
+      "compliant_brand_story": "Magnesium Relax & Release is a once-daily capsule formula centered on magnesium bisglycinate, combined with vitamin B6 (P5P), zinc, L-taurine, and L-glycine. Each 3-capsule serving provides 300 mg of magnesium that contributes to normal muscle function, the normal functioning of the nervous system, and electrolyte balance. Vitamin B6 contributes to normal psychological function and to the reduction of tiredness and fatigue. Use daily as part of a varied, balanced diet and a healthy lifestyle.",
+      "non_compliant_example_for_training": "Magnesium Relax & Release calms your nerves, relaxes tight muscles, and helps you sleep through the night while reducing stress and anxiety. (Why illegal: 'calms nerves', 'relaxes muscles' as effect, 'helps you sleep', 'reduces stress and anxiety' are all unauthorised effect/disease-adjacent claims.)",
+      "compliant_headlines": [
+        "Highly bioavailable magnesium for normal electrolyte balance.",
+        "Three capsules. One daily routine.",
+        "Magnesium for muscles, nerves, and energy metabolism.",
+        "A clear formula. A clean label.",
+        "Daily magnesium with vitamin B6 and zinc."
+      ],
+      "key_benefits": [
+        {
+          "label": "Magnesium for muscles & nerves",
+          "claim_ref": "Magnesium contributes to normal muscle function and the normal functioning of the nervous system",
+          "narrative": "300 mg of magnesium per serving — bisglycinate form for high bioavailability."
+        },
+        {
+          "label": "Reduced tiredness and fatigue",
+          "claim_ref": "Magnesium and vitamin B6 contribute to the reduction of tiredness and fatigue",
+          "narrative": "Magnesium and vitamin B6 contribute to the reduction of tiredness and fatigue."
+        },
+        {
+          "label": "Cognitive & immune function",
+          "claim_ref": "Zinc contributes to normal cognitive function and the normal function of the immune system",
+          "narrative": "Zinc contributes to normal cognitive function and the normal function of the immune system."
+        },
+        {
+          "label": "Capsule convenience",
+          "claim_ref": null,
+          "narrative": "Once-daily 3-capsule serving — no added sugar, no artificial sweeteners, no artificial flavours."
+        }
+      ],
+      "target_audience": [
+        "Adults looking for a magnesium bisglycinate blend with B6 and zinc",
+        "People who prefer capsules over powders",
+        "Those who value EU-authorised claims over hype"
+      ],
+      "usp_bullets": [
+        "300 mg magnesium per serving (bisglycinate buffered)",
+        "Includes vitamin B6 (P5P), zinc, taurine, glycine",
+        "Once-daily 3-capsule routine",
+        "No added sugar, no artificial sweeteners or flavours"
+      ],
+      "warnings": [
+        "Not suitable for children",
+        "Not during pregnancy or breastfeeding",
+        "Consult a doctor if using medications",
+        "Do not use for more than 3 months consecutively without consulting a healthcare professional"
+      ],
+      "placeholder_image": {
+        "shape": "jar",
+        "label_lines": [
+          "MAGNESIUM",
+          "RELAX & RELEASE"
+        ],
+        "format_line": "90 capsules · 30 servings"
+      },
+      "shopify_metafields_extra": {},
+      "hero_testimonial": {
+        "stars": 5,
+        "quote": "Three capsules with dinner, a glass of water, and I’m done—clear routine, no sweeteners, and a straightforward label.",
+        "name": "Camilla J."
+      },
+      "usp_headline": "Highly Bioavailable Magnesium for Normal Electrolyte Balance",
+      "usp_bullets_detailed": [
+        {
+          "label": "Magnesium for muscles & nerves",
+          "body": "Contributes to normal muscle function and normal functioning of the nervous system."
+        },
+        {
+          "label": "Fatigue reduction",
+          "body": "Magnesium and vitamin B6 contribute to the reduction of tiredness and fatigue."
+        },
+        {
+          "label": "Cognitive & immune function",
+          "body": "Zinc contributes to normal cognitive function and normal immune function."
+        },
+        {
+          "label": "Capsule convenience",
+          "body": "Simple once-daily serving; no added sugar, no artificial sweeteners, and no artificial flavours."
+        }
+      ],
+      "brand_intro_line": "",
+      "testimonials_block_a": [
+        {
+          "stars": 5,
+          "quote": "Easy habit: three capsules with my evening meal. I like that it lists magnesium, vitamin B6, zinc, taurine, and glycine clearly.",
+          "name": "Jesper A."
+        },
+        {
+          "stars": 5,
+          "quote": "Capsules suit busy days; the once-daily serving keeps things simple.",
+          "name": "Vilma H."
+        },
+        {
+          "stars": 5,
+          "quote": "I keep the bottle by the kettle, so I remember the daily serving with food.",
+          "name": "Saga N."
+        },
+        {
+          "stars": 5,
+          "quote": "Clear label, capsule format, and no added sweeteners—that works for me.",
+          "name": "William P."
+        }
+      ],
+      "every_serving_contains": [
+        "Bioavailable magnesium bisglycinate & vitamin B6",
+        "Zinc (L-methionine)",
+        "L-Taurine and L-glycine amino acids",
+        "No added sugar, no artificial sweeteners, and no artificial flavours"
+      ],
+      "testimonials_block_b": [
+        {
+          "stars": 5,
+          "quote": "I switched to a capsule magnesium because it fits my evenings better. Three capsules with food is easy to remember, and I appreciate that the minerals and other ingredients are listed clearly.",
+          "name": "Emma T."
+        },
+        {
+          "stars": 5,
+          "quote": "At the office I keep a bottle in my drawer. I like the straightforward formulation—magnesium bisglycinate with vitamin B6 and zinc—and the once-daily routine.",
+          "name": "Rasmus V."
+        },
+        {
+          "stars": 5,
+          "quote": "On training days, I take my serving with dinner. The capsule format is quick, and I value the focus on authorised claims rather than hype.",
+          "name": "Freja M."
+        }
+      ],
+      "compare_routine": {
+        "subhead": "See how a simple, once-daily serving fits workdays, training days, and travel.",
+        "cta": "Try Magnesium Relax & Release"
+      },
+      "science_block": [
+        "Magnesium contributes to electrolyte balance, the reduction of tiredness and fatigue, normal energy-yielding metabolism, the normal functioning of the nervous system, and normal muscle function.",
+        "Vitamin B6 contributes to normal psychological function, normal functioning of the nervous system, and the reduction of tiredness and fatigue.",
+        "Zinc contributes to normal cognitive function, the protection of cells from oxidative stress, and normal immune function.",
+        "Taurine and glycine amino acids are included in the blend."
+      ],
+      "faq": [
+        {
+          "q": "What is Rawcreation Magnesium Relax & Release?",
+          "a": "A capsule supplement centered on magnesium bisglycinate with vitamin B6, zinc, taurine, and glycine."
+        },
+        {
+          "q": "When and how do I take it?",
+          "a": "Take 3 capsules once daily with food and a glass of water."
+        },
+        {
+          "q": "How much should I take, and how much is in there?",
+          "a": "Recommended dose: 3 capsules per day. Jar size: 90 capsules = 30 servings. Do not exceed the recommended daily amount."
+        },
+        {
+          "q": "Do I need to take it every day?",
+          "a": "Many customers choose a daily serving as part of a varied, balanced diet, and healthy lifestyle."
+        },
+        {
+          "q": "Who is this formula designed for?",
+          "a": "Adults looking for a magnesium bisglycinate blend with B6, zinc, taurine, and glycine in a simple capsule routine."
+        },
+        {
+          "q": "What other products/supplements does Magnesium Relax & Release replace?",
+          "a": "Magnesium Relax & Release is a straightforward way to take magnesium, vitamin B6, and zinc, together with taurine and glycine, in the same daily serving."
+        },
+        {
+          "q": "What makes Rawcreation Magnesium Relax & Release different?",
+          "a": "Magnesium Relax & Release uses magnesium bisglycinate as the mineral source with additional vitamins, minerals, and amino acids in a once-daily capsule format; no added sugar, no artificial sweeteners, and no artificial flavours."
+        },
+        {
+          "q": "What is in there (ingredients)?",
+          "a": "Magnesium (as magnesium bisglycinate buffered); Vitamin B6 (pyridoxal-5′-phosphate, P5P); Zinc (zinc L-methionine); L-Taurine; Glycine."
+        },
+        {
+          "q": "What can I expect?",
+          "a": "A simple capsule routine taken with food and water; experiences vary. Use daily as part of a varied, balanced diet, and healthy lifestyle."
+        },
+        {
+          "q": "How do I know if it’s right for me?",
+          "a": "Magnesium Relax & Release is a good fit if you prefer capsules, want an EU-authorised approach to magnesium, vitamin B6, and zinc and value a once-daily serving."
+        }
+      ],
+      "final_cta": {
+        "subhead": "Just three capsules a day as part of a varied, balanced diet, and healthy lifestyle.",
+        "cta": "Try Magnesium Relax & Release"
+      },
+      "top_benefits": [
+        "Highly bioavailable magnesium bisglycinate with vitamin B6, zinc, taurine, and glycine.",
+        "Magnesium contributes to normal muscle function and the normal functioning of the nervous system.",
+        "Magnesium and vitamin B6 contribute to the reduction of tiredness and fatigue and normal energy-yielding metabolism.",
+        "Zinc contributes to normal cognitive function and the normal function of the immune system."
+      ]
+    },
+    {
+      "slug": "creatine-monohydrate-300g",
+      "display_name": "Creatine Monohydrate",
+      "miljan_source_docs": {
+        "product_overview": "Starter Kit Products/PILLS & POWDERS/Creatine Monohydrate/Creatine Monohydrate - Product overview.docx",
+        "label_text": "Starter Kit Products/PILLS & POWDERS/Creatine Monohydrate/Creatine Monohydrate 300 g- Label Text.docx"
+      },
+      "category": "performance",
+      "form": "powder",
+      "format_descriptor": "300 g pouch · 60 servings",
+      "pack_size": {
+        "amount": 300,
+        "unit": "g"
+      },
+      "servings_per_pack": 60,
+      "serving_size": {
+        "amount": 5,
+        "unit": "g"
+      },
+      "servings_per_day": 1,
+      "directions": "Mix 1 serving (5 g) with water or your favourite beverage and consume once daily. For best results, take before or after exercise.",
+      "shelf_life_after_opening_months": 6,
+      "suggested_price_gbp": 19,
+      "vegan": true,
+      "gluten_free": true,
+      "added_sugar": false,
+      "allergens": [],
+      "specifications": [
+        "Allergen-free",
+        "Gluten-free",
+        "Unflavored",
+        "No added sugar",
+        "No artificial sweeteners",
+        "No artificial flavours"
+      ],
+      "ingredients_short": "Pure micronized Creatine Monohydrate — 5 g per serving",
+      "ingredients_full_label": "Micronized Creatine Monohydrate.",
+      "nutritional_per_100g": null,
+      "nutritional_per_serving": null,
+      "actives_per_serving": [
+        {
+          "name": "Creatine Monohydrate (micronized)",
+          "amount": "5,000 mg",
+          "nrv_pct": null
+        }
+      ],
+      "authorized_health_claims": [
+        {
+          "claim": "Creatine increases physical performance in successive bursts of short-term, high intensity exercise",
+          "supporting_nutrients": [
+            "Creatine"
+          ],
+          "regulation": "EFSA Article 13.1",
+          "dose_condition": "The beneficial effect is obtained with a daily intake of 3 g of creatine. This product provides 5 g per serving — condition met.",
+          "marketing_note": "Allowed core performance claim. Always state with the product context (training/exercise)."
+        },
+        {
+          "claim": "Daily intake of 3 g of creatine enhances the effect of resistance training on muscle strength in adults over the age of 55",
+          "supporting_nutrients": [
+            "Creatine"
+          ],
+          "regulation": "EFSA Article 13.5",
+          "dose_condition": "Daily intake of 3 g — met by the 5 g serving.",
+          "marketing_note": "Adults 55+ angle, factual."
+        }
+      ],
+      "botanical_soft_positioning": [],
+      "non_authorized_phrases_to_avoid": [
+        "promotes strength",
+        "supports muscle mass",
+        "muscle growth",
+        "faster recovery",
+        "greater strength gains",
+        "reduce muscle cell damage",
+        "weight gain",
+        "rapid mass gain",
+        "muscle building",
+        "boosts testosterone"
+      ],
+      "compliant_brand_story": "Pure micronized Creatine Monohydrate. One ingredient, no fillers, no flavour. 60 servings of 5 grams per 300-gram pouch — meeting the 3-gram-per-day EFSA threshold for the approved physical-performance claim.",
+      "non_compliant_example_for_training": "Build muscle faster, recover quicker, and gain mass in weeks with our premium creatine. (Why illegal: 'build muscle', 'recover quicker', 'gain mass' are unauthorised claims that go beyond the EFSA-approved physical-performance wording.)",
+      "compliant_headlines": [
+        "Five grams. One ingredient.",
+        "Pure creatine. Daily.",
+        "Performance, the EFSA way.",
+        "60 servings of micronized creatine.",
+        "Mix it. Take it. That's it."
+      ],
+      "key_benefits": [
+        {
+          "label": "Physical performance",
+          "claim_ref": "Creatine increases physical performance in successive bursts of short-term, high intensity exercise",
+          "narrative": "5 g of creatine per serving — exceeds the EFSA Article 13.1 daily intake of 3 g required for the physical-performance claim."
+        },
+        {
+          "label": "Adults 55+",
+          "claim_ref": "Daily intake of 3 g of creatine enhances the effect of resistance training on muscle strength in adults over the age of 55",
+          "narrative": "Daily creatine intake combined with resistance training — relevant to adults over 55."
+        },
+        {
+          "label": "Pure formulation",
+          "claim_ref": null,
+          "narrative": "Single ingredient: micronized Creatine Monohydrate. No fillers, no flavour, no sweeteners."
+        },
+        {
+          "label": "Fine micronization",
+          "claim_ref": null,
+          "narrative": "Highly refined for solubility — mixes cleanly into water or any beverage."
+        }
+      ],
+      "target_audience": [
+        "Athletes & fitness enthusiasts",
+        "Strength trainers & resistance trainers",
+        "Adults over 55 combining creatine with resistance training",
+        "Vegans and vegetarians (lower natural creatine levels)"
+      ],
+      "usp_bullets": [
+        "5,000 mg micronized creatine monohydrate per serving",
+        "60 servings per 300 g pouch",
+        "Single ingredient — no fillers, no flavour",
+        "Meets EFSA 3 g/day threshold for physical-performance claim"
+      ],
+      "warnings": [
+        "Not suitable for children",
+        "Not during pregnancy or breastfeeding",
+        "Consult a doctor if using medications",
+        "Do not use for more than 3 months consecutively without consulting a healthcare professional"
+      ],
+      "placeholder_image": {
+        "shape": "pouch",
+        "label_lines": [
+          "CREATINE",
+          "MONOHYDRATE"
+        ],
+        "format_line": "300 g · 60 servings"
+      },
+      "shopify_metafields_extra": {},
+      "purpose_of_use": "Creatine Monohydrate is a widely studied ingredient commonly used by individuals engaged in physical activity. It plays a role in energy metabolism and is frequently incorporated into fitness and training routines. Our Micronized Creatine Monohydrate is finely processed for superior solubility and absorption, making it easy to mix and use daily. With 5 grams of pure creatine per serving, this formula is designed for individuals looking to enhance their training routine and overall wellness. This product is designed for individuals looking to: Engage in high-intensity exercise and training Support energy availability during workouts Maintain hydration and muscle fullness Incorporate post-exercise support into their routine Maintain muscle health over time",
+      "target_audience_full": [
+        "Athletes & fitness enthusiasts",
+        "Strength trainers & bodybuilders",
+        "Runners & endurance athletes",
+        "Adults focused on maintaining muscle health",
+        "Vegetarians & vegans with lower natural creatine levels"
+      ],
+      "why_youll_love_it": "Effortless to mix. Easy to use. A staple for anyone looking to make the most out of their workouts and active lifestyle.",
+      "formula_conclusion": "Creatine Monohydrate is one of the most researched ingredients in the fitness and wellness space. This formula features Micronized Creatine Monohydrate, offering superior solubility and absorption. With 5 grams of creatine per serving, it provides a pure and simple option without unnecessary additives, making it a convenient choice for individuals incorporating creatine into their daily routine.",
+      "key_health_benefits_long": [
+        {
+          "label": "Physical Activity Support",
+          "narrative": "Frequently used by individuals engaged in strength training and high-intensity exercise."
+        },
+        {
+          "label": "Energy Metabolism",
+          "narrative": "Plays a role in the body's natural energy processes."
+        },
+        {
+          "label": "Post-Exercise Use",
+          "narrative": "Commonly included in routines focused on recovery."
+        },
+        {
+          "label": "Hydration & Muscle Fullness",
+          "narrative": "Can be used as part of a hydration strategy."
+        },
+        {
+          "label": "General Well-Being",
+          "narrative": "Suitable for those maintaining an active lifestyle."
+        }
+      ],
+      "scientific_evidence": [
+        {
+          "citation": "Wu SH, Chen KL, Hsu C, et al. Creatine Supplementation for Muscle Growth: A Scoping Review of Randomized Clinical Trials from 2012 to 2021. Nutrients. 2022;14(6):1255. Published 2022 Mar 16. doi:10.3390/nu14061255",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8949037/",
+          "summary": "This scoping review, published in Nutrients and conducted by researchers from Taiwan, analyzed 16 randomized controlled trials from 2012 to 2021 to assess the effects of creatine supplementation on muscle growth across various populations. The findings indicated that creatine supplementation effectively promotes muscle growth in healthy young adults, especially when combined with adequate training."
+        },
+        {
+          "citation": "Jaramillo AP, Jaramillo L, Castells J, et al. Effectiveness of Creatine in Metabolic Performance: A Systematic Review and Meta-Analysis. Cureus. 2023;15(9):e45282. Published 2023 Sep 15. doi:10.7759/cureus.45282",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10503229/",
+          "summary": "​This systematic review and meta-analysis, published in Cureus by researchers from Ecuador, assessed creatine's impact on metabolic performance across various age groups. Analyzing 10 randomized clinical trials, the study found that creatine supplementation significantly enhanced performance in both aerobic and anaerobic exercises compared to placebos. Notably, athletes in endurance sports like long-distance running, cycling, and triathlons experienced performance improvements with creatine use. Additionally, individuals over 50 engaging in resistance training benefited from creatine, especially when combined with supplements like β-hydroxy β-methylbutyrate (HMB). These findings suggest that creatine positively influences metabolic outcomes and exercise performance across diverse populations."
+        },
+        {
+          "citation": "Tarnopolsky MA, Roy BD, MacDonald JR. A randomized, controlled trial of creatine monohydrate in patients with mitochondrial cytopathies. Muscle Nerve. 1997;20(12):1502-1509. doi:10.1002/(sici)1097-4598(199712)20:12<1502::aid-mus4>3.0.co;2-c",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9390662/",
+          "summary": "This randomized, controlled trial, published in Muscle & Nerve and conducted by researchers at McMaster University Medical Center in Canada, investigated the effects of creatine monohydrate supplementation on muscle strength in patients with mitochondrial cytopathies. Seven patients received creatine monohydrate (5 grams twice daily for 14 days, followed by 2 grams twice daily for 7 days) in a crossover design. The study measured activities of daily living, handgrip strength, lactate levels, dorsiflexor strength, and aerobic cycling performance. Results showed significant increases in handgrip strength and non-ischemic dorsiflexion torque after creatine supplementation, along with elevated post-exercise lactate levels. However, there were no changes in other measured variables. The study concluded that creatine monohydrate enhances strength in high-intensity anaerobic and aerobic activities in patients with mitochondrial cytopathies but does not affect lower-intensity aerobic activities."
+        },
+        {
+          "citation": "Wax B, Kerksick CM, Jagim AR, Mayo JJ, Lyons BC, Kreider RB. Creatine for Exercise and Sports Performance, with Recovery Considerations for Healthy Populations. Nutrients. 2021;13(6):1915. Published 2021 Jun 2. doi:10.3390/nu13061915",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8228369/",
+          "summary": "This comprehensive review, published in Nutrients, examines the effects of creatine supplementation on exercise performance and recovery in healthy individuals. The authors highlight that creatine supplementation consistently increases intramuscular creatine stores, leading to enhanced adenosine triphosphate (ATP) resynthesis. This enhancement is associated with several performance benefits, including increased maximal strength, power output, sprint performance, and fat-free mass. Additionally, creatine may expedite recovery between intense exercise bouts by reducing muscle damage and promoting faster restoration of force production. Overall, the evidence supports creatine's efficacy in boosting high-intensity, short-duration exercise performance and aiding recovery in healthy populations."
+        },
+        {
+          "citation": "Kreider RB, Kalman DS, Antonio J, et al. International Society of Sports Nutrition position stand: safety and efficacy of creatine supplementation in exercise, sport, and medicine. J Int Soc Sports Nutr. 2017;14:18. Published 2017 Jun 13. doi:10.1186/s12970-017-0173-z",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5469049/",
+          "summary": "​This position stand by the International Society of Sports Nutrition, published in the Journal of the International Society of Sports Nutrition, provides a comprehensive review of the safety and efficacy of creatine supplementation in exercise, sport, and medicine. The authors conclude that creatine monohydrate is the most effective ergogenic nutritional supplement currently available to athletes, enhancing high-intensity exercise capacity and lean body mass during training. Beyond athletic performance, research indicates that creatine supplementation may improve post-exercise recovery, injury prevention, thermoregulation, rehabilitation, and neuroprotection in cases of concussion and spinal cord injuries. Additionally, creatine has been studied for potential therapeutic benefits in various clinical conditions, including neurodegenerative diseases (e.g., muscular dystrophy, Parkinson's, Huntington's disease), diabetes, osteoarthritis, fibromyalgia, aging, brain and heart ischemia, adolescent depression, and pregnancy. The review also emphasizes that both short-term and long-term creatine supplementation (up to 30 grams per day for five years) is safe and well-tolerated in healthy individuals and various patient populations, ranging from infants to the elderly. Ensuring habitual low dietary creatine ingestion (e.g., 3 grams per day) throughout the lifespan may provide significant health benefits."
+        },
+        {
+          "citation": "Wax B, Kerksick CM, Jagim AR, Mayo JJ, Lyons BC, Kreider RB. Creatine for Exercise and Sports Performance, with Recovery Considerations for Healthy Populations. Nutrients. 2021;13(6):1915. Published 2021 Jun 2. doi:10.3390/nu13061915",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34199588/",
+          "summary": "​This comprehensive review, published in Nutrients, examines the effects of creatine supplementation on exercise performance and recovery in healthy individuals. The authors highlight that creatine supplementation consistently increases intramuscular creatine stores, leading to enhanced adenosine triphosphate (ATP) resynthesis. This enhancement is associated with several performance benefits, including increases in maximal strength, power output, sprint performance, and fat-free mass. Additionally, creatine may expedite recovery between intense exercise bouts by reducing muscle damage and promoting faster restoration of force production. However, the review notes inconsistent findings regarding creatine's benefits for intermittent and continuous endurance-type exercises, as well as in activities where increased body mass might hinder performance. Overall, the evidence supports creatine's efficacy in boosting high-intensity, short-duration exercise performance and aiding recovery in healthy populations."
+        },
+        {
+          "citation": "Avgerinos KI, Spyrou N, Bougioukas KI, Kapogiannis D. Effects of creatine supplementation on cognitive function of healthy individuals: A systematic review of randomized controlled trials. Exp Gerontol. 2018;108:166-173. doi:10.1016/j.exger.2018.04.013",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6093191/",
+          "summary": "​This systematic review, published in Experimental Gerontology, analyzed six randomized controlled trials involving 281 healthy individuals to assess the effects of oral creatine supplementation on cognitive function. The findings suggest that creatine may improve short-term memory and intelligence/reasoning skills. However, results were inconsistent for other cognitive domains, such as long-term memory, spatial memory, attention, and executive function."
+        },
+        {
+          "citation": "Olsen S, Aagaard P, Kadi F, et al. Creatine supplementation augments the increase in satellite cell and myonuclei number in human skeletal muscle induced by strength training [published correction appears in J Physiol. 2006 Sep 15;575(Pt 3):971]. J Physiol. 2006;573(Pt 2):525-534. doi:10.1113/jphysiol.2006.107359",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1779717/",
+          "summary": "This study, published in The Journal of Physiology, investigated how creatine and protein supplementation affect muscle growth during 16 weeks of strength training. Thirty-two healthy men, aged 19–26, were divided into groups receiving creatine, protein, or a placebo, while a fourth group did not train. Muscle biopsies showed that all training groups experienced increases in satellite cells and myonuclei, essential for muscle growth. However, the creatine group had sigxnificantly greater increases, especially in the early weeks. This led to enhanced muscle fiber growth compared to the other groups. The findings suggest that combining creatine supplementation with strength training amplifies muscle growth by boosting satellite cell and myonuclei numbers"
+        }
+      ]
+    },
+    {
+      "slug": "ibcaa-2-1-1",
+      "display_name": "iBCAA 2:1:1",
+      "miljan_source_docs": {
+        "product_overview": "Starter Kit Products/PILLS & POWDERS/iBCAA 2_1_1/iBCAA - Product overview.docx",
+        "label_text": "Starter Kit Products/PILLS & POWDERS/iBCAA 2_1_1/iBCAA Instantised 2_1_1 (unflavored) 300 g- Label Text.docx"
+      },
+      "category": "recovery",
+      "form": "powder",
+      "format_descriptor": "300 g pouch · 30–60 servings",
+      "pack_size": {
+        "amount": 300,
+        "unit": "g"
+      },
+      "servings_per_pack": 60,
+      "serving_size": {
+        "amount": 5,
+        "unit": "g"
+      },
+      "servings_per_day": 1,
+      "directions": "Take 1–2 servings (5–10 g) daily, mixed with water or your preferred beverage. For optimal results, consume before, during, or after exercise.",
+      "shelf_life_after_opening_months": 6,
+      "suggested_price_gbp": 22,
+      "vegan": true,
+      "gluten_free": true,
+      "added_sugar": false,
+      "allergens": [],
+      "specifications": [
+        "Allergen-free",
+        "Gluten-free",
+        "Unflavored",
+        "No added sugar",
+        "No artificial sweeteners",
+        "Vegan-sourced"
+      ],
+      "ingredients_short": "Instantized vegan Branched-Chain Amino Acids — L-Leucine / L-Isoleucine / L-Valine in a 2:1:1 ratio",
+      "ingredients_full_label": "Instantized Vegan Branched-Chain Amino Acids (L-Leucine, L-Isoleucine, L-Valine).",
+      "nutritional_per_100g": null,
+      "nutritional_per_serving": null,
+      "actives_per_serving": [
+        {
+          "name": "L-Leucine",
+          "amount": "2,250 mg",
+          "nrv_pct": null
+        },
+        {
+          "name": "L-Isoleucine",
+          "amount": "1,125 mg",
+          "nrv_pct": null
+        },
+        {
+          "name": "L-Valine",
+          "amount": "1,125 mg",
+          "nrv_pct": null
+        }
+      ],
+      "authorized_health_claims": [],
+      "botanical_soft_positioning": [
+        {
+          "botanical": "L-Leucine / L-Isoleucine / L-Valine",
+          "allowed": "Three essential branched-chain amino acids; the body cannot produce them on its own",
+          "forbidden": "Builds muscle / accelerates recovery / prevents soreness / increases strength"
+        }
+      ],
+      "non_authorized_phrases_to_avoid": [
+        "muscle building",
+        "builds muscle",
+        "faster recovery",
+        "accelerates recovery",
+        "prevents muscle breakdown",
+        "anti-catabolic",
+        "increases strength",
+        "boosts performance",
+        "reduces soreness",
+        "reduces DOMS",
+        "endurance booster",
+        "energy boost"
+      ],
+      "compliant_brand_story": "Instantized vegan BCAAs in the well-known 2:1:1 ratio of L-Leucine, L-Isoleucine, and L-Valine. Three essential amino acids that the body cannot produce on its own — included here as a clean, unflavored powder that mixes easily into water or any beverage.",
+      "non_compliant_example_for_training": "Crush your workouts with our anti-catabolic BCAAs that build muscle faster and prevent soreness. (Why illegal: BCAAs have no authorised EU health claims. 'Build muscle', 'prevent soreness', 'anti-catabolic' are all unauthorised effect claims.)",
+      "compliant_headlines": [
+        "Three amino acids. One scoop.",
+        "Instantized BCAAs in 2:1:1.",
+        "Vegan-sourced essential amino acids.",
+        "Mixes clean. Tastes neutral.",
+        "BCAAs without the marketing fluff."
+      ],
+      "key_benefits": [
+        {
+          "label": "Three essential amino acids",
+          "claim_ref": null,
+          "narrative": "L-Leucine, L-Isoleucine, and L-Valine — three branched-chain amino acids the body cannot produce on its own."
+        },
+        {
+          "label": "Vegan-sourced",
+          "claim_ref": null,
+          "narrative": "Plant-fermented amino acids. No animal-derived ingredients."
+        },
+        {
+          "label": "Instantized",
+          "claim_ref": null,
+          "narrative": "Finely processed for instant solubility — no clumping in cold water."
+        },
+        {
+          "label": "Clean label",
+          "claim_ref": null,
+          "narrative": "One ingredient blend — no flavours, no sweeteners, no fillers."
+        }
+      ],
+      "target_audience": [
+        "Athletes & fitness enthusiasts looking for a clean BCAA source",
+        "Vegans and vegetarians seeking plant-sourced amino acids",
+        "Adults wanting an unflavored, additive-free BCAA powder"
+      ],
+      "usp_bullets": [
+        "5,000 mg BCAAs per serving (2:1:1 ratio)",
+        "L-Leucine 2,250 mg / L-Isoleucine 1,125 mg / L-Valine 1,125 mg",
+        "Instantized for clean solubility",
+        "Vegan-sourced, unflavored, no additives"
+      ],
+      "warnings": [
+        "Not suitable for children",
+        "Not during pregnancy or breastfeeding",
+        "Consult a doctor if using medications",
+        "Do not use for more than 3 months consecutively without consulting a healthcare professional"
+      ],
+      "placeholder_image": {
+        "shape": "pouch",
+        "label_lines": [
+          "iBCAA",
+          "2:1:1"
+        ],
+        "format_line": "300 g · 30–60 servings"
+      },
+      "shopify_metafields_extra": {
+        "compliance_warning": "BCAAs have no authorised EU health claims. Do NOT use any health-effect language in marketing copy."
+      },
+      "purpose_of_use": "iBCAA 2:1:1 is a high-quality Instantized Vegan Branched-Chain Amino Acid (BCAA) formula, designed to mix effortlessly and support individuals engaged in physical activity. This unflavored, easy-to-use powder provides L-Leucine, L-Isoleucine, and L-Valine in a 2:1:1 ratio, a well-known balance for those incorporating BCAAs into their fitness and training routines. Our iBCAA 2:1:1 is instantized for superior solubility and absorption, ensuring easy mixing with water, juice, or any preferred beverage. With 5 grams of pure BCAAs per serving, this formula is ideal for those looking to complement their training regimen and overall wellness. This product is designed for individuals looking to:",
+      "target_audience_full": [
+        "Athletes & fitness enthusiasts",
+        "Strength trainers & bodybuilders",
+        "Runners & endurance athletes",
+        "Adults focused on maintaining muscle health",
+        "Vegetarians & vegans looking for a plant-based amino acid source"
+      ],
+      "why_youll_love_it": "Effortless to mix. Easy to use. A staple for anyone looking to fuel their training and active lifestyle.",
+      "formula_conclusion": "iBCAA 2:1:1 is an instantized, high-purity formula designed for seamless mixing and optimal absorption. With 5 grams of BCAAs per serving, this unflavored powder offers a clean and effective option without unnecessary additives. Whether you're an athlete, fitness enthusiast, or someone looking for a plant-based amino acid source, this formula is a convenient and reliable choice.",
+      "key_health_benefits_long": [
+        {
+          "label": "Physical Activity Support",
+          "narrative": "Frequently used by individuals engaged in strength training and high-intensity exercise."
+        },
+        {
+          "label": "Amino Acid Replenishment",
+          "narrative": "Provides three essential branched-chain amino acids that the body cannot produce on its own."
+        },
+        {
+          "label": "Post-Exercise Use",
+          "narrative": "Commonly included in post-workout routines."
+        },
+        {
+          "label": "General Well-Being",
+          "narrative": "Suitable for those maintaining an active lifestyle."
+        }
+      ],
+      "scientific_evidence": [
+        {
+          "citation": "Kim DH, Kim SH, Jeong WS, Lee HY. Effect of BCAA intake during endurance exercises on fatigue substances, muscle damage substances, and energy metabolism substances. J Exerc Nutrition Biochem. 2013;17(4):169-180. doi:10.5717/jenb.2013.17.4.169",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4241904/",
+          "summary": "This study, published in The Journal of the International Society of Sports Nutrition, examined the effects of branched-chain amino acid (BCAA) supplementation on fatigue, muscle damage, and energy metabolism during endurance exercise. Twenty-six college-aged men were divided into a BCAA group and a placebo group, then performed cycling at 70% VO₂max until exhaustion. The BCAA group showed lower levels of muscle damage markers, including creatine kinase and lactate dehydrogenase, after exercise. Additionally, glucose levels declined while free fatty acids increased post-exercise. These findings suggest that BCAA supplementation may reduce muscle damage and influence energy metabolism during endurance training."
+        },
+        {
+          "citation": "Koba T, Hamada K, Sakurai M, et al. Branched-chain amino acids supplementation attenuates the accumulation of blood lactate dehydrogenase during distance running. J Sports Med Phys Fitness. 2007;47(3):316-322.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17641599/",
+          "summary": "This study, published in The Journal of Sports Medicine and Physical Fitness, investigated the effects of branched-chain amino acids (BCAA) supplementation on muscle damage during distance running. Eight male distance runners participated in a double-blind crossover study, consuming either a BCAA-enriched drink or a placebo during a 25-kilometer run. Blood samples showed that BCAA supplementation maintained blood BCAA levels and significantly reduced the accumulation of lactate dehydrogenase (LDH), a marker of muscle damage, compared to the placebo. These findings suggest that BCAA supplementation during prolonged exercise may help reduce muscle tissue damage."
+        },
+        {
+          "citation": "Karvinen S, Korhonen TK, Kiviö R, et al. Branched-chain amino acid supplementation and voluntary running have distinct effects on the serum metabolome of rats with high or low intrinsic aerobic capacity. Front Nutr. 2024;11:1450386. Published 2024 Nov 19. doi:10.3389/fnut.2024.1450386",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11611553/",
+          "summary": "​This study investigated the effects of branched-chain amino acid (BCAA) supplementation and voluntary running on metabolism in rats bred for high (HCR) or low (LCR) intrinsic aerobic capacity. Sixty-four female rats were divided into groups based on diet (control or BCAA-supplemented) and access to running wheels (runners or non-runners). The findings revealed that BCAA supplementation had a more pronounced impact on LCR rats, leading to reduced voluntary running distances and alterations in serine metabolism. In contrast, voluntary running increased food intake and energy expenditure but had minimal effects on the serum metabolome, particularly in HCR rats. These results suggest that combining BCAA supplementation with running activity may offer metabolic benefits, especially in individuals with lower aerobic capacity."
+        },
+        {
+          "citation": "Salem A, Trabelsi K, Jahrami H, et al. Branched-Chain Amino Acids Supplementation and Post-Exercise Recovery: An Overview of Systematic Reviews. J Am Nutr Assoc. 2024;43(4):384-396. doi:10.1080/27697061.2023.2297899",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38241335/",
+          "summary": "This overview of systematic reviews, published in the Journal of the American Nutrition Association, assessed the effects of branched-chain amino acids (BCAA) supplementation on post-exercise recovery. The analysis included 11 systematic reviews, seven of which contained meta-analyses. The findings indicate that BCAA supplementation effectively reduces post-exercise muscle damage biomarkers, particularly creatine kinase (CK) levels, and alleviates muscle soreness. However, BCAA supplementation showed no significant impact on muscle performance recovery. The study concludes that while BCAA supplementation can mitigate muscle damage and soreness following exercise, it does not enhance muscle performance during recovery."
+        },
+        {
+          "citation": "Ra SG, Miyazaki T, Kojima R, et al. Effect of BCAA supplement timing on exercise-induced muscle soreness and damage: a pilot placebo-controlled double-blind study. J Sports Med Phys Fitness. 2018;58(11):1582-1591. doi:10.23736/S0022-4707.17.07638-1",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28944645/",
+          "summary": "​This pilot placebo-controlled double-blind study, published in The Journal of Sports Medicine and Physical Fitness, investigated the timing effects of branched-chain amino acid (BCAA) supplementation on delayed onset muscle soreness (DOMS) and exercise-induced muscle damage (EIMD). Fifteen young men were divided into three groups: a control group receiving a placebo before and after exercise, a PRE group receiving BCAAs before exercise and a placebo after, and a POST group receiving a placebo before exercise and BCAAs after. Participants performed 30 repetitions of eccentric exercise with the non-dominant arm. The PRE group exhibited significantly reduced DOMS, upper arm circumference, and serum activities of muscle damage markers (creatine kinase, lactate dehydrogenase, and aldolase) compared to the control group. These findings suggest that pre-exercise BCAA supplementation may be more effective in attenuating muscle soreness and damage induced by eccentric exercise."
+        },
+        {
+          "citation": "Shimomura Y, Murakami T, Nakai N, Nagasaki M, Harris RA. Exercise promotes BCAA catabolism: effects of BCAA supplementation on skeletal muscle during exercise. J Nutr. 2004;134(6 Suppl):1583S-1587S. doi:10.1093/jn/134.6.1583S",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15173434/",
+          "summary": "This review, published in The Journal of Nutrition, examines how exercise influences branched-chain amino acid (BCAA) metabolism and the effects of BCAA supplementation on skeletal muscle during physical activity. The authors explain that exercise activates the branched-chain α-keto acid dehydrogenase (BCKDH) complex, a key enzyme in BCAA catabolism, leading to increased BCAA oxidation. They also discuss how fatty acids, serving as ligands for peroxisome proliferator-activated receptor-alpha (PPARα), may regulate BCAA metabolism by promoting fatty acid oxidation. Furthermore, the review highlights that BCAA supplementation before and after exercise can decrease exercise-induced muscle damage and promote muscle protein synthesis, suggesting potential benefits for athletes and individuals engaged in regular physical activity."
+        },
+        {
+          "citation": "Gualano AB, Bozza T, Lopes De Campos P, et al. Branched-chain amino acids supplementation enhances exercise capacity and lipid oxidation during endurance exercise after muscle glycogen depletion. J Sports Med Phys Fitness. 2011;51(1):82-88.",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21297567/",
+          "summary": "This randomized controlled trial, published in The Journal of Sports Medicine and Physical Fitness, investigated the effects of branched-chain amino acids (BCAA) supplementation on exercise performance and lipid oxidation in glycogen-depleted individuals. Seven male volunteers underwent a double-blind crossover design, receiving either BCAA supplementation (300 mg/kg/day) or a placebo (maltodextrin) for three days. On the second day, participants completed an exercise protocol to deplete muscle glycogen. On the third day, they performed an exhaustive exercise test, during which time to exhaustion, respiratory exchange ratio (RER), plasma glucose, free fatty acids (FFA), blood ketones, and lactate levels were measured. The BCAA supplementation resulted in a 17.2% increase in time to exhaustion compared to the placebo. Additionally, the BCAA group exhibited a reduced RER and higher plasma glucose levels during the exhaustive exercise test. These findings suggest that BCAA supplementation enhances endurance capacity and promotes lipid oxidation in glycogen-depleted subjects."
+        },
+        {
+          "citation": "Khemtong C, Kuo CH, Chen CY, Jaime SJ, Condello G. Does Branched-Chain Amino Acids (BCAAs) Supplementation Attenuate Muscle Damage Markers and Soreness after Resistance Exercise in Trained Males? A Meta-Analysis of Randomized Controlled Trials. Nutrients. 2021;13(6):1880. Published 2021 May 31. doi:10.3390/nu13061880",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8230327/",
+          "summary": "​This meta-analysis, published in Nutrients, evaluated the effects of branched-chain amino acids (BCAAs) supplementation on muscle damage markers and soreness following resistance exercise in trained males. Analyzing nine randomized controlled trials, the study found that BCAA supplementation significantly reduced creatine kinase (CK) levels at less than 24, 24, and 48 hours post-exercise, indicating decreased muscle damage. Additionally, muscle soreness was notably reduced at less than 24 hours post-exercise, though no significant effects were observed at 24 and 48 hours. These findings suggest that BCAA supplementation can effectively attenuate muscle damage and early-onset muscle soreness after resistance exercise in trained males."
+        }
+      ],
+      "designed_for_bullets": [
+        "Engage in high-intensity exercise and training",
+        "Support amino acid replenishment during workouts",
+        "Incorporate post-exercise support into their routine",
+        "Maintain muscle health over time",
+        "Complement a plant-based diet with essential amino acids"
+      ]
+    },
+    {
+      "slug": "brown-rice-protein-chocolate",
+      "display_name": "Brown Rice Protein (Chocolate)",
+      "miljan_source_docs": {
+        "product_overview": "Starter Kit Products/PILLS & POWDERS/Brown Rice Proteins/Brown Rice Protein (Chocolate) - Product Overview.docx",
+        "label_text": "Starter Kit Products/PILLS & POWDERS/Brown Rice Proteins/Brown Rice Protein (Chocolate) 500 g- Label Text.docx"
+      },
+      "category": "protein",
+      "form": "powder",
+      "format_descriptor": "500 g pouch · 25 servings",
+      "pack_size": {
+        "amount": 500,
+        "unit": "g"
+      },
+      "servings_per_pack": 25,
+      "serving_size": {
+        "amount": 20,
+        "unit": "g"
+      },
+      "servings_per_day": 1,
+      "directions": "Add 20 g (1 scoop) to 250 ml water, smoothie or vegan milk. Shake or blend into a creamy shake.",
+      "shelf_life_after_opening_months": 2,
+      "suggested_price_gbp": 28,
+      "vegan": true,
+      "gluten_free": true,
+      "added_sugar": false,
+      "allergens": [],
+      "specifications": [
+        "Vegan",
+        "Organic agricultural ingredients (100%)",
+        "Plant-based",
+        "No added sugar",
+        "Naturally sweetened with stevia"
+      ],
+      "ingredients_short": "Fermented organic brown rice protein with cacao and lucuma — 14 g protein per 20 g serving",
+      "ingredients_full_label": "Organic brown rice protein powder*, sunflower protein*, cacao powder* (13%), lucuma powder*, carob powder*, vanilla extract*, thickener (xanthan gum), chocolate flavour, Himalayan salt, natural stevia. *Organic origin. 100% of agricultural ingredients are organically grown.",
+      "nutritional_per_100g": {
+        "energy_kj": 1603,
+        "energy_kcal": 380,
+        "fat_g": 7,
+        "saturated_fat_g": 3,
+        "carbohydrate_g": 16.2,
+        "sugars_g": 1.9,
+        "protein_g": 67.6,
+        "fibre_g": 8.8,
+        "salt_g": 0.31
+      },
+      "nutritional_per_serving": {
+        "energy_kj": 320.6,
+        "energy_kcal": 76,
+        "fat_g": 1.4,
+        "saturated_fat_g": 0.6,
+        "carbohydrate_g": 3.24,
+        "sugars_g": 0.38,
+        "protein_g": 14,
+        "fibre_g": 1.76,
+        "salt_g": 0.062
+      },
+      "actives_per_serving": [
+        {
+          "name": "Plant protein blend (rice + sunflower)",
+          "amount": "14 g",
+          "nrv_pct": 28
+        },
+        {
+          "name": "Cacao",
+          "amount": "~2.6 g (13% of formula)",
+          "nrv_pct": null
+        }
+      ],
+      "authorized_health_claims": [
+        {
+          "claim": "High in protein",
+          "supporting_nutrients": [
+            "Protein"
+          ],
+          "regulation": "EU 1924/2006 Annex (high in protein: ≥20% of energy from protein)",
+          "dose_condition": "Per 100 g: 67.6 g protein = 270 kcal of 380 kcal total = 71% of energy from protein. Condition met (≥20%).",
+          "marketing_note": "Front-of-pack 'High in protein' claim allowed."
+        },
+        {
+          "claim": "Protein contributes to a growth in muscle mass",
+          "supporting_nutrients": [
+            "Protein"
+          ],
+          "regulation": "EU 432/2012",
+          "dose_condition": "Per serving: 14 g protein. EU condition: significant amount of protein per serving (typically ≥12% of energy as protein, met).",
+          "marketing_note": "Allowed as long as the product is 'high in protein'."
+        },
+        {
+          "claim": "Protein contributes to the maintenance of muscle mass",
+          "supporting_nutrients": [
+            "Protein"
+          ],
+          "regulation": "EU 432/2012",
+          "marketing_note": "Allowed."
+        },
+        {
+          "claim": "Protein contributes to the maintenance of normal bones",
+          "supporting_nutrients": [
+            "Protein"
+          ],
+          "regulation": "EU 432/2012",
+          "marketing_note": "Allowed."
+        }
+      ],
+      "botanical_soft_positioning": [
+        {
+          "botanical": "Cacao",
+          "allowed": "Naturally provides chocolate flavour",
+          "forbidden": "Antioxidant superfood / boosts mood / heart health"
+        },
+        {
+          "botanical": "Lucuma",
+          "allowed": "Plant-derived natural flavour",
+          "forbidden": "Low-glycemic / blood-sugar-friendly (medical claim)"
+        }
+      ],
+      "non_authorized_phrases_to_avoid": [
+        "muscle building",
+        "build muscle",
+        "muscle growth booster",
+        "anabolic",
+        "anti-catabolic",
+        "post-workout recovery",
+        "faster recovery",
+        "promotes muscle synthesis",
+        "suppresses appetite",
+        "weight loss aid",
+        "fat burner"
+      ],
+      "compliant_brand_story": "Fermented organic brown rice protein blended with sunflower protein, cacao, and lucuma. 14 g of plant protein per 20 g serving, naturally sweetened with stevia. As part of a varied, balanced diet, protein contributes to a growth in and maintenance of muscle mass and to the maintenance of normal bones.",
+      "non_compliant_example_for_training": "Build lean muscle and recover faster with our anabolic brown rice protein. (Why illegal: 'build lean muscle' and 'recover faster' as effects, 'anabolic' as functional claim — beyond authorised wording.)",
+      "compliant_headlines": [
+        "High in protein. Plant-based.",
+        "14 grams of plant protein. Every scoop.",
+        "Vegan protein. Honest formula.",
+        "Brown rice protein, fermented, organic.",
+        "Chocolate, naturally."
+      ],
+      "key_benefits": [
+        {
+          "label": "High in protein",
+          "claim_ref": "High in protein",
+          "narrative": "67.6 g protein per 100 g — qualifies for the 'high in protein' claim under EU 1924/2006."
+        },
+        {
+          "label": "Muscle mass",
+          "claim_ref": "Protein contributes to a growth in and maintenance of muscle mass",
+          "narrative": "14 g of plant protein per serving."
+        },
+        {
+          "label": "Bone health",
+          "claim_ref": "Protein contributes to the maintenance of normal bones",
+          "narrative": "Protein supports the maintenance of normal bones."
+        },
+        {
+          "label": "Vegan & organic",
+          "claim_ref": null,
+          "narrative": "100% of agricultural ingredients are organically grown. Plant-based, vegan-friendly."
+        }
+      ],
+      "target_audience": [
+        "Vegans and vegetarians wanting a plant-based protein",
+        "People with dairy allergies or sensitivities",
+        "Adults looking to maintain muscle mass and bone health",
+        "Athletes seeking a clean post-training protein"
+      ],
+      "usp_bullets": [
+        "14 g protein per 20 g serving",
+        "Fermented organic brown rice protein + sunflower protein",
+        "Naturally sweetened with stevia, no added sugar",
+        "Vegan, gluten-free, organic"
+      ],
+      "warnings": [
+        "Not suitable for children",
+        "Not during pregnancy or breastfeeding",
+        "Consult a doctor if using medications",
+        "Do not use for more than 3 months consecutively without consulting a healthcare professional"
+      ],
+      "placeholder_image": {
+        "shape": "pouch",
+        "label_lines": [
+          "BROWN RICE PROTEIN",
+          "CHOCOLATE"
+        ],
+        "format_line": "500 g · 25 servings"
+      },
+      "shopify_metafields_extra": {},
+      "ingredient_narrative": "INGREDIENTS 1. Brown Rice Protein: A High-Quality Plant-Based Protein Source Brown rice protein is a highly bioavailable, plant-based protein that provides all essential amino acids necessary for muscle repair, energy production, and overall wellness. It is an excellent alternative to whey protein, especially for those with dairy allergies or sensitivities. With a high protein content, it supports lean muscle growth, satiety, and metabolic function. Additionally, brown rice protein is easily digestible and hypoallergenic, making it a suitable option for individuals with dietary restrictions. Rich in branched-chain amino acids (BCAAs), it aids in muscle recovery and endurance, making it an ideal protein source for athletes and active individuals.",
+      "scientific_evidence": [
+        {
+          "citation": "Joy JM, Lowery RP, Wilson JM, et al. The effects of 8 weeks of whey or rice protein supplementation on body composition and exercise performance. Nutr J. 2013;12:86. Published 2013 Jun 20. doi:10.1186/1475-2891-12-86",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3698202/",
+          "summary": "A study conducted by researchers at The University of Tampa, published in Nutrition Journal, investigated the effects of whey and rice protein supplementation on body composition and exercise performance. Over eight weeks, 24 male participants engaged in resistance training and consumed either 48 grams of whey protein isolate or rice protein isolate immediately after their workouts. The results showed significant improvements in muscle mass, strength, and fat loss in both groups, with no notable differences between the two. These findings suggest that rice protein supplementation is as effective as whey protein in supporting muscle growth and exercise performance."
+        },
+        {
+          "citation": "Kalman DS. Amino Acid Composition of an Organic Brown Rice Protein Concentrate and Isolate Compared to Soy and Whey Concentrates and Isolates. Foods. 2014;3(3):394-402. Published 2014 Jun 30. doi:10.3390/foods3030394",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5302255/",
+          "summary": "A study conducted by Dr. Douglas S. Kalman, published in Foods, analyzed the amino acid composition of organic brown rice protein concentrate (Oryzatein-80™) and isolate (Oryzatein-90™). The analysis revealed that both forms contain approximately 78% total amino acids by weight, with 36% being essential amino acids and 18% branched-chain amino acids. These profiles are comparable to those of raw and cooked brown rice, except for a 3% lower glutamic acid content in the concentrate and isolate. When compared to soy protein isolate, Oryzatein-90™ exhibited a similar amino acid profile. However, whey protein isolate had higher total, essential, and branched-chain amino acid contents by 20%, 39%, and 33%, respectively, than Oryzatein-90™. These findings suggest that organic brown rice protein can serve as a valuable plant-based protein source, though it contains lower levels of certain amino acids compared to whey protein isolate."
+        },
+        {
+          "citation": "Moon JM, Ratliff KM, Blumkaitis JC, et al. Effects of daily 24-gram doses of rice or whey protein on resistance training adaptations in trained males. J Int Soc Sports Nutr. 2020;17(1):60. Published 2020 Dec 1. doi:10.1186/s12970-020-00394-1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7706190/",
+          "summary": "A randomized controlled trial conducted by researchers at Lindenwood University, published in the Journal of the International Society of Sports Nutrition, examined the effects of daily 24-gram doses of rice or whey protein on resistance training adaptations in trained males. Over eight weeks, 24 healthy, resistance-trained men consumed either rice or whey protein concentrate daily while participating in a standardized resistance training program. The study assessed body composition, muscular strength, endurance, and anaerobic capacity before and after the intervention. Results indicated significant improvements in body mass, lean mass, fat-free mass, and strength measures in both groups, with no significant differences between the rice and whey protein groups. These findings suggest that daily supplementation with 24 grams of either rice or whey protein, combined with resistance training, leads to comparable enhancements in body composition and performance outcomes."
+        },
+        {
+          "citation": "Wan W, Jiang X, Zhao R, et al. Branched Chain Amino Acids, New Target of Germinated Brown Rice against Type 2 Diabetes Mellitus: A Randomized Controlled Trial. Mol Nutr Food Res. 2023;67(4):e2200481. doi:10.1002/mnfr.202200481",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36564930/",
+          "summary": "A randomized controlled trial conducted by researchers at Wenzhou Medical University in China, published in Molecular Nutrition & Food Research, investigated the effects of germinated brown rice (GBR) on blood sugar control and branched-chain amino acid (BCAA) metabolism in individuals with type 2 diabetes mellitus (T2DM). Over a 16-week period, 180 participants were assigned to consume either GBR or white rice. The study found that the GBR group experienced significant reductions in fasting blood glucose and glycated hemoglobin (HbA1c) levels compared to the white rice group. Additionally, GBR consumption led to improved BCAA metabolism, evidenced by decreased plasma BCAA levels and increased expression of genes involved in BCAA catabolism. These findings suggest that incorporating germinated brown rice into the diet may enhance glycemic control and modulate BCAA metabolism in patients with T2DM."
+        },
+        {
+          "citation": "Jayaprakash G, Bains A, Chawla P, Fogarasi M, Fogarasi S. A Narrative Review on Rice Proteins: Current Scenario and Food Industrial Application. Polymers (Basel). 2022;14(15):3003. Published 2022 Jul 25. doi:10.3390/polym14153003",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9370113/",
+          "summary": "A comprehensive review by researchers from Lovely Professional University in India and Babeș-Bolyai University in Romania, published in Polymers, explores the nutritional and functional properties of rice proteins. Rice, a staple food for over half the global population, contains approximately 6–7% protein, comprising fractions like prolamin, glutelin, globulin, and albumin, each with distinct solubility characteristics. These proteins are nutritionally significant due to their high amino acid profiles and hypoallergenic nature, making them suitable for individuals with gluten sensitivities and for infant nutrition. The review also highlights the potential industrial applications of rice proteins, including their use in gluten-free products and as functional ingredients in various food formulations."
+        }
+      ]
+    },
+    {
+      "slug": "brown-rice-protein-vanilla",
+      "display_name": "Brown Rice Protein (Vanilla)",
+      "miljan_source_docs": {
+        "product_overview": "Starter Kit Products/PILLS & POWDERS/Brown Rice Proteins/Brown Rice Protein (Vanilla) - Product Overview.docx",
+        "label_text": "Starter Kit Products/PILLS & POWDERS/Brown Rice Proteins/Brown Rice Protein (Vanilla) 500 g- Label Text.docx"
+      },
+      "category": "protein",
+      "form": "powder",
+      "format_descriptor": "500 g pouch · 25 servings",
+      "pack_size": {
+        "amount": 500,
+        "unit": "g"
+      },
+      "servings_per_pack": 25,
+      "serving_size": {
+        "amount": 20,
+        "unit": "g"
+      },
+      "servings_per_day": 1,
+      "directions": "Add 20 g (1 scoop) to 250 ml water, smoothie or vegan milk. Shake or blend into a creamy shake.",
+      "shelf_life_after_opening_months": 2,
+      "suggested_price_gbp": 28,
+      "vegan": true,
+      "gluten_free": true,
+      "added_sugar": false,
+      "allergens": [],
+      "specifications": [
+        "Vegan",
+        "Organic agricultural ingredients (100%)",
+        "Plant-based",
+        "No added sugar",
+        "Naturally sweetened with stevia"
+      ],
+      "ingredients_short": "Fermented organic brown rice protein with vanilla and lucuma — 15 g protein per 20 g serving",
+      "ingredients_full_label": "Organic brown rice protein powder*, vanilla extract*, lucuma powder*, thickener (xanthan gum), vanilla flavour, Himalayan salt, natural stevia. *Organic origin. 100% of agricultural ingredients are organically grown.",
+      "nutritional_per_100g": {
+        "energy_kj": 1707,
+        "energy_kcal": 404,
+        "fat_g": 7.4,
+        "saturated_fat_g": 3,
+        "carbohydrate_g": 10.1,
+        "sugars_g": 1.4,
+        "protein_g": 75.4,
+        "fibre_g": 2.2,
+        "salt_g": 0.23
+      },
+      "nutritional_per_serving": {
+        "energy_kj": 341.4,
+        "energy_kcal": 80.8,
+        "fat_g": 1.48,
+        "saturated_fat_g": 0.6,
+        "carbohydrate_g": 2.02,
+        "sugars_g": 0.28,
+        "protein_g": 15.08,
+        "fibre_g": 0.44,
+        "salt_g": 0.046
+      },
+      "actives_per_serving": [
+        {
+          "name": "Plant protein (rice)",
+          "amount": "15 g",
+          "nrv_pct": 30
+        }
+      ],
+      "authorized_health_claims": [
+        {
+          "claim": "High in protein",
+          "supporting_nutrients": [
+            "Protein"
+          ],
+          "regulation": "EU 1924/2006 Annex",
+          "dose_condition": "Per 100 g: 75.4 g protein = ~75% of energy from protein. Condition met.",
+          "marketing_note": "Front-of-pack claim allowed."
+        },
+        {
+          "claim": "Protein contributes to a growth in muscle mass",
+          "supporting_nutrients": [
+            "Protein"
+          ],
+          "regulation": "EU 432/2012"
+        },
+        {
+          "claim": "Protein contributes to the maintenance of muscle mass",
+          "supporting_nutrients": [
+            "Protein"
+          ],
+          "regulation": "EU 432/2012"
+        },
+        {
+          "claim": "Protein contributes to the maintenance of normal bones",
+          "supporting_nutrients": [
+            "Protein"
+          ],
+          "regulation": "EU 432/2012"
+        }
+      ],
+      "botanical_soft_positioning": [
+        {
+          "botanical": "Vanilla",
+          "allowed": "Naturally provides vanilla flavour",
+          "forbidden": "Mood-enhancing / aphrodisiac"
+        },
+        {
+          "botanical": "Lucuma",
+          "allowed": "Plant-derived natural flavour",
+          "forbidden": "Blood-sugar-friendly / low-glycemic"
+        }
+      ],
+      "non_authorized_phrases_to_avoid": [
+        "muscle building",
+        "build muscle",
+        "anabolic",
+        "post-workout recovery",
+        "faster recovery",
+        "fat burner",
+        "weight loss aid"
+      ],
+      "compliant_brand_story": "Fermented organic brown rice protein blended with vanilla and lucuma. 15 g of plant protein per 20 g serving, naturally sweetened with stevia. As part of a varied, balanced diet, protein contributes to a growth in and maintenance of muscle mass and to the maintenance of normal bones.",
+      "non_compliant_example_for_training": "Crush your gains with the cleanest vanilla protein on the planet. (Why illegal: 'crush your gains' implies muscle-growth-as-effect, beyond the authorised wording.)",
+      "compliant_headlines": [
+        "Vanilla. Plant. Protein.",
+        "15 grams of vanilla protein. Honest.",
+        "Brown rice protein, fermented, organic.",
+        "Vanilla — the natural way.",
+        "Plant protein. Real flavour."
+      ],
+      "key_benefits": [
+        {
+          "label": "High in protein",
+          "claim_ref": "High in protein",
+          "narrative": "75.4 g protein per 100 g — qualifies for the EU 'high in protein' claim."
+        },
+        {
+          "label": "Muscle mass",
+          "claim_ref": "Protein contributes to a growth in and maintenance of muscle mass",
+          "narrative": "15 g of plant protein per serving."
+        },
+        {
+          "label": "Bone health",
+          "claim_ref": "Protein contributes to the maintenance of normal bones",
+          "narrative": "Protein supports the maintenance of normal bones."
+        },
+        {
+          "label": "Vegan & organic",
+          "claim_ref": null,
+          "narrative": "100% of agricultural ingredients are organically grown."
+        }
+      ],
+      "target_audience": [
+        "Vegans and vegetarians wanting a plant-based protein",
+        "People with dairy allergies or sensitivities",
+        "Adults looking to maintain muscle mass and bone health"
+      ],
+      "usp_bullets": [
+        "15 g protein per 20 g serving",
+        "Fermented organic brown rice protein",
+        "Naturally vanilla, naturally sweetened with stevia",
+        "Vegan, gluten-free, organic"
+      ],
+      "warnings": [
+        "Not suitable for children",
+        "Not during pregnancy or breastfeeding",
+        "Consult a doctor if using medications",
+        "Do not use for more than 3 months consecutively without consulting a healthcare professional"
+      ],
+      "placeholder_image": {
+        "shape": "pouch",
+        "label_lines": [
+          "BROWN RICE PROTEIN",
+          "VANILLA"
+        ],
+        "format_line": "500 g · 25 servings"
+      },
+      "shopify_metafields_extra": {},
+      "ingredient_narrative": "INGREDIENTS 1. Brown Rice Protein: A High-Quality Plant-Based Protein Source Brown rice protein is a highly bioavailable, plant-based protein that provides all essential amino acids necessary for muscle repair, energy production, and overall wellness. It is an excellent alternative to whey protein, especially for those with dairy allergies or sensitivities. With a high protein content, it supports lean muscle growth, satiety, and metabolic function. Additionally, brown rice protein is easily digestible and hypoallergenic, making it a suitable option for individuals with dietary restrictions. Rich in branched-chain amino acids (BCAAs), it aids in muscle recovery and endurance, making it an ideal protein source for athletes and active individuals.",
+      "scientific_evidence": [
+        {
+          "citation": "Joy JM, Lowery RP, Wilson JM, et al. The effects of 8 weeks of whey or rice protein supplementation on body composition and exercise performance. Nutr J. 2013;12:86. Published 2013 Jun 20. doi:10.1186/1475-2891-12-86",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3698202/",
+          "summary": "A study conducted by researchers at The University of Tampa, published in Nutrition Journal, investigated the effects of whey and rice protein supplementation on body composition and exercise performance. Over eight weeks, 24 male participants engaged in resistance training and consumed either 48 grams of whey protein isolate or rice protein isolate immediately after their workouts. The results showed significant improvements in muscle mass, strength, and fat loss in both groups, with no notable differences between the two. These findings suggest that rice protein supplementation is as effective as whey protein in supporting muscle growth and exercise performance."
+        },
+        {
+          "citation": "Kalman DS. Amino Acid Composition of an Organic Brown Rice Protein Concentrate and Isolate Compared to Soy and Whey Concentrates and Isolates. Foods. 2014;3(3):394-402. Published 2014 Jun 30. doi:10.3390/foods3030394",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5302255/",
+          "summary": "A study conducted by Dr. Douglas S. Kalman, published in Foods, analyzed the amino acid composition of organic brown rice protein concentrate (Oryzatein-80™) and isolate (Oryzatein-90™). The analysis revealed that both forms contain approximately 78% total amino acids by weight, with 36% being essential amino acids and 18% branched-chain amino acids. These profiles are comparable to those of raw and cooked brown rice, except for a 3% lower glutamic acid content in the concentrate and isolate. When compared to soy protein isolate, Oryzatein-90™ exhibited a similar amino acid profile. However, whey protein isolate had higher total, essential, and branched-chain amino acid contents by 20%, 39%, and 33%, respectively, than Oryzatein-90™. These findings suggest that organic brown rice protein can serve as a valuable plant-based protein source, though it contains lower levels of certain amino acids compared to whey protein isolate."
+        },
+        {
+          "citation": "Moon JM, Ratliff KM, Blumkaitis JC, et al. Effects of daily 24-gram doses of rice or whey protein on resistance training adaptations in trained males. J Int Soc Sports Nutr. 2020;17(1):60. Published 2020 Dec 1. doi:10.1186/s12970-020-00394-1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7706190/",
+          "summary": "A randomized controlled trial conducted by researchers at Lindenwood University, published in the Journal of the International Society of Sports Nutrition, examined the effects of daily 24-gram doses of rice or whey protein on resistance training adaptations in trained males. Over eight weeks, 24 healthy, resistance-trained men consumed either rice or whey protein concentrate daily while participating in a standardized resistance training program. The study assessed body composition, muscular strength, endurance, and anaerobic capacity before and after the intervention. Results indicated significant improvements in body mass, lean mass, fat-free mass, and strength measures in both groups, with no significant differences between the rice and whey protein groups. These findings suggest that daily supplementation with 24 grams of either rice or whey protein, combined with resistance training, leads to comparable enhancements in body composition and performance outcomes."
+        },
+        {
+          "citation": "Wan W, Jiang X, Zhao R, et al. Branched Chain Amino Acids, New Target of Germinated Brown Rice against Type 2 Diabetes Mellitus: A Randomized Controlled Trial. Mol Nutr Food Res. 2023;67(4):e2200481. doi:10.1002/mnfr.202200481",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36564930/",
+          "summary": "A randomized controlled trial conducted by researchers at Wenzhou Medical University in China, published in Molecular Nutrition & Food Research, investigated the effects of germinated brown rice (GBR) on blood sugar control and branched-chain amino acid (BCAA) metabolism in individuals with type 2 diabetes mellitus (T2DM). Over a 16-week period, 180 participants were assigned to consume either GBR or white rice. The study found that the GBR group experienced significant reductions in fasting blood glucose and glycated hemoglobin (HbA1c) levels compared to the white rice group. Additionally, GBR consumption led to improved BCAA metabolism, evidenced by decreased plasma BCAA levels and increased expression of genes involved in BCAA catabolism. These findings suggest that incorporating germinated brown rice into the diet may enhance glycemic control and modulate BCAA metabolism in patients with T2DM."
+        },
+        {
+          "citation": "Jayaprakash G, Bains A, Chawla P, Fogarasi M, Fogarasi S. A Narrative Review on Rice Proteins: Current Scenario and Food Industrial Application. Polymers (Basel). 2022;14(15):3003. Published 2022 Jul 25. doi:10.3390/polym14153003",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9370113/",
+          "summary": "A comprehensive review by researchers from Lovely Professional University in India and Babeș-Bolyai University in Romania, published in Polymers, explores the nutritional and functional properties of rice proteins. Rice, a staple food for over half the global population, contains approximately 6–7% protein, comprising fractions like prolamin, glutelin, globulin, and albumin, each with distinct solubility characteristics. These proteins are nutritionally significant due to their high amino acid profiles and hypoallergenic nature, making them suitable for individuals with gluten sensitivities and for infant nutrition. The review also highlights the potential industrial applications of rice proteins, including their use in gluten-free products and as functional ingredients in various food formulations."
+        }
+      ]
+    },
+    {
+      "slug": "brown-rice-protein-banana",
+      "display_name": "Brown Rice Protein (Banana)",
+      "miljan_source_docs": {
+        "product_overview": "Starter Kit Products/PILLS & POWDERS/Brown Rice Proteins/Brown Rice Protein (Banana) - Product Overview.docx",
+        "label_text": "Starter Kit Products/PILLS & POWDERS/Brown Rice Proteins/Brown Rice Protein (Banana) - Label Text.docx"
+      },
+      "category": "protein",
+      "form": "powder",
+      "format_descriptor": "500 g pouch · 25 servings",
+      "pack_size": {
+        "amount": 500,
+        "unit": "g"
+      },
+      "servings_per_pack": 25,
+      "serving_size": {
+        "amount": 20,
+        "unit": "g"
+      },
+      "servings_per_day": 1,
+      "directions": "Add 20 g (1 scoop) to 250 ml water, smoothie or vegan milk. Shake or blend into a creamy shake.",
+      "shelf_life_after_opening_months": 2,
+      "suggested_price_gbp": 28,
+      "vegan": true,
+      "gluten_free": true,
+      "added_sugar": false,
+      "allergens": [],
+      "specifications": [
+        "Vegan",
+        "Organic agricultural ingredients (100%)",
+        "Plant-based",
+        "No added sugar",
+        "Naturally sweetened with stevia"
+      ],
+      "ingredients_short": "Fermented organic brown rice protein with banana — 16 g protein per 20 g serving",
+      "ingredients_full_label": "Organic brown rice protein powder*, banana powder*, thickener (xanthan gum), banana extract, natural stevia sweetener. *Organic origin. 100% of agricultural ingredients are organically grown.",
+      "nutritional_per_100g": {
+        "energy_kj": 1785,
+        "energy_kcal": 422,
+        "fat_g": 6.1,
+        "saturated_fat_g": 2.73,
+        "carbohydrate_g": 11.6,
+        "sugars_g": 0.7,
+        "protein_g": 80.1,
+        "fibre_g": 0.05,
+        "salt_g": 0.27
+      },
+      "nutritional_per_serving": {
+        "energy_kj": 357,
+        "energy_kcal": 84.4,
+        "fat_g": 1.22,
+        "saturated_fat_g": 0.55,
+        "carbohydrate_g": 2.32,
+        "sugars_g": 0.14,
+        "protein_g": 16.02,
+        "fibre_g": 0.01,
+        "salt_g": 0.054
+      },
+      "actives_per_serving": [
+        {
+          "name": "Plant protein (rice)",
+          "amount": "16 g",
+          "nrv_pct": 32
+        }
+      ],
+      "authorized_health_claims": [
+        {
+          "claim": "High in protein",
+          "supporting_nutrients": [
+            "Protein"
+          ],
+          "regulation": "EU 1924/2006 Annex",
+          "dose_condition": "Per 100 g: 80.1 g protein = ~76% of energy from protein. Condition met.",
+          "marketing_note": "Front-of-pack claim allowed."
+        },
+        {
+          "claim": "Protein contributes to a growth in muscle mass",
+          "supporting_nutrients": [
+            "Protein"
+          ],
+          "regulation": "EU 432/2012"
+        },
+        {
+          "claim": "Protein contributes to the maintenance of muscle mass",
+          "supporting_nutrients": [
+            "Protein"
+          ],
+          "regulation": "EU 432/2012"
+        },
+        {
+          "claim": "Protein contributes to the maintenance of normal bones",
+          "supporting_nutrients": [
+            "Protein"
+          ],
+          "regulation": "EU 432/2012"
+        }
+      ],
+      "botanical_soft_positioning": [
+        {
+          "botanical": "Banana",
+          "allowed": "Banana powder for natural flavour",
+          "forbidden": "Improves gut health / treats bloating / promotes bifidobacteria growth (medical claim)"
+        }
+      ],
+      "non_authorized_phrases_to_avoid": [
+        "muscle building",
+        "build muscle",
+        "anabolic",
+        "post-workout recovery",
+        "faster recovery",
+        "fat burner",
+        "weight loss aid",
+        "improves gut health"
+      ],
+      "compliant_brand_story": "Fermented organic brown rice protein blended with banana. 16 g of plant protein per 20 g serving, naturally flavoured and sweetened. As part of a varied, balanced diet, protein contributes to a growth in and maintenance of muscle mass and to the maintenance of normal bones.",
+      "non_compliant_example_for_training": "Banana brown rice protein for explosive workouts and rapid muscle growth. (Why illegal: 'explosive workouts' and 'rapid muscle growth' are unauthorised effect claims.)",
+      "compliant_headlines": [
+        "Banana. Plant. Protein.",
+        "16 grams of banana protein. Honest.",
+        "Brown rice protein, fermented, organic.",
+        "Banana — the natural way.",
+        "Plant protein. Real flavour."
+      ],
+      "key_benefits": [
+        {
+          "label": "High in protein",
+          "claim_ref": "High in protein",
+          "narrative": "80.1 g protein per 100 g — highest of the three flavours; qualifies for the EU 'high in protein' claim."
+        },
+        {
+          "label": "Muscle mass",
+          "claim_ref": "Protein contributes to a growth in and maintenance of muscle mass",
+          "narrative": "16 g of plant protein per serving."
+        },
+        {
+          "label": "Bone health",
+          "claim_ref": "Protein contributes to the maintenance of normal bones",
+          "narrative": "Protein supports the maintenance of normal bones."
+        },
+        {
+          "label": "Vegan & organic",
+          "claim_ref": null,
+          "narrative": "100% of agricultural ingredients are organically grown."
+        }
+      ],
+      "target_audience": [
+        "Vegans and vegetarians wanting a plant-based protein",
+        "People with dairy allergies or sensitivities",
+        "Adults looking to maintain muscle mass and bone health"
+      ],
+      "usp_bullets": [
+        "16 g protein per 20 g serving (highest of the three flavours)",
+        "Fermented organic brown rice protein + banana powder",
+        "Naturally flavoured and sweetened with stevia",
+        "Vegan, gluten-free, organic"
+      ],
+      "warnings": [
+        "Not suitable for children",
+        "Not during pregnancy or breastfeeding",
+        "Consult a doctor if using medications",
+        "Do not use for more than 3 months consecutively without consulting a healthcare professional"
+      ],
+      "placeholder_image": {
+        "shape": "pouch",
+        "label_lines": [
+          "BROWN RICE PROTEIN",
+          "BANANA"
+        ],
+        "format_line": "500 g · 25 servings"
+      },
+      "shopify_metafields_extra": {},
+      "ingredient_narrative": "INGREDIENTS 1. Brown Rice Protein: A High-Quality Plant-Based Protein Source Brown rice protein is a highly bioavailable, plant-based protein that provides all essential amino acids necessary for muscle repair, energy production, and overall wellness. It is an excellent alternative to whey protein, especially for those with dairy allergies or sensitivities. With a high protein content, it supports lean muscle growth, satiety, and metabolic function. Additionally, brown rice protein is easily digestible and hypoallergenic, making it a suitable option for individuals with dietary restrictions. Rich in branched-chain amino acids (BCAAs), it aids in muscle recovery and endurance, making it an ideal protein source for athletes and active individuals.",
+      "scientific_evidence": [
+        {
+          "citation": "Joy JM, Lowery RP, Wilson JM, et al. The effects of 8 weeks of whey or rice protein supplementation on body composition and exercise performance. Nutr J. 2013;12:86. Published 2013 Jun 20. doi:10.1186/1475-2891-12-86",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3698202/",
+          "summary": "A study conducted by researchers at The University of Tampa, published in Nutrition Journal, investigated the effects of whey and rice protein supplementation on body composition and exercise performance. Over eight weeks, 24 male participants engaged in resistance training and consumed either 48 grams of whey protein isolate or rice protein isolate immediately after their workouts. The results showed significant improvements in muscle mass, strength, and fat loss in both groups, with no notable differences between the two. These findings suggest that rice protein supplementation is as effective as whey protein in supporting muscle growth and exercise performance."
+        },
+        {
+          "citation": "Kalman DS. Amino Acid Composition of an Organic Brown Rice Protein Concentrate and Isolate Compared to Soy and Whey Concentrates and Isolates. Foods. 2014;3(3):394-402. Published 2014 Jun 30. doi:10.3390/foods3030394",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5302255/",
+          "summary": "A study conducted by Dr. Douglas S. Kalman, published in Foods, analyzed the amino acid composition of organic brown rice protein concentrate (Oryzatein-80™) and isolate (Oryzatein-90™). The analysis revealed that both forms contain approximately 78% total amino acids by weight, with 36% being essential amino acids and 18% branched-chain amino acids. These profiles are comparable to those of raw and cooked brown rice, except for a 3% lower glutamic acid content in the concentrate and isolate. When compared to soy protein isolate, Oryzatein-90™ exhibited a similar amino acid profile. However, whey protein isolate had higher total, essential, and branched-chain amino acid contents by 20%, 39%, and 33%, respectively, than Oryzatein-90™. These findings suggest that organic brown rice protein can serve as a valuable plant-based protein source, though it contains lower levels of certain amino acids compared to whey protein isolate."
+        },
+        {
+          "citation": "Moon JM, Ratliff KM, Blumkaitis JC, et al. Effects of daily 24-gram doses of rice or whey protein on resistance training adaptations in trained males. J Int Soc Sports Nutr. 2020;17(1):60. Published 2020 Dec 1. doi:10.1186/s12970-020-00394-1",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7706190/",
+          "summary": "A randomized controlled trial conducted by researchers at Lindenwood University, published in the Journal of the International Society of Sports Nutrition, examined the effects of daily 24-gram doses of rice or whey protein on resistance training adaptations in trained males. Over eight weeks, 24 healthy, resistance-trained men consumed either rice or whey protein concentrate daily while participating in a standardized resistance training program. The study assessed body composition, muscular strength, endurance, and anaerobic capacity before and after the intervention. Results indicated significant improvements in body mass, lean mass, fat-free mass, and strength measures in both groups, with no significant differences between the rice and whey protein groups. These findings suggest that daily supplementation with 24 grams of either rice or whey protein, combined with resistance training, leads to comparable enhancements in body composition and performance outcomes."
+        },
+        {
+          "citation": "Wan W, Jiang X, Zhao R, et al. Branched Chain Amino Acids, New Target of Germinated Brown Rice against Type 2 Diabetes Mellitus: A Randomized Controlled Trial. Mol Nutr Food Res. 2023;67(4):e2200481. doi:10.1002/mnfr.202200481",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36564930/",
+          "summary": "A randomized controlled trial conducted by researchers at Wenzhou Medical University in China, published in Molecular Nutrition & Food Research, investigated the effects of germinated brown rice (GBR) on blood sugar control and branched-chain amino acid (BCAA) metabolism in individuals with type 2 diabetes mellitus (T2DM). Over a 16-week period, 180 participants were assigned to consume either GBR or white rice. The study found that the GBR group experienced significant reductions in fasting blood glucose and glycated hemoglobin (HbA1c) levels compared to the white rice group. Additionally, GBR consumption led to improved BCAA metabolism, evidenced by decreased plasma BCAA levels and increased expression of genes involved in BCAA catabolism. These findings suggest that incorporating germinated brown rice into the diet may enhance glycemic control and modulate BCAA metabolism in patients with T2DM."
+        },
+        {
+          "citation": "Jayaprakash G, Bains A, Chawla P, Fogarasi M, Fogarasi S. A Narrative Review on Rice Proteins: Current Scenario and Food Industrial Application. Polymers (Basel). 2022;14(15):3003. Published 2022 Jul 25. doi:10.3390/polym14153003",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9370113/",
+          "summary": "A comprehensive review by researchers from Lovely Professional University in India and Babeș-Bolyai University in Romania, published in Polymers, explores the nutritional and functional properties of rice proteins. Rice, a staple food for over half the global population, contains approximately 6–7% protein, comprising fractions like prolamin, glutelin, globulin, and albumin, each with distinct solubility characteristics. These proteins are nutritionally significant due to their high amino acid profiles and hypoallergenic nature, making them suitable for individuals with gluten sensitivities and for infant nutrition. The review also highlights the potential industrial applications of rice proteins, including their use in gluten-free products and as functional ingredients in various food formulations."
+        }
+      ]
+    },
+    {
+      "slug": "functional-coffee",
+      "display_name": "Functional Coffee",
+      "miljan_source_docs": {
+        "product_overview": "Starter Kit Products/PILLS & POWDERS/Functional Coffee/Functional Coffee - Product Overview.docx",
+        "label_text": "Starter Kit Products/PILLS & POWDERS/Functional Coffee/Functional Coffee - Label Text.docx"
+      },
+      "category": "functional-coffee",
+      "form": "powder",
+      "format_descriptor": "90 g jar · 30 servings",
+      "pack_size": {
+        "amount": 90,
+        "unit": "g"
+      },
+      "servings_per_pack": 30,
+      "serving_size": {
+        "amount": 3,
+        "unit": "g"
+      },
+      "servings_per_day": 1,
+      "directions": "Mix 1 serving (~3 g) with 150–200 ml hot water (80–90 °C) and stir until dissolved. Drink once daily, preferably with or after a meal.",
+      "shelf_life_after_opening_months": 6,
+      "suggested_price_gbp": 24,
+      "vegan": true,
+      "gluten_free": true,
+      "added_sugar": false,
+      "allergens": [],
+      "specifications": [
+        "Unsweetened",
+        "No artificial sweeteners",
+        "No gluten-containing ingredients",
+        "Vegan",
+        "Hot or cold preparation"
+      ],
+      "ingredients_short": "Instant Arabica coffee with Lion's Mane, Cordyceps sinensis, L-Theanine, Rhodiola, Bacopa, Niacin and Vitamin B5",
+      "ingredients_full_label": "Arabica Coffee (Colombia origin, min. 2% caffeine), Organic Lion's Mane Extract 10:1, Organic Cordyceps sinensis Extract 8:1, L-Theanine (from green tea), Rhodiola rosea extract (min. 3% rosavins, 1% salidroside), Bacopa monnieri extract (min. 20% bacosides), Niacin (vitamin B3) (as inositol hexaniacinate), Vitamin B5 (as calcium D-pantothenate).",
+      "nutritional_per_100g": {
+        "energy_kj": 1140,
+        "energy_kcal": 271.5,
+        "fat_g": 1,
+        "saturated_fat_g": 0.5,
+        "carbohydrate_g": 75.5,
+        "sugars_g": 5,
+        "protein_g": 20,
+        "fibre_g": 15,
+        "salt_g": 0.3
+      },
+      "nutritional_per_serving": {
+        "energy_kj": 34.2,
+        "energy_kcal": 8.15,
+        "fat_g": 0.03,
+        "saturated_fat_g": 0.015,
+        "carbohydrate_g": 2.27,
+        "sugars_g": 0.15,
+        "protein_g": 0.6,
+        "fibre_g": 0.45,
+        "salt_g": 0.009
+      },
+      "actives_per_serving": [
+        {
+          "name": "Arabica Coffee (Colombia origin, min. 2% caffeine)",
+          "amount": "2,375 mg",
+          "nrv_pct": null
+        },
+        {
+          "name": "Niacin (Vitamin B3, inositol hexaniacinate)",
+          "amount": "25 mg NE",
+          "nrv_pct": 156
+        },
+        {
+          "name": "Vitamin B5 (calcium D-pantothenate)",
+          "amount": "10 mg",
+          "nrv_pct": 167
+        },
+        {
+          "name": "L-Theanine (from green tea)",
+          "amount": "100 mg",
+          "nrv_pct": null
+        },
+        {
+          "name": "Rhodiola rosea extract",
+          "amount": "95 mg",
+          "nrv_pct": null
+        },
+        {
+          "name": "Bacopa monnieri extract",
+          "amount": "120 mg",
+          "nrv_pct": null
+        },
+        {
+          "name": "Lion's Mane extract (10:1)",
+          "amount": "100 mg",
+          "nrv_pct": null
+        },
+        {
+          "name": "Cordyceps sinensis extract (8:1)",
+          "amount": "100 mg",
+          "nrv_pct": null
+        }
+      ],
+      "authorized_health_claims": [
+        {
+          "claim": "Niacin contributes to normal energy-yielding metabolism",
+          "supporting_nutrients": [
+            "Niacin"
+          ],
+          "regulation": "EU 432/2012"
+        },
+        {
+          "claim": "Niacin contributes to normal psychological function",
+          "supporting_nutrients": [
+            "Niacin"
+          ],
+          "regulation": "EU 432/2012"
+        },
+        {
+          "claim": "Niacin contributes to the reduction of tiredness and fatigue",
+          "supporting_nutrients": [
+            "Niacin"
+          ],
+          "regulation": "EU 432/2012"
+        },
+        {
+          "claim": "Vitamin B5 (pantothenic acid) contributes to normal mental performance",
+          "supporting_nutrients": [
+            "Vitamin B5"
+          ],
+          "regulation": "EU 432/2012"
+        },
+        {
+          "claim": "Vitamin B5 contributes to the reduction of tiredness and fatigue",
+          "supporting_nutrients": [
+            "Vitamin B5"
+          ],
+          "regulation": "EU 432/2012"
+        },
+        {
+          "claim": "Vitamin B5 contributes to normal energy-yielding metabolism",
+          "supporting_nutrients": [
+            "Vitamin B5"
+          ],
+          "regulation": "EU 432/2012"
+        }
+      ],
+      "botanical_soft_positioning": [
+        {
+          "botanical": "Lion's Mane (Hericium erinaceus)",
+          "allowed": "Mushroom extract included in the blend",
+          "forbidden": "Improves memory / boosts cognition / nerve regeneration / treats Alzheimer's"
+        },
+        {
+          "botanical": "Cordyceps sinensis",
+          "allowed": "Mushroom extract included in the blend",
+          "forbidden": "Boosts athletic performance / increases oxygen / treats fatigue"
+        },
+        {
+          "botanical": "Rhodiola rosea",
+          "allowed": "Standardised herbal extract included in the blend",
+          "forbidden": "Adaptogen / reduces stress / treats depression / anti-fatigue herb"
+        },
+        {
+          "botanical": "Bacopa monnieri",
+          "allowed": "Standardised herbal extract included in the blend",
+          "forbidden": "Improves memory / treats anxiety / cognitive enhancer"
+        },
+        {
+          "botanical": "L-Theanine",
+          "allowed": "Amino acid (from green tea) included alongside caffeine",
+          "forbidden": "Calms anxiety / promotes relaxation / treats stress"
+        }
+      ],
+      "non_authorized_phrases_to_avoid": [
+        "smart coffee",
+        "nootropic coffee",
+        "biohacker coffee",
+        "improves memory",
+        "boosts cognition",
+        "cognitive enhancer",
+        "increases focus",
+        "sharper focus",
+        "adaptogen",
+        "treats stress",
+        "calms anxiety",
+        "athletic enhancer",
+        "endurance booster",
+        "treats depression",
+        "mood enhancer"
+      ],
+      "compliant_brand_story": "A premium instant Arabica coffee blend with lion's mane, Cordyceps sinensis, L-theanine, rhodiola, bacopa, niacin (vitamin B3), and vitamin B5. Designed for simple daily use — unsweetened and easy to stir into hot water. Niacin and vitamin B5 contribute to normal energy-yielding metabolism. Vitamin B5 contributes to normal mental performance and to the reduction of tiredness and fatigue. Enjoy as part of a varied, balanced diet and a healthy lifestyle.",
+      "non_compliant_example_for_training": "The smart coffee biohackers swear by — sharper focus, calmer nerves, and adaptogenic stress relief in every cup. (Why illegal: 'smart coffee', 'sharper focus', 'calmer nerves', 'adaptogenic stress relief' are all unauthorised botanical effect claims; vitamins-only authorised claims must be the only effects mentioned.)",
+      "compliant_headlines": [
+        "Coffee. Quietly upgraded.",
+        "Arabica with B vitamins and botanicals.",
+        "One scoop. One mug. One daily routine.",
+        "Coffee that lists what's in it.",
+        "Unsweetened. Honest. Daily."
+      ],
+      "key_benefits": [
+        {
+          "label": "Energy & metabolism",
+          "claim_ref": "Niacin and vitamin B5 contribute to normal energy-yielding metabolism",
+          "narrative": "Niacin and vitamin B5 contribute to normal energy-yielding metabolism."
+        },
+        {
+          "label": "Mental performance",
+          "claim_ref": "Vitamin B5 contributes to normal mental performance",
+          "narrative": "Vitamin B5 contributes to normal mental performance."
+        },
+        {
+          "label": "Reduced tiredness",
+          "claim_ref": "Niacin and vitamin B5 contribute to the reduction of tiredness and fatigue",
+          "narrative": "Niacin and vitamin B5 contribute to the reduction of tiredness and fatigue."
+        },
+        {
+          "label": "Botanical blend",
+          "claim_ref": null,
+          "narrative": "Lion's Mane, Cordyceps sinensis, Rhodiola rosea, and Bacopa monnieri included in the blend."
+        }
+      ],
+      "target_audience": [
+        "Adults looking for a daily coffee ritual with added vitamins",
+        "Those who prefer unsweetened, no-artificial-sweetener coffee",
+        "People interested in coffee blends with botanicals"
+      ],
+      "usp_bullets": [
+        "Arabica instant coffee (Colombia origin) — min. 2% caffeine",
+        "Niacin 156% NRV + Vitamin B5 167% NRV per serving",
+        "Lion's Mane, Cordyceps, Rhodiola, Bacopa, L-theanine in every scoop",
+        "Unsweetened — no artificial sweeteners, no gluten ingredients"
+      ],
+      "warnings": [
+        "Not suitable for children",
+        "Not during pregnancy or breastfeeding",
+        "Consult a doctor if using medications",
+        "Contains caffeine — limit total daily caffeine intake",
+        "Do not use for more than 3 months consecutively without consulting a healthcare professional"
+      ],
+      "placeholder_image": {
+        "shape": "jar",
+        "label_lines": [
+          "FUNCTIONAL",
+          "COFFEE"
+        ],
+        "format_line": "90 g · 30 servings"
+      },
+      "shopify_metafields_extra": {
+        "compliance_warning": "Botanicals (Lion's Mane, Cordyceps, Rhodiola, Bacopa, L-theanine) are on-hold under EU regulation. Only vitamins (niacin, B5) carry authorised claims. Do NOT use any cognitive/focus/adaptogen/stress language."
+      },
+      "hero_testimonial": {
+        "stars": 5,
+        "quote": "Teaspoon in hot water before my first meeting—clean coffee taste, calm routine, no sweetness needed.",
+        "name": "Malthe D."
+      },
+      "usp_headline": "Your Instant Arabica Blend with Botanicals & B Vitamins",
+      "usp_bullets_detailed": [
+        {
+          "label": "Arabica base",
+          "body": "Instant Colombian coffee for a classic cup."
+        },
+        {
+          "label": "B vitamins included",
+          "body": "Niacin and vitamin B5 contribute to energy-yielding metabolism, psychological function, and mental performance."
+        },
+        {
+          "label": "L",
+          "body": "theanine + caffeine — L-theanine included alongside natural caffeine in an unsweetened instant blend."
+        },
+        {
+          "label": "",
+          "body": "Bacopa monnieri and Rhodiola rosea Standardized herbal extracts added to the blend"
+        },
+        {
+          "label": "Mushroom extracts",
+          "body": "Lion’s mane and Cordyceps sinensis included in every serving."
+        }
+      ],
+      "brand_intro_line": "",
+      "testimonials_block_a": [
+        {
+          "stars": 5,
+          "quote": "Morning mug at my desk—stirs in quickly and tastes like a proper coffee.",
+          "name": "Abigail L."
+        },
+        {
+          "stars": 5,
+          "quote": "I like the no-sweetener approach. One scoop in hot water and I’m set for an hour at my desk.",
+          "name": "Victor K."
+        },
+        {
+          "stars": 5,
+          "quote": "Great for late-afternoon study. Smooth taste, easy to sip.",
+          "name": "Laerke K."
+        },
+        {
+          "stars": 5,
+          "quote": "Easy routine: mix, sip, get on with the day.",
+          "name": "Lucas F."
+        }
+      ],
+      "every_serving_contains": [
+        "Arabica instant coffee",
+        "Lion’s mane, Cordyceps sinensis, Rhodiola rosea & bacopa extracts",
+        "L-theanine from green tea",
+        "Niacin (vitamin B3) & vitamin B5 (pantothenic acid)",
+        "Unsweetened, no artificial sweeteners",
+        "No gluten-containing ingredients"
+      ],
+      "testimonials_block_b": [
+        {
+          "stars": 5,
+          "quote": "I keep a sachet in my laptop bag. It dissolves in the office kettle water and the taste is pleasantly smooth. I like that it’s unsweetened and that B-vitamins are listed clearly on the label.",
+          "name": "Michelle W."
+        },
+        {
+          "stars": 5,
+          "quote": "After lunch I swap my usual second espresso for Functional Coffee. It stirs in quickly and feels steady—good for long meetings.",
+          "name": "Arthur X."
+        },
+        {
+          "stars": 5,
+          "quote": "Evening study sessions: one serving in hot water, sometimes with a splash of oat milk. The flavour stays coffee-forward and clean.",
+          "name": "Maja A."
+        }
+      ],
+      "compare_routine": {
+        "subhead": "See how a simple, once-daily serving fits into workdays, training days, and study days.",
+        "cta": "Try Functional Coffee"
+      },
+      "science_block": [
+        "Instant Arabica coffee blended with lion’s mane, Cordyceps sinensis, L-theanine, rhodiola, and bacopa.",
+        "Niacin contributes to normal energy-yielding metabolism and normal psychological function.",
+        "Vitamin B5 contributes to normal mental performance and to the reduction of tiredness and fatigue.",
+        "L-theanine (an amino acid) from green tea included in the blend.",
+        "3 Simple Steps to Revolutionize Your Daily Routine",
+        "Scoop — Use the included scoop to measure one serving (3 g).",
+        "Mix — Stir into a glass of cold water, smoothie, or your favorite recipe.",
+        "Enjoy — Use daily as part of a varied, balanced diet and healthy lifestyle."
+      ],
+      "recipes": [
+        {
+          "name": "Scandi Coffee Tonic",
+          "tagline": "Light, long and refreshing.",
+          "method": "Stir one serving into cold water, top with ice and a slice of lemon; finish with a splash of sparkling water."
+        },
+        {
+          "name": "Cinnamon Oat Coffee",
+          "tagline": "Comforting everyday cup.",
+          "method": "Mix one serving into hot water, add warm oat milk and a pinch of cinnamon; whisk lightly."
+        },
+        {
+          "name": "Skyr Coffee Swirl",
+          "tagline": "Creamy breakfast bowl.",
+          "method": "Stir one serving into plain skyr or yogurt; add chopped nuts or oats if you like."
+        }
+      ],
+      "faq": [
+        {
+          "q": "What is Rawcreation Functional Coffee?",
+          "a": "An instant Arabica coffee blend with lion’s mane, Cordyceps sinensis, L-theanine, rhodiola, bacopa, niacin (B3), and vitamin B5. Unsweetened and easy to mix."
+        },
+        {
+          "q": "When and how do I drink it?",
+          "a": "Mix one serving (~3 g) into 150–200 ml hot water (80–90 °C) once daily; preferably with or after a meal."
+        },
+        {
+          "q": "How much should I take, and how much is in there?",
+          "a": "Recommended dose: 1 serving (3 g) per day. Jar size: 30 g = 10 servings."
+        },
+        {
+          "q": "Do I need to drink it every day?",
+          "a": "Many customers choose to enjoy a daily serving as part of a varied, balanced diet and healthy lifestyle."
+        },
+        {
+          "q": "Who is this formula designed for?",
+          "a": "Adults who want a coffee-forward blend with B vitamins and selected botanicals."
+        },
+        {
+          "q": "What other products/supplements does Functional Coffee replace?",
+          "a": "A simple way to make a coffee with listed B vitamins and included botanicals—no added sugar or artificial sweeteners."
+        },
+        {
+          "q": "What makes Superfoodies Functional Coffee different?",
+          "a": "Combines Arabica coffee with lion’s mane, Cordyceps sinensis, L-theanine, and B vitamins in one unsweetened blend."
+        },
+        {
+          "q": "What is in there (ingredients)?",
+          "a": "Arabica Coffee (Colombia origin) (min. 2% caffeine) Organic Lion’s Mane Extract (10:1) Organic Cordyceps sinensis Extract (8:1) L-Theanine (from green tea) Rhodiola rosea extract (min. 3% rosavins and 1% salidroside) Bacopa monnieri extract (min. 20% bacosides) Niacin (vitamin B3) (as inositol hexaniacinate) Vitamin B5 (as calcium D-pantothenate)"
+        },
+        {
+          "q": "What can I expect?",
+          "a": "A clean, coffee-forward drink that dissolves quickly; experiences vary. Use daily as part of a varied, balanced diet and healthy lifestyle."
+        },
+        {
+          "q": "How do I know if it’s right for me?",
+          "a": "A good fit if you prefer unsweetened instant coffee with B vitamins and selected mushrooms/botanicals in a simple daily serving."
+        }
+      ],
+      "final_cta": {
+        "subhead": "Just one serving a day as part of a varied, balanced diet and healthy lifestyle.",
+        "cta": "Try Functional Coffee"
+      },
+      "top_benefits": [
+        "Premium instant Arabica coffee with no added sugar.",
+        "Includes niacin and vitamin B5, which contribute to normal energy-yielding metabolism and mental performance.",
+        "With lion’s mane, cordyceps sinensis, rhodiola rosea, bacopa monnieri, and L-theanine.",
+        "Unsweetened powder that mixes easily in hot or cold water."
+      ]
+    }
+  ]
+}

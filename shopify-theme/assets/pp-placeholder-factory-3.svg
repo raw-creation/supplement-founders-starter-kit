@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Labelling line placeholder">
+  <rect width="800" height="800" fill="#F6F6F4"/>
+
+  <g stroke="#1C2F23" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Conveyor belt platform -->
+    <rect x="60" y="480" width="680" height="120"/>
+    <line x1="60" y1="520" x2="740" y2="520"/>
+    <line x1="60" y1="560" x2="740" y2="560"/>
+
+    <!-- Conveyor rollers (dots under belt) -->
+    <g fill="#8C8C88" stroke="none">
+      <circle cx="90"  cy="620" r="4"/>
+      <circle cx="180" cy="620" r="4"/>
+      <circle cx="270" cy="620" r="4"/>
+      <circle cx="360" cy="620" r="4"/>
+      <circle cx="450" cy="620" r="4"/>
+      <circle cx="540" cy="620" r="4"/>
+      <circle cx="630" cy="620" r="4"/>
+      <circle cx="720" cy="620" r="4"/>
+    </g>
+
+    <!-- Label dispenser frame (above conveyor) -->
+    <rect x="290" y="200" width="220" height="260"/>
+    <line x1="290" y1="250" x2="510" y2="250"/>
+
+    <!-- Label reel circle left -->
+    <circle cx="340" cy="330" r="50"/>
+    <circle cx="340" cy="330" r="16"/>
+
+    <!-- Label reel circle right (take-up) -->
+    <circle cx="460" cy="330" r="50"/>
+    <circle cx="460" cy="330" r="16"/>
+
+    <!-- Label tape path between reels (double line) -->
+    <line x1="390" y1="330" x2="410" y2="330"/>
+
+    <!-- Guide rail going down to conveyor -->
+    <line x1="400" y1="460" x2="400" y2="500"/>
+
+    <!-- Small machine display -->
+    <rect x="310" y="220" width="80" height="22"/>
+    <line x1="320" y1="230" x2="380" y2="230" stroke="#8C8C88" stroke-width="1"/>
+
+    <!-- Bottles on conveyor (3 of them) -->
+    <g>
+      <path d="M 180,520 L 180,460 Q 180,452 188,452 L 220,452 Q 228,452 228,460 L 228,520 Z"/>
+      <path d="M 194,452 L 194,438 L 214,438 L 214,452"/>
+      <line x1="190" y1="438" x2="218" y2="438" stroke-width="1.5"/>
+      <line x1="184" y1="490" x2="224" y2="490" stroke="#8C8C88" stroke-width="1"/>
+    </g>
+    <g>
+      <path d="M 600,520 L 600,460 Q 600,452 608,452 L 640,452 Q 648,452 648,460 L 648,520 Z"/>
+      <path d="M 614,452 L 614,438 L 634,438 L 634,452"/>
+      <line x1="610" y1="438" x2="638" y2="438" stroke-width="1.5"/>
+      <line x1="604" y1="490" x2="644" y2="490" stroke="#8C8C88" stroke-width="1"/>
+    </g>
+    <g>
+      <path d="M 680,520 L 680,460 Q 680,452 688,452 L 720,452 Q 728,452 728,460 L 728,520 Z"/>
+      <path d="M 694,452 L 694,438 L 714,438 L 714,452"/>
+      <line x1="690" y1="438" x2="718" y2="438" stroke-width="1.5"/>
+      <line x1="684" y1="490" x2="724" y2="490" stroke="#8C8C88" stroke-width="1"/>
+    </g>
+
+    <!-- Support columns -->
+    <line x1="310" y1="460" x2="310" y2="480"/>
+    <line x1="490" y1="460" x2="490" y2="480"/>
+
+    <!-- Ground line -->
+    <line x1="0" y1="700" x2="800" y2="700" stroke="#E5E5E2" stroke-width="1"/>
+  </g>
+
+  <text x="400" y="140" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2" fill="#8C8C88">LABELLING · LINE 02</text>
+</svg>

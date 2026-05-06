@@ -1,0 +1,20 @@
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "pp-header": {
+      "type": "pp-header",
+      "blocks": {
+        "nav-shop":  { "type": "nav_link", "settings": { "title": "Shop",         "url": "shopify://collections/all" } },
+        "nav-vote":  { "type": "nav_link", "settings": { "title": "Vote",         "url": "shopify://pages/vote", "accent": true } },
+        "nav-how":   { "type": "nav_link", "settings": { "title": "How it works", "url": "shopify://pages/how-it-works" } },
+        "nav-about": { "type": "nav_link", "settings": { "title": "About",        "url": "shopify://pages/about" } }
+      },
+      "block_order": ["nav-shop", "nav-vote", "nav-how", "nav-about"],
+      "settings": {}
+    }
+  },
+  "order": [
+    "pp-header"
+  ]
+}

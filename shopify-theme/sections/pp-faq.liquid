@@ -1,0 +1,96 @@
+{% comment %}
+  pp-faq.liquid
+  Minimal FAQ. Accordion style shared with pp-product-details.
+{% endcomment %}
+
+<section class="pp-faq pp-section" aria-label="FAQ">
+  <div class="pp-container-narrow">
+    {% if section.settings.eyebrow != blank %}
+      <p class="pp-eyebrow">{{ section.settings.eyebrow }}</p>
+    {% endif %}
+    {% if section.settings.heading != blank %}
+      <h2 class="pp-faq__heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    <div class="pp-faq__accordion">
+      {%- for block in section.blocks -%}
+        <details class="pp-faq__item" {{ block.shopify_attributes }}>
+          <summary class="pp-faq__summary">
+            <span>{{ block.settings.q }}</span>
+            {% render 'pp-icon', name: 'plus', size: 20, class: 'pp-faq__icon pp-faq__icon--plus' %}
+            {% render 'pp-icon', name: 'minus', size: 20, class: 'pp-faq__icon pp-faq__icon--minus' %}
+          </summary>
+          <div class="pp-faq__body">{{ block.settings.a }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pp-faq__heading { font-family: var(--pp-font-heading); font-weight: var(--pp-fw-semibold); font-size: var(--pp-fs-h2); line-height: 1.12; letter-spacing: -0.02em; margin: var(--pp-s-2) 0 var(--pp-s-6) 0; color: var(--pp-ink); max-width: 22ch; }
+
+  .pp-faq__accordion { border-top: var(--pp-border); }
+  .pp-faq__item { border-bottom: var(--pp-border); }
+  .pp-faq__summary { list-style: none; cursor: pointer; padding: var(--pp-s-4) 0; display: flex; justify-content: space-between; align-items: center; font-family: var(--pp-font-heading); font-weight: var(--pp-fw-semibold); font-size: 17px; color: var(--pp-ink); }
+  .pp-faq__summary::-webkit-details-marker { display: none; }
+  .pp-faq__icon--minus { display: none; }
+  .pp-faq__item[open] .pp-faq__icon--plus { display: none; }
+  .pp-faq__item[open] .pp-faq__icon--minus { display: inline-block; }
+  .pp-faq__body { padding: 0 0 var(--pp-s-5) 0; font-size: var(--pp-fs-body); line-height: var(--pp-lh-body); color: var(--pp-ink); max-width: 680px; }
+  .pp-faq__body p { margin: 0 0 var(--pp-s-3) 0; }
+  .pp-faq__body p:last-child { margin-bottom: 0; }
+</style>
+
+{% schema %}
+{
+  "name": "PP FAQ",
+  "tag": "section",
+  "class": "pp-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "FAQ"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Questions"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "qa",
+      "name": "Q&A",
+      "settings": [
+        {
+          "type": "text",
+          "id": "q",
+          "label": "Question"
+        },
+        {
+          "type": "richtext",
+          "id": "a",
+          "label": "Answer"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "PP FAQ",
+      "blocks": [
+        { "type": "qa", "settings": { "q": "When will my order ship?", "a": "<p>We dispatch Monday to Friday from our Norfolk workshop. UK orders arrive in 1-3 working days.</p>" } },
+        { "type": "qa", "settings": { "q": "Where is it made?", "a": "<p>In our own facility in Norfolk, United Kingdom. GMP certified.</p>" } },
+        { "type": "qa", "settings": { "q": "Do you ship to the EU and US?", "a": "<p>Yes. Delivery times and duties vary by destination. Full details on our Shipping page.</p>" } },
+        { "type": "qa", "settings": { "q": "What does 'we make it' mean?", "a": "<p>It means we are the manufacturer. Same facility that produces for some of the biggest supplement brands in the UK. We sell what we make directly, without a retail middleman.</p>" } },
+        { "type": "qa", "settings": { "q": "How does the voting work?", "a": "<p>Each week we open a vote on our Vote page. The winning product goes into production the following week. The result is announced in our newsletter.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

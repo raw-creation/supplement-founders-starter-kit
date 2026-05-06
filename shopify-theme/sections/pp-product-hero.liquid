@@ -1,0 +1,258 @@
+{% comment %}
+  pp-product-hero.liquid
+  Product page top: gallery on the left, buy box on the right.
+  One-time purchase only (no Recharge). Uses section settings for variants.
+{% endcomment %}
+
+{%- liquid
+  assign product = section.settings.product | default: product
+  if product == blank or product == empty
+    for p in collections.all.products limit: 1
+      assign product = p
+    endfor
+  endif
+  assign current_variant = product.selected_or_first_available_variant
+-%}
+
+<section class="pp-phero pp-section" aria-label="{{ product.title }}">
+  <div class="pp-container">
+    <div class="pp-phero__grid">
+
+      <div class="pp-phero__gallery">
+        {%- if product.media.size > 0 -%}
+          {%- assign featured = product.featured_media -%}
+          <div class="pp-phero__main">
+            {% render 'pp-image',
+              image: featured.preview_image,
+              alt: product.title,
+              sizes: '(min-width: 990px) 560px, 100vw',
+              widths: '560,800,1120,1400,1680',
+              loading: 'eager',
+              fetchpriority: 'high',
+              class: 'pp-phero__main-img'
+            %}
+          </div>
+          {%- if product.media.size > 1 -%}
+            <ul class="pp-phero__thumbs" role="list">
+              {%- for media in product.media -%}
+                <li>
+                  <button type="button" class="pp-phero__thumb{% if forloop.first %} is-active{% endif %}" data-pp-thumb data-src="{{ media.preview_image | image_url: width: 1400 }}" aria-label="Image {{ forloop.index }}">
+                    {% render 'pp-image',
+                      image: media.preview_image,
+                      alt: product.title,
+                      sizes: '120px',
+                      widths: '120,240',
+                      class: 'pp-phero__thumb-img'
+                    %}
+                  </button>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+        {%- else -%}
+          <img
+            src="{{ 'pp-placeholder-product.svg' | asset_url }}"
+            alt="{{ product.title }} placeholder"
+            class="pp-phero__main-img pp-phero__main-img--placeholder"
+            width="1200"
+            height="1200"
+            loading="eager"
+            fetchpriority="high">
+        {%- endif -%}
+      </div>
+
+      <div class="pp-phero__body">
+        {% if product.type != blank %}
+          <p class="pp-eyebrow">{{ product.type | upcase }}{% if product.metafields.custom.serving_form != blank %} · {{ product.metafields.custom.serving_form | upcase }}{% endif %}</p>
+        {% endif %}
+
+        <h1 class="pp-phero__title">{{ product.title }}</h1>
+
+        {%- if product.metafields.custom.short_descriptor != blank -%}
+          <p class="pp-phero__descriptor">{{ product.metafields.custom.short_descriptor }}</p>
+        {%- endif -%}
+
+        <ul class="pp-phero__bullets" role="list">
+          {%- if product.metafields.custom.servings != blank -%}
+            <li><span class="pp-phero__bullet-label">Servings</span><span class="pp-phero__bullet-value">{{ product.metafields.custom.servings }}</span></li>
+          {%- endif -%}
+          {%- if product.metafields.custom.mg_per_serving != blank -%}
+            <li><span class="pp-phero__bullet-label">Per serving</span><span class="pp-phero__bullet-value">{{ product.metafields.custom.mg_per_serving }}</span></li>
+          {%- endif -%}
+          {%- if product.metafields.custom.serving_form != blank -%}
+            <li><span class="pp-phero__bullet-label">Form</span><span class="pp-phero__bullet-value">{{ product.metafields.custom.serving_form }}</span></li>
+          {%- endif -%}
+          {%- if product.metafields.custom.price_per_serving != blank -%}
+            <li><span class="pp-phero__bullet-label">Cost per serving</span><span class="pp-phero__bullet-value">{{ product.metafields.custom.price_per_serving }}</span></li>
+          {%- endif -%}
+          {%- if product.metafields.custom.price_per_day != blank -%}
+            <li><span class="pp-phero__bullet-label">Cost per day</span><span class="pp-phero__bullet-value">{{ product.metafields.custom.price_per_day }}</span></li>
+          {%- endif -%}
+        </ul>
+
+        <div class="pp-phero__price">
+          {% render 'pp-money', price: current_variant.price, compare_at: current_variant.compare_at_price %}
+        </div>
+
+        <form action="{{ routes.cart_add_url }}" method="post" enctype="multipart/form-data" class="pp-phero__form" id="product-form">
+          <input type="hidden" name="id" value="{{ current_variant.id }}">
+
+          {%- if product.has_only_default_variant == false -%}
+            <div class="pp-phero__variants">
+              {%- for option in product.options_with_values -%}
+                <label class="pp-phero__variant-label">
+                  <span>{{ option.name }}</span>
+                  <select name="options[{{ option.name }}]" class="pp-phero__select">
+                    {%- for value in option.values -%}
+                      <option value="{{ value | escape }}"{% if option.selected_value == value %} selected{% endif %}>{{ value }}</option>
+                    {%- endfor -%}
+                  </select>
+                </label>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          <div class="pp-phero__qty-row">
+            <label class="pp-phero__qty-label">
+              <span>Quantity</span>
+              <div class="pp-phero__qty">
+                <button type="button" class="pp-phero__qty-btn" data-pp-qty="-1" aria-label="Decrease">{% render 'pp-icon', name: 'minus', size: 16 %}</button>
+                <input type="number" name="quantity" value="1" min="1" max="99" class="pp-phero__qty-input" data-pp-qty-input>
+                <button type="button" class="pp-phero__qty-btn" data-pp-qty="1" aria-label="Increase">{% render 'pp-icon', name: 'plus', size: 16 %}</button>
+              </div>
+            </label>
+          </div>
+
+          <div class="pp-phero__cta">
+            {% render 'pp-button',
+              label: section.settings.cta_label | default: 'Order',
+              type: 'submit',
+              variant: 'primary',
+              size: 'lg',
+              full_width: true
+            %}
+          </div>
+        </form>
+
+        <ul class="pp-phero__trust" role="list">
+          <li>{% render 'pp-icon', name: 'check', size: 16 %}<span>Ships from Norfolk, UK</span></li>
+          <li>{% render 'pp-icon', name: 'check', size: 16 %}<span>Mon-Fri dispatch · UK delivery 1-3 days</span></li>
+          <li>{% render 'pp-icon', name: 'check', size: 16 %}<span>Made in a certified facility</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .pp-phero__grid { display: grid; grid-template-columns: 1fr; gap: var(--pp-s-6); align-items: start; }
+  @media (min-width: 990px) { .pp-phero__grid { grid-template-columns: 1.1fr 1fr; gap: var(--pp-s-8); } }
+
+  .pp-phero__gallery { display: flex; flex-direction: column; gap: var(--pp-s-3); }
+  .pp-phero__main { border: var(--pp-border); background: var(--pp-surface); position: relative; overflow: hidden; }
+  .pp-phero__main-img { width: 100%; height: auto; aspect-ratio: 1/1; object-fit: cover; display: block; }
+
+  .pp-phero__thumbs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--pp-s-2); }
+  .pp-phero__thumb {
+    display: block; width: 100%; aspect-ratio: 1/1;
+    border: var(--pp-border); background: var(--pp-surface);
+    padding: 0; cursor: pointer; overflow: hidden;
+    transition: border-color var(--pp-t-fast) var(--pp-ease);
+  }
+  .pp-phero__thumb:hover { border-color: var(--pp-ink); }
+  .pp-phero__thumb.is-active { border-color: var(--pp-accent); border-width: 2px; }
+  .pp-phero__thumb-img { width: 100%; height: 100%; object-fit: cover; }
+
+  .pp-phero__body { display: flex; flex-direction: column; gap: var(--pp-s-4); }
+  .pp-phero__body > *:first-child { margin-top: 0; }
+
+  .pp-phero__title { font-family: var(--pp-font-heading); font-weight: var(--pp-fw-semibold); font-size: clamp(28px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -0.02em; margin: 0; color: var(--pp-ink); }
+
+  .pp-phero__descriptor { font-size: var(--pp-fs-lede); line-height: 1.5; color: var(--pp-mute); margin: 0; max-width: 44ch; }
+
+  .pp-phero__bullets { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border-top: var(--pp-border); border-bottom: var(--pp-border); }
+  .pp-phero__bullets li { display: flex; flex-direction: column; gap: 2px; padding: var(--pp-s-3) 0; border-bottom: var(--pp-border); }
+  .pp-phero__bullets li:nth-last-child(-n+2) { border-bottom: none; }
+  .pp-phero__bullets li:nth-child(odd) { padding-right: var(--pp-s-4); border-right: var(--pp-border); padding-left: 0; }
+  .pp-phero__bullets li:nth-child(even) { padding-left: var(--pp-s-4); }
+  .pp-phero__bullet-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pp-mute); }
+  .pp-phero__bullet-value { font-weight: var(--pp-fw-semibold); font-size: 16px; color: var(--pp-ink); }
+
+  .pp-phero__price { font-size: clamp(24px, 2.6vw, 32px); font-weight: var(--pp-fw-semibold); color: var(--pp-ink); letter-spacing: -0.015em; }
+
+  .pp-phero__form { display: flex; flex-direction: column; gap: var(--pp-s-4); }
+
+  .pp-phero__variants { display: flex; flex-direction: column; gap: var(--pp-s-3); }
+  .pp-phero__variant-label { display: flex; flex-direction: column; gap: var(--pp-s-2); font-size: var(--pp-fs-small); color: var(--pp-ink); font-weight: var(--pp-fw-medium); }
+  .pp-phero__select { font-family: var(--pp-font); font-size: var(--pp-fs-body); padding: var(--pp-s-3) var(--pp-s-4); border: var(--pp-border-ink); background: var(--pp-bg); color: var(--pp-ink); border-radius: 0; -webkit-appearance: none; appearance: none; }
+  .pp-phero__select:focus { outline: 2px solid var(--pp-accent); outline-offset: 2px; }
+
+  .pp-phero__qty-row { display: flex; gap: var(--pp-s-3); align-items: flex-end; }
+  .pp-phero__qty-label { display: flex; flex-direction: column; gap: var(--pp-s-2); font-size: var(--pp-fs-small); font-weight: var(--pp-fw-medium); }
+  .pp-phero__qty { display: inline-flex; border: var(--pp-border-ink); }
+  .pp-phero__qty-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 44px; background: var(--pp-bg); border: none; cursor: pointer; color: var(--pp-ink); }
+  .pp-phero__qty-btn:hover { background: var(--pp-surface); }
+  .pp-phero__qty-input { width: 48px; height: 44px; border: none; border-left: var(--pp-border-ink); border-right: var(--pp-border-ink); text-align: center; font-family: var(--pp-font); font-size: var(--pp-fs-body); background: var(--pp-bg); color: var(--pp-ink); -moz-appearance: textfield; }
+  .pp-phero__qty-input::-webkit-outer-spin-button, .pp-phero__qty-input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+  .pp-phero__cta { margin-top: var(--pp-s-3); }
+
+  .pp-phero__trust { list-style: none; margin: var(--pp-s-4) 0 0 0; padding: var(--pp-s-4) 0 0 0; border-top: var(--pp-border); display: flex; flex-direction: column; gap: var(--pp-s-2); }
+  .pp-phero__trust li { display: flex; align-items: center; gap: var(--pp-s-2); font-size: 14px; color: var(--pp-mute); }
+  .pp-phero__trust svg { color: var(--pp-accent); flex-shrink: 0; }
+</style>
+
+<script>
+  (function () {
+    var qtyInput = document.querySelector('[data-pp-qty-input]');
+    if (qtyInput) {
+      document.querySelectorAll('[data-pp-qty]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var delta = parseInt(btn.getAttribute('data-pp-qty'), 10);
+          var current = parseInt(qtyInput.value, 10) || 1;
+          var next = Math.max(1, Math.min(99, current + delta));
+          qtyInput.value = next;
+        });
+      });
+    }
+
+    var thumbs = document.querySelectorAll('[data-pp-thumb]');
+    var mainImg = document.querySelector('.pp-phero__main-img');
+    thumbs.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        thumbs.forEach(function (t) { t.classList.remove('is-active'); });
+        btn.classList.add('is-active');
+        var src = btn.getAttribute('data-src');
+        if (mainImg && src) {
+          // srcset takes precedence over src in the browser, so the original
+          // responsive set has to be removed before swapping.
+          mainImg.removeAttribute('srcset');
+          mainImg.removeAttribute('sizes');
+          mainImg.src = src;
+        }
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "PP Product hero",
+  "tag": "section",
+  "class": "pp-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA label",
+      "default": "Order"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PP Product hero"
+    }
+  ]
+}
+{% endschema %}

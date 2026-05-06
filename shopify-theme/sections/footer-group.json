@@ -1,0 +1,46 @@
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "pp-footer": {
+      "type": "pp-footer",
+      "blocks": {
+        "col-shop": {
+          "type": "link_column",
+          "settings": {
+            "heading": "Shop",
+            "label_1": "Shop",         "url_1": "shopify://collections/all",
+            "label_2": "Vote",         "url_2": "shopify://pages/vote",
+            "label_3": "How it works", "url_3": "shopify://pages/how-it-works"
+          }
+        },
+        "col-company": {
+          "type": "link_column",
+          "settings": {
+            "heading": "Company",
+            "label_1": "About",        "url_1": "shopify://pages/about",
+            "label_2": "Contact",      "url_2": "shopify://pages/contact"
+          }
+        },
+        "col-policies": {
+          "type": "link_column",
+          "settings": {
+            "heading": "Policies",
+            "label_1": "Shipping & Returns", "url_1": "shopify://policies/shipping-policy",
+            "label_2": "Refund policy",      "url_2": "shopify://policies/refund-policy",
+            "label_3": "Privacy",            "url_3": "shopify://policies/privacy-policy",
+            "label_4": "Terms",              "url_4": "shopify://policies/terms-of-service"
+          }
+        }
+      },
+      "block_order": ["col-shop", "col-company", "col-policies"],
+      "settings": {
+        "copyright": "PillsandPowders Ltd",
+        "location_line": "Norfolk, UK · Made in a certified facility"
+      }
+    }
+  },
+  "order": [
+    "pp-footer"
+  ]
+}

@@ -1,0 +1,503 @@
+#!/usr/bin/env bash
+# bin/start — Supplement Founders Starter Kit bootstrap.
+#
+# Run from the project root:
+#   bash bin/start
+#
+# What it does:
+#   1. Detects OS + arch
+#   2. Verifies / installs: Homebrew, Python >=3.9, Node >=18, ffmpeg, Shopify CLI, Playwright Chromium
+#   3. Creates .env from .env.template if missing; walks user through Shopify URL + Admin token
+#   4. Tests the Shopify token, lists granted scopes, flags missing required ones
+#   5. Writes a snapshot to .memory/session-state.json
+#
+# Re-runnable. Safe to invoke multiple times.
+
+set -uo pipefail
+
+# ──────────────────────────────────────────────────────────────────────
+# Globals
+# ──────────────────────────────────────────────────────────────────────
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
+ENV_FILE="$PROJECT_ROOT/.env"
+ENV_TEMPLATE="$PROJECT_ROOT/.env.template"
+STATE_FILE="$PROJECT_ROOT/.memory/session-state.json"
+LOG_FILE="$PROJECT_ROOT/.work/install.log"
+
+REQUIRED_SCOPES=(
+  "read_themes" "write_themes"
+  "read_files" "write_files"
+  "read_content" "write_content"
+  "read_products" "write_products"
+  "read_legal_policies" "write_legal_policies"
+  "read_online_store_navigation" "write_online_store_navigation"
+  "read_metaobject_definitions" "write_metaobject_definitions"
+)
+
+mkdir -p "$PROJECT_ROOT/.work" "$PROJECT_ROOT/.memory"
+: > "$LOG_FILE"
+
+# Colors only if stdout is a tty
+if [ -t 1 ]; then
+  C_RESET=$'\033[0m'; C_DIM=$'\033[2m'; C_GREEN=$'\033[32m'; C_RED=$'\033[31m'; C_YELLOW=$'\033[33m'; C_BLUE=$'\033[34m'
+else
+  C_RESET=""; C_DIM=""; C_GREEN=""; C_RED=""; C_YELLOW=""; C_BLUE=""
+fi
+
+# ──────────────────────────────────────────────────────────────────────
+# Helpers
+# ──────────────────────────────────────────────────────────────────────
+say()      { printf "%s\n" "$*"; }
+step()     { printf "%s» %s%s\n" "$C_BLUE" "$*" "$C_RESET"; }
+ok()       { printf "%s✓ %s%s\n" "$C_GREEN" "$*" "$C_RESET"; }
+warn()     { printf "%s! %s%s\n" "$C_YELLOW" "$*" "$C_RESET"; }
+fail()     { printf "%s✗ %s%s\n" "$C_RED" "$*" "$C_RESET" >&2; }
+bail()     { fail "$1"; printf "\nFull install log: %s\n" "$LOG_FILE" >&2; exit 1; }
+
+# Append to log without breaking on tty
+log()      { printf "[%s] %s\n" "$(date '+%H:%M:%S')" "$*" >> "$LOG_FILE"; }
+
+# Run a command, log output, show only failures
+run_quiet() {
+  log "RUN: $*"
+  if "$@" >> "$LOG_FILE" 2>&1; then
+    return 0
+  fi
+  return 1
+}
+
+# Compare semver-ish versions: returns 0 if $1 >= $2
+version_ge() {
+  printf '%s\n%s\n' "$2" "$1" | sort -C -V
+}
+
+confirm() {
+  local prompt="$1" default="${2:-y}" reply
+  if [ "$default" = "y" ]; then
+    printf "%s [Y/n]: " "$prompt"
+  else
+    printf "%s [y/N]: " "$prompt"
+  fi
+  read -r reply
+  reply="${reply:-$default}"
+  [[ "$reply" =~ ^[Yy] ]]
+}
+
+# ──────────────────────────────────────────────────────────────────────
+# OS detection
+# ──────────────────────────────────────────────────────────────────────
+detect_os() {
+  case "$(uname -s)" in
+    Darwin) OS="macos" ;;
+    Linux)  OS="linux" ;;
+    *)      OS="unknown" ;;
+  esac
+  case "$(uname -m)" in
+    arm64|aarch64) ARCH="arm64" ;;
+    x86_64|amd64)  ARCH="x86_64" ;;
+    *)             ARCH="unknown" ;;
+  esac
+}
+
+# ──────────────────────────────────────────────────────────────────────
+# Dep checks + installs
+# ──────────────────────────────────────────────────────────────────────
+ensure_homebrew() {
+  if [ "$OS" != "macos" ]; then
+    return 0
+  fi
+  step "Checking Homebrew"
+  if command -v brew >/dev/null 2>&1; then
+    ok "Homebrew is installed"
+    return 0
+  fi
+  warn "Homebrew is missing. It is the standard installer for macOS developer tools."
+  if ! confirm "Install Homebrew now? (one-time, ~1 minute, will ask for your password)"; then
+    bail "Cannot continue without Homebrew on macOS."
+  fi
+  /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" 2>&1 | tee -a "$LOG_FILE"
+  if [ -x /opt/homebrew/bin/brew ]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+  elif [ -x /usr/local/bin/brew ]; then
+    eval "$(/usr/local/bin/brew shellenv)"
+  fi
+  command -v brew >/dev/null 2>&1 || bail "Homebrew install reported success but brew is not on PATH."
+  ok "Homebrew installed"
+}
+
+ensure_python() {
+  step "Checking Python (need >= 3.9)"
+  local py=""
+  for cand in python3.12 python3.11 python3.10 python3.9 python3; do
+    if command -v "$cand" >/dev/null 2>&1; then
+      local ver
+      ver="$($cand -c 'import sys; print("%d.%d" % sys.version_info[:2])' 2>/dev/null)"
+      if [ -n "$ver" ] && version_ge "$ver" "3.9"; then
+        py="$cand"
+        PYTHON_VERSION="$ver"
+        break
+      fi
+    fi
+  done
+  if [ -n "$py" ]; then
+    PYTHON_BIN="$py"
+    ok "Python $PYTHON_VERSION ready ($PYTHON_BIN)"
+    return 0
+  fi
+  warn "Python 3.9+ not found."
+  if [ "$OS" = "macos" ] && command -v brew >/dev/null 2>&1; then
+    if confirm "Install Python 3.11 via Homebrew now? (~2 minutes)"; then
+      run_quiet brew install python@3.11 || bail "brew install python@3.11 failed. See log."
+      PYTHON_BIN="$(brew --prefix python@3.11)/bin/python3.11"
+      PYTHON_VERSION="3.11"
+      ok "Python 3.11 installed"
+      return 0
+    fi
+  fi
+  bail "Cannot continue without Python 3.9+. Please install it and re-run bin/start."
+}
+
+ensure_pip_packages() {
+  step "Installing Python packages (requests, python-docx, pypdf, Pillow, playwright)"
+  local pkgs=(requests python-docx pypdf Pillow playwright)
+  if "$PYTHON_BIN" -m pip install --quiet --upgrade pip >> "$LOG_FILE" 2>&1; then
+    :
+  else
+    warn "pip self-upgrade failed; continuing with installed pip."
+  fi
+  if "$PYTHON_BIN" -m pip install --quiet --upgrade "${pkgs[@]}" >> "$LOG_FILE" 2>&1; then
+    ok "Python packages ready"
+  else
+    bail "pip install failed. See log."
+  fi
+}
+
+ensure_node() {
+  step "Checking Node.js (need >= 18)"
+  if command -v node >/dev/null 2>&1; then
+    local ver
+    ver="$(node --version 2>/dev/null | sed 's/^v//' | cut -d. -f1)"
+    if [ -n "$ver" ] && [ "$ver" -ge 18 ] 2>/dev/null; then
+      NODE_VERSION="$(node --version | sed 's/^v//')"
+      ok "Node $NODE_VERSION ready"
+      return 0
+    fi
+  fi
+  warn "Node.js 18+ not found."
+  if [ "$OS" = "macos" ] && command -v brew >/dev/null 2>&1; then
+    if confirm "Install Node 20 via Homebrew now? (~1 minute)"; then
+      run_quiet brew install node@20 || bail "brew install node@20 failed. See log."
+      brew link --overwrite node@20 >> "$LOG_FILE" 2>&1 || true
+      NODE_VERSION="$(node --version | sed 's/^v//')"
+      ok "Node $NODE_VERSION installed"
+      return 0
+    fi
+  fi
+  bail "Cannot continue without Node 18+."
+}
+
+ensure_ffmpeg() {
+  step "Checking ffmpeg"
+  if command -v ffmpeg >/dev/null 2>&1; then
+    ok "ffmpeg ready"
+    return 0
+  fi
+  if [ "$OS" = "macos" ] && command -v brew >/dev/null 2>&1; then
+    if confirm "Install ffmpeg via Homebrew now? (used for video compression)"; then
+      run_quiet brew install ffmpeg || warn "ffmpeg install failed; video features may not work."
+      ok "ffmpeg installed"
+      return 0
+    fi
+  fi
+  warn "ffmpeg not installed; video compression will be skipped if needed."
+}
+
+ensure_shopify_cli() {
+  step "Checking Shopify CLI"
+  if command -v shopify >/dev/null 2>&1; then
+    SHOPIFY_CLI_VERSION="$(shopify version 2>/dev/null | head -1 | tr -d '[:space:]')"
+    ok "Shopify CLI $SHOPIFY_CLI_VERSION ready"
+    return 0
+  fi
+  warn "Shopify CLI not found."
+  if confirm "Install via npm now? (~1 minute)"; then
+    if run_quiet npm install -g @shopify/cli @shopify/theme; then
+      SHOPIFY_CLI_VERSION="$(shopify version 2>/dev/null | head -1 | tr -d '[:space:]')"
+      ok "Shopify CLI $SHOPIFY_CLI_VERSION installed"
+    else
+      warn "Shopify CLI install via npm failed. Trying Homebrew."
+      if [ "$OS" = "macos" ] && command -v brew >/dev/null 2>&1; then
+        run_quiet brew tap shopify/shopify && run_quiet brew install shopify-cli || bail "Shopify CLI install failed both ways."
+        SHOPIFY_CLI_VERSION="$(shopify version 2>/dev/null | head -1 | tr -d '[:space:]')"
+        ok "Shopify CLI installed via brew"
+      else
+        bail "Shopify CLI install failed."
+      fi
+    fi
+  else
+    bail "Shopify CLI is required."
+  fi
+}
+
+ensure_playwright_chromium() {
+  step "Checking Playwright Chromium browser"
+  PLAYWRIGHT_OK=false
+  if "$PYTHON_BIN" -c "from playwright.sync_api import sync_playwright" 2>/dev/null; then
+    if "$PYTHON_BIN" -c "
+from playwright.sync_api import sync_playwright
+import sys
+try:
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        b.close()
+    sys.exit(0)
+except Exception:
+    sys.exit(1)
+" >> "$LOG_FILE" 2>&1; then
+      PLAYWRIGHT_OK=true
+      ok "Playwright Chromium ready"
+      return 0
+    fi
+  fi
+  warn "Playwright Chromium not installed."
+  if confirm "Install now? (~30 MB download)"; then
+    if "$PYTHON_BIN" -m playwright install chromium >> "$LOG_FILE" 2>&1; then
+      PLAYWRIGHT_OK=true
+      ok "Playwright Chromium installed"
+    else
+      warn "Playwright install failed. Label PDF generation will not work until this is fixed."
+    fi
+  fi
+}
+
+# ──────────────────────────────────────────────────────────────────────
+# .env setup
+# ──────────────────────────────────────────────────────────────────────
+ensure_env() {
+  step "Setting up .env"
+  if [ ! -f "$ENV_FILE" ]; then
+    if [ ! -f "$ENV_TEMPLATE" ]; then
+      bail ".env.template missing. Cannot create .env."
+    fi
+    cp "$ENV_TEMPLATE" "$ENV_FILE"
+    ok "Created .env from template"
+  else
+    ok ".env already exists"
+  fi
+  # shellcheck disable=SC1090
+  set +u
+  source "$ENV_FILE"
+  set -u
+
+  if [ -z "${SHOPIFY_STORE_URL:-}" ]; then
+    say ""
+    say "I need your Shopify store URL. It looks like: your-store.myshopify.com"
+    say "(You can find it in your Shopify admin URL bar after the protocol.)"
+    printf "Store URL: "
+    read -r SHOPIFY_STORE_URL
+  fi
+  SHOPIFY_STORE_URL="${SHOPIFY_STORE_URL%/}"
+  SHOPIFY_STORE_URL="${SHOPIFY_STORE_URL#https://}"
+  SHOPIFY_STORE_URL="${SHOPIFY_STORE_URL#http://}"
+  if [[ ! "$SHOPIFY_STORE_URL" =~ \.myshopify\.com$ ]]; then
+    warn "Store URL does not end in .myshopify.com — that's unusual."
+    if ! confirm "Continue anyway?"; then
+      bail "Cancelled. Re-run bin/start with the correct store URL."
+    fi
+  fi
+
+  if [ -z "${SHOPIFY_ADMIN_TOKEN:-}" ]; then
+    say ""
+    say "I need your Shopify Admin API access token. It starts with shpat_ and is shown once."
+    say "If you haven't created one yet, see: docs/manual.html → 'Shopify custom app setup'"
+    printf "Admin API token: "
+    # Read silently
+    stty -echo
+    read -r SHOPIFY_ADMIN_TOKEN
+    stty echo
+    printf "\n"
+  fi
+
+  # Persist back into .env
+  python3 - <<PY
+import os, re, pathlib
+env = pathlib.Path(r"$ENV_FILE")
+text = env.read_text()
+def upsert(text, key, value):
+    pattern = re.compile(r'^' + re.escape(key) + r'=.*$', re.M)
+    if pattern.search(text):
+        return pattern.sub(f'{key}={value}', text)
+    return text.rstrip() + f'\n{key}={value}\n'
+text = upsert(text, 'SHOPIFY_STORE_URL', os.environ.get('SHOPIFY_STORE_URL', '$SHOPIFY_STORE_URL'))
+text = upsert(text, 'SHOPIFY_ADMIN_TOKEN', os.environ.get('SHOPIFY_ADMIN_TOKEN', '$SHOPIFY_ADMIN_TOKEN'))
+env.write_text(text)
+PY
+  ok ".env saved"
+  export SHOPIFY_STORE_URL SHOPIFY_ADMIN_TOKEN
+}
+
+# ──────────────────────────────────────────────────────────────────────
+# Shopify token + scope audit
+# ──────────────────────────────────────────────────────────────────────
+audit_shopify() {
+  step "Verifying Shopify token and scopes"
+  local response
+  response=$(curl -sS -X POST "https://${SHOPIFY_STORE_URL}/admin/api/2024-10/graphql.json" \
+    -H "X-Shopify-Access-Token: $SHOPIFY_ADMIN_TOKEN" \
+    -H "Content-Type: application/json" \
+    --data '{"query":"{ currentAppInstallation { accessScopes { handle } } shop { name myshopifyDomain primaryDomain { url } } }"}' 2>>"$LOG_FILE")
+
+  log "Shopify response: $response"
+
+  if [ -z "$response" ]; then
+    bail "Shopify did not respond. Check your internet connection and store URL."
+  fi
+  if echo "$response" | grep -q '"errors"\|Invalid API key or access token\|access denied'; then
+    fail "Shopify rejected the token."
+    say "Likely cause: token is wrong, was revoked, or scopes are missing. Open the Develop apps page and re-check."
+    bail "Token verification failed."
+  fi
+
+  # Build the python list for required scopes once.
+  local req_py="["
+  for s in "${REQUIRED_SCOPES[@]}"; do req_py+="'$s',"; done
+  req_py+="]"
+
+  REQUIRED_SCOPES_PY="$req_py" SHOPIFY_RESPONSE="$response" python3 - > "$PROJECT_ROOT/.work/shopify-audit.json" <<'PY'
+import json, os
+resp = json.loads(os.environ['SHOPIFY_RESPONSE'])
+data = resp.get('data') or {}
+inst = (data.get('currentAppInstallation') or {})
+shop = (data.get('shop') or {})
+scopes = sorted({s['handle'] for s in (inst.get('accessScopes') or [])})
+required = eval(os.environ['REQUIRED_SCOPES_PY'])
+missing = [s for s in required if s not in scopes]
+out = {
+  'shop_name': shop.get('name'),
+  'myshopify_domain': shop.get('myshopifyDomain'),
+  'primary_domain': (shop.get('primaryDomain') or {}).get('url'),
+  'scopes_granted': scopes,
+  'scopes_missing': missing,
+}
+print(json.dumps(out, indent=2))
+PY
+
+  local audit
+  audit="$(cat "$PROJECT_ROOT/.work/shopify-audit.json")"
+  local shop_name missing_count
+  shop_name=$(printf "%s" "$audit" | python3 -c "import json,sys;print(json.load(sys.stdin)['shop_name'] or '')")
+  missing_count=$(printf "%s" "$audit" | python3 -c "import json,sys;print(len(json.load(sys.stdin)['scopes_missing']))")
+  ok "Connected to '$shop_name'"
+  if [ "$missing_count" -gt 0 ]; then
+    warn "Some scopes are missing on your Custom App:"
+    printf "%s" "$audit" | python3 -c "import json,sys;d=json.load(sys.stdin); [print('   - ' + s) for s in d['scopes_missing']]"
+    say ""
+    say "How to fix: Shopify admin → Settings → Apps → Develop apps → Claude Dev → Configuration → Admin API integration → add the missing scopes → Save → Install (this issues a new token; replace it in .env)."
+  else
+    ok "All required scopes are granted"
+  fi
+}
+
+# ──────────────────────────────────────────────────────────────────────
+# session-state.json snapshot
+# ──────────────────────────────────────────────────────────────────────
+write_state() {
+  step "Saving session state"
+  STATE_FILE="$STATE_FILE" \
+  OS_NAME="$OS" \
+  ARCH_NAME="$ARCH" \
+  PY_VER="$PYTHON_VERSION" \
+  NODE_VER="${NODE_VERSION:-unknown}" \
+  CLI_VER="${SHOPIFY_CLI_VERSION:-unknown}" \
+  PW_OK="${PLAYWRIGHT_OK:-false}" \
+  AUDIT_FILE="$PROJECT_ROOT/.work/shopify-audit.json" \
+  SHOPIFY_STORE_URL="$SHOPIFY_STORE_URL" \
+  python3 - <<'PY'
+import json, os, datetime, pathlib
+
+state_path = pathlib.Path(os.environ['STATE_FILE'])
+audit_path = pathlib.Path(os.environ.get('AUDIT_FILE', ''))
+
+state = {}
+if state_path.exists() and state_path.read_text().strip():
+    try:
+        state = json.loads(state_path.read_text())
+    except json.JSONDecodeError:
+        state = {}
+
+state.setdefault('schema_version', '1.0.0')
+state['last_updated'] = datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')
+state.setdefault('completed_steps', [])
+state.setdefault('current_step', 'idle')
+state.setdefault('path', 'unknown')
+state.setdefault('brand', {})
+state.setdefault('shopify', {})
+state.setdefault('products', [])
+state.setdefault('integrations', {'stripe_connected': False, 'klaviyo_connected': False, 'klaviyo_lists': []})
+state.setdefault('warnings', [])
+state.setdefault('machine', {})
+
+for step in ('deps_installed', 'env_created', 'shopify_connected', 'scopes_audited'):
+    if step not in state['completed_steps']:
+        state['completed_steps'].append(step)
+
+state['machine'] = {
+    'os': os.environ.get('OS_NAME', 'unknown'),
+    'arch': os.environ.get('ARCH_NAME', 'unknown'),
+    'python_version': os.environ.get('PY_VER', 'unknown'),
+    'node_version': os.environ.get('NODE_VER', 'unknown'),
+    'shopify_cli_version': os.environ.get('CLI_VER', 'unknown'),
+    'playwright_chromium_installed': os.environ.get('PW_OK', 'false') == 'true',
+}
+
+audit = {}
+if audit_path.exists():
+    try:
+        audit = json.loads(audit_path.read_text())
+    except json.JSONDecodeError:
+        audit = {}
+
+state['shopify']['store_url'] = os.environ.get('SHOPIFY_STORE_URL', '')
+state['shopify']['scopes_granted'] = audit.get('scopes_granted', [])
+state['shopify']['scopes_missing'] = audit.get('scopes_missing', [])
+
+if state.get('current_step') in (None, '', 'idle'):
+    state['current_step'] = 'ready_for_brand'
+state['next_action_hint'] = 'Pick brief upload (Path A) or Q&A (Path B) to set the brand.'
+
+state_path.parent.mkdir(parents=True, exist_ok=True)
+state_path.write_text(json.dumps(state, indent=2) + '\n')
+print('STATE_WRITTEN: ' + str(state_path))
+PY
+  ok "Session state saved"
+}
+
+# ──────────────────────────────────────────────────────────────────────
+# Main
+# ──────────────────────────────────────────────────────────────────────
+main() {
+  say ""
+  say "${C_DIM}Supplement Founders Starter Kit — bootstrap${C_RESET}"
+  say ""
+
+  detect_os
+  ok "Detected $OS / $ARCH"
+
+  ensure_homebrew
+  ensure_python
+  ensure_pip_packages
+  ensure_node
+  ensure_ffmpeg
+  ensure_shopify_cli
+  ensure_playwright_chromium
+  ensure_env
+  audit_shopify
+  write_state
+
+  say ""
+  ok "All set. Tell Claude you're ready, and we'll set up your brand next."
+  say ""
+}
+
+main "$@"

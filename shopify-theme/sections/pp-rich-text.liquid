@@ -1,0 +1,269 @@
+{% comment %}
+  pp-rich-text.liquid
+  Structured text block with eyebrow, heading, paragraphs, optional CTA.
+  Used on About, How it works, and other content pages.
+{% endcomment %}
+
+{%- liquid
+  assign align = section.settings.align | default: 'left'
+  assign container = section.settings.container | default: 'narrow'
+  assign container_class = 'pp-container-narrow'
+  if container == 'text'
+    assign container_class = 'pp-container-text'
+  elsif container == 'wide'
+    assign container_class = 'pp-container'
+  endif
+-%}
+
+<section class="pp-rich pp-rich--{{ align }} pp-section" aria-label="{{ section.settings.heading | default: 'Content' }}">
+  <div class="{{ container_class }}">
+    <div class="pp-rich__stack">
+
+      {% if section.settings.eyebrow != blank %}
+        <p class="pp-eyebrow">{{ section.settings.eyebrow }}</p>
+      {% endif %}
+
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+
+          {%- when 'heading' -%}
+            {%- assign heading_level = block.settings.level | default: 'h2' -%}
+            {%- if heading_level == 'h1' -%}
+              <h1 class="pp-rich__heading pp-rich__heading--{{ block.settings.size | default: 'md' }}" {{ block.shopify_attributes }}>{{ block.settings.text }}</h1>
+            {%- elsif heading_level == 'h3' -%}
+              <h3 class="pp-rich__heading pp-rich__heading--{{ block.settings.size | default: 'sm' }}" {{ block.shopify_attributes }}>{{ block.settings.text }}</h3>
+            {%- else -%}
+              <h2 class="pp-rich__heading pp-rich__heading--{{ block.settings.size | default: 'md' }}" {{ block.shopify_attributes }}>{{ block.settings.text }}</h2>
+            {%- endif -%}
+
+          {%- when 'paragraph' -%}
+            <div class="pp-rich__prose pp-rich__prose--{{ block.settings.size | default: 'md' }}" {{ block.shopify_attributes }}>
+              {{ block.settings.text }}
+            </div>
+
+          {%- when 'statement' -%}
+            <p class="pp-rich__statement" {{ block.shopify_attributes }}>{{ block.settings.text }}</p>
+
+          {%- when 'button' -%}
+            <div class="pp-rich__button" {{ block.shopify_attributes }}>
+              {% render 'pp-button',
+                label: block.settings.label,
+                href: block.settings.link,
+                variant: block.settings.variant | default: 'primary',
+                size: 'md'
+              %}
+            </div>
+
+          {%- when 'divider' -%}
+            <hr class="pp-rich__divider" aria-hidden="true" {{ block.shopify_attributes }}>
+
+        {%- endcase -%}
+      {%- endfor -%}
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .pp-rich__stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pp-s-4);
+  }
+  .pp-rich--center .pp-rich__stack { text-align: center; align-items: center; }
+  .pp-rich--right .pp-rich__stack { text-align: right; align-items: flex-end; }
+
+  .pp-rich__heading {
+    font-family: var(--pp-font-heading);
+    font-weight: var(--pp-fw-semibold);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--pp-ink);
+    margin: 0;
+    max-width: 22ch;
+  }
+  .pp-rich__heading--sm { font-size: var(--pp-fs-h3); letter-spacing: -0.01em; }
+  .pp-rich__heading--md { font-size: var(--pp-fs-h2); }
+  .pp-rich__heading--lg { font-size: var(--pp-fs-h1); line-height: 1.08; letter-spacing: -0.025em; }
+
+  .pp-rich__prose {
+    font-size: var(--pp-fs-body);
+    line-height: 1.6;
+    color: var(--pp-ink);
+    max-width: 62ch;
+  }
+  .pp-rich__prose--lg { font-size: var(--pp-fs-lede); line-height: 1.55; }
+  .pp-rich__prose p { margin: 0 0 var(--pp-s-4) 0; }
+  .pp-rich__prose p:last-child { margin-bottom: 0; }
+  .pp-rich__prose a { color: var(--pp-ink); text-decoration: underline; text-decoration-color: var(--pp-accent); text-underline-offset: 0.22em; }
+  .pp-rich__prose a:hover { text-decoration-color: var(--pp-ink); }
+
+  .pp-rich__statement {
+    font-family: var(--pp-font-heading);
+    font-weight: var(--pp-fw-bold);
+    font-size: var(--pp-fs-statement);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: var(--pp-ink);
+    max-width: 20ch;
+    margin: var(--pp-s-4) 0;
+  }
+
+  .pp-rich__button { margin-top: var(--pp-s-3); }
+
+  .pp-rich__divider {
+    border: 0;
+    border-top: var(--pp-border);
+    margin: var(--pp-s-5) 0;
+    width: 80px;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "PP Rich text",
+  "tag": "section",
+  "class": "pp-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Align",
+      "options": [
+        { "value": "left",   "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right",  "label": "Right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "Container width",
+      "options": [
+        { "value": "text",   "label": "Text (720px)" },
+        { "value": "narrow", "label": "Narrow (960px)" },
+        { "value": "wide",   "label": "Wide (1200px)" }
+      ],
+      "default": "narrow"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "Heading",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Heading text",
+          "default": "Section heading"
+        },
+        {
+          "type": "select",
+          "id": "level",
+          "label": "Level",
+          "options": [
+            { "value": "h1", "label": "H1" },
+            { "value": "h2", "label": "H2" },
+            { "value": "h3", "label": "H3" }
+          ],
+          "default": "h2"
+        },
+        {
+          "type": "select",
+          "id": "size",
+          "label": "Size",
+          "options": [
+            { "value": "sm", "label": "Small" },
+            { "value": "md", "label": "Medium" },
+            { "value": "lg", "label": "Large" }
+          ],
+          "default": "md"
+        }
+      ]
+    },
+    {
+      "type": "paragraph",
+      "name": "Paragraph",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>Share context here.</p>"
+        },
+        {
+          "type": "select",
+          "id": "size",
+          "label": "Size",
+          "options": [
+            { "value": "md", "label": "Body" },
+            { "value": "lg", "label": "Large body" }
+          ],
+          "default": "md"
+        }
+      ]
+    },
+    {
+      "type": "statement",
+      "name": "Big statement",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Statement",
+          "default": "No influencers. No BS."
+        }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "Button",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        },
+        {
+          "type": "select",
+          "id": "variant",
+          "label": "Style",
+          "options": [
+            { "value": "primary",   "label": "Primary" },
+            { "value": "secondary", "label": "Secondary" },
+            { "value": "link",      "label": "Link" }
+          ],
+          "default": "primary"
+        }
+      ]
+    },
+    {
+      "type": "divider",
+      "name": "Divider",
+      "settings": []
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    {
+      "name": "PP Rich text",
+      "blocks": [
+        { "type": "heading",   "settings": { "text": "Section heading", "level": "h2" } },
+        { "type": "paragraph", "settings": { "text": "<p>Share context here.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

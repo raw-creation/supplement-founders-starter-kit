@@ -1,0 +1,155 @@
+{% comment %}
+  pp-collection-grid.liquid
+  Grid of products for collection / shop page. Minimal cards, no filters.
+  Featured product (metafield custom.is_featured true) shown first with accent ribbon.
+{% endcomment %}
+
+{%- liquid
+  assign items = collection.products | default: collections.all.products
+  assign total = items | size
+-%}
+
+<section class="pp-coll pp-section" aria-label="{{ collection.title | default: 'Shop' }}">
+  <div class="pp-container">
+
+    <header class="pp-coll__header">
+      {% if section.settings.eyebrow != blank %}
+        <p class="pp-eyebrow">{{ section.settings.eyebrow }}</p>
+      {% endif %}
+      <h1 class="pp-coll__heading">{{ collection.title | default: section.settings.heading | default: 'Shop' }}</h1>
+      {% if section.settings.helper != blank %}
+        <p class="pp-coll__helper">{{ section.settings.helper }}</p>
+      {% endif %}
+    </header>
+
+    {% if total == 0 %}
+      <div class="pp-coll__empty">
+        <p>{{ section.settings.empty_text | default: "We're producing the next batch. Check back soon." }}</p>
+      </div>
+    {% else %}
+      <ul class="pp-coll__grid" role="list">
+        {%- for product in items -%}
+          {%- assign is_featured = false -%}
+          {%- if product.metafields.custom.is_featured == true or product.metafields.custom.is_featured == 'true' -%}
+            {%- assign is_featured = true -%}
+          {%- endif -%}
+
+          <li class="pp-coll__item{% if is_featured %} pp-coll__item--featured{% endif %}">
+            <a href="{{ product.url }}" class="pp-coll__link" aria-label="{{ product.title }}">
+              <div class="pp-coll__media">
+                {%- if product.featured_image != blank -%}
+                  {% render 'pp-image',
+                    image: product.featured_image,
+                    alt: product.title,
+                    sizes: '(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw',
+                    widths: '400,600,800,1000,1200',
+                    class: 'pp-coll__img'
+                  %}
+                {%- else -%}
+                  <img src="{{ 'pp-placeholder-product.svg' | asset_url }}" alt="{{ product.title }}" class="pp-coll__img" width="1200" height="1200" loading="lazy">
+                {%- endif -%}
+                {% if is_featured %}
+                  <span class="pp-coll__ribbon">This week</span>
+                {% endif %}
+              </div>
+
+              <div class="pp-coll__body">
+                <h3 class="pp-coll__title">{{ product.title }}</h3>
+                {%- if product.metafields.custom.short_descriptor != blank -%}
+                  <p class="pp-coll__descriptor pp-small">{{ product.metafields.custom.short_descriptor }}</p>
+                {%- endif -%}
+                <div class="pp-coll__price">
+                  {% render 'pp-money', price: product.price, compare_at: product.compare_at_price %}
+                </div>
+              </div>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {% endif %}
+
+  </div>
+</section>
+
+<style>
+  .pp-coll__header { display: flex; flex-direction: column; gap: var(--pp-s-3); margin-bottom: var(--pp-s-6); max-width: 680px; }
+  .pp-coll__heading { font-family: var(--pp-font-heading); font-weight: var(--pp-fw-semibold); font-size: var(--pp-fs-h1); letter-spacing: -0.025em; line-height: 1.08; margin: 0; color: var(--pp-ink); }
+  .pp-coll__helper { font-size: var(--pp-fs-lede); color: var(--pp-mute); line-height: 1.55; margin: 0; max-width: 52ch; }
+
+  .pp-coll__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--pp-s-5);
+  }
+  @media (min-width: 750px) { .pp-coll__grid { grid-template-columns: repeat(2, 1fr); gap: var(--pp-s-5); } }
+  @media (min-width: 990px) { .pp-coll__grid { grid-template-columns: repeat(3, 1fr); gap: var(--pp-s-6); } }
+
+  .pp-coll__item { display: flex; flex-direction: column; }
+  .pp-coll__link { color: var(--pp-ink); text-decoration: none; display: flex; flex-direction: column; gap: var(--pp-s-3); }
+  .pp-coll__link:hover .pp-coll__title { text-decoration: underline; text-decoration-color: var(--pp-accent); text-underline-offset: 0.22em; }
+
+  .pp-coll__media { position: relative; width: 100%; overflow: hidden; border: var(--pp-border); background: var(--pp-surface); }
+  .pp-coll__img { width: 100%; height: auto; aspect-ratio: 1/1; object-fit: cover; display: block; }
+
+  .pp-coll__ribbon {
+    position: absolute;
+    top: var(--pp-s-3);
+    left: var(--pp-s-3);
+    background: var(--pp-accent);
+    color: var(--pp-bg);
+    font-size: 11px;
+    font-weight: var(--pp-fw-medium);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 10px;
+    line-height: 1;
+  }
+
+  .pp-coll__body { display: flex; flex-direction: column; gap: var(--pp-s-1); }
+  .pp-coll__title { font-family: var(--pp-font-heading); font-weight: var(--pp-fw-semibold); font-size: clamp(17px, 1.6vw, 20px); letter-spacing: -0.015em; line-height: 1.25; margin: 0; color: var(--pp-ink); }
+  .pp-coll__descriptor { margin: 0; color: var(--pp-mute); }
+  .pp-coll__price { margin-top: var(--pp-s-1); font-size: 16px; }
+
+  .pp-coll__empty { padding: var(--pp-s-8) 0; text-align: center; color: var(--pp-mute); }
+</style>
+
+{% schema %}
+{
+  "name": "PP Collection grid",
+  "tag": "section",
+  "class": "pp-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading (fallback when no collection title)",
+      "default": "Shop"
+    },
+    {
+      "type": "text",
+      "id": "helper",
+      "label": "Helper line",
+      "default": "We make a small range. This week's batch is highlighted."
+    },
+    {
+      "type": "text",
+      "id": "empty_text",
+      "label": "Empty state text",
+      "default": "We're producing the next batch. Check back soon."
+    }
+  ],
+  "presets": [
+    {
+      "name": "PP Collection grid"
+    }
+  ]
+}
+{% endschema %}

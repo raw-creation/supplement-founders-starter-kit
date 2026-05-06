@@ -1,0 +1,216 @@
+{% comment %}
+  pp-product-details.liquid
+  Accordion with What it is / Ingredients / How to use / Why it exists.
+  Falls back to product description when no blocks set.
+{% endcomment %}
+
+<section class="pp-pdet pp-section" aria-label="Product details">
+  <div class="pp-container-narrow">
+    {% if section.settings.eyebrow != blank %}
+      <p class="pp-eyebrow">{{ section.settings.eyebrow }}</p>
+    {% endif %}
+    {% if section.settings.heading != blank %}
+      <h2 class="pp-pdet__heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    {%- liquid
+      assign ingredients_raw = product.metafields.custom.ingredients_table.value
+      assign directions = product.metafields.custom.directions
+      assign allergens = product.metafields.custom.allergens
+      assign disclaimer = product.metafields.custom.compliance_disclaimer
+      assign efsa_raw = product.metafields.custom.efsa_claims.value
+    -%}
+
+    <div class="pp-pdet__accordion">
+      {%- if product.description != blank -%}
+        <details class="pp-pdet__item" open>
+          <summary class="pp-pdet__summary">
+            <span>About this product</span>
+            {% render 'pp-icon', name: 'plus', size: 20, class: 'pp-pdet__icon pp-pdet__icon--plus' %}
+            {% render 'pp-icon', name: 'minus', size: 20, class: 'pp-pdet__icon pp-pdet__icon--minus' %}
+          </summary>
+          <div class="pp-pdet__body">{{ product.description }}</div>
+        </details>
+      {%- endif -%}
+
+      {%- if ingredients_raw != blank -%}
+        <details class="pp-pdet__item">
+          <summary class="pp-pdet__summary">
+            <span>Ingredients</span>
+            {% render 'pp-icon', name: 'plus', size: 20, class: 'pp-pdet__icon pp-pdet__icon--plus' %}
+            {% render 'pp-icon', name: 'minus', size: 20, class: 'pp-pdet__icon pp-pdet__icon--minus' %}
+          </summary>
+          <div class="pp-pdet__body">
+            <ul>
+              {%- for row in ingredients_raw -%}
+                {%- if row.items -%}
+                  <li>
+                    <strong>{{ row.category }}:</strong>
+                    {{ row.items | join: ', ' }}
+                  </li>
+                {%- elsif row.name -%}
+                  <li>
+                    {{ row.name }}{% if row.amount %} — {{ row.amount }}{% endif %}
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        </details>
+      {%- endif -%}
+
+      {%- if directions != blank -%}
+        <details class="pp-pdet__item">
+          <summary class="pp-pdet__summary">
+            <span>How to use</span>
+            {% render 'pp-icon', name: 'plus', size: 20, class: 'pp-pdet__icon pp-pdet__icon--plus' %}
+            {% render 'pp-icon', name: 'minus', size: 20, class: 'pp-pdet__icon pp-pdet__icon--minus' %}
+          </summary>
+          <div class="pp-pdet__body"><p>{{ directions }}</p></div>
+        </details>
+      {%- endif -%}
+
+      {%- if efsa_raw != blank and efsa_raw.size > 0 -%}
+        <details class="pp-pdet__item">
+          <summary class="pp-pdet__summary">
+            <span>Verified health claims</span>
+            {% render 'pp-icon', name: 'plus', size: 20, class: 'pp-pdet__icon pp-pdet__icon--plus' %}
+            {% render 'pp-icon', name: 'minus', size: 20, class: 'pp-pdet__icon pp-pdet__icon--minus' %}
+          </summary>
+          <div class="pp-pdet__body">
+            <ul>
+              {%- for c in efsa_raw -%}
+                <li>{{ c.claim }}{% if c.basis %} <span class="pp-mute">({{ c.basis }})</span>{% endif %}</li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        </details>
+      {%- endif -%}
+
+      {%- if allergens != blank -%}
+        <details class="pp-pdet__item">
+          <summary class="pp-pdet__summary">
+            <span>Allergens</span>
+            {% render 'pp-icon', name: 'plus', size: 20, class: 'pp-pdet__icon pp-pdet__icon--plus' %}
+            {% render 'pp-icon', name: 'minus', size: 20, class: 'pp-pdet__icon pp-pdet__icon--minus' %}
+          </summary>
+          <div class="pp-pdet__body"><p>{{ allergens }}</p></div>
+        </details>
+      {%- endif -%}
+
+      {%- if disclaimer != blank -%}
+        <details class="pp-pdet__item">
+          <summary class="pp-pdet__summary">
+            <span>Storage &amp; safety</span>
+            {% render 'pp-icon', name: 'plus', size: 20, class: 'pp-pdet__icon pp-pdet__icon--plus' %}
+            {% render 'pp-icon', name: 'minus', size: 20, class: 'pp-pdet__icon pp-pdet__icon--minus' %}
+          </summary>
+          <div class="pp-pdet__body"><p>{{ disclaimer }}</p></div>
+        </details>
+      {%- endif -%}
+
+      {%- for block in section.blocks -%}
+        <details class="pp-pdet__item" {{ block.shopify_attributes }}>
+          <summary class="pp-pdet__summary">
+            <span>{{ block.settings.title }}</span>
+            {% render 'pp-icon', name: 'plus', size: 20, class: 'pp-pdet__icon pp-pdet__icon--plus' %}
+            {% render 'pp-icon', name: 'minus', size: 20, class: 'pp-pdet__icon pp-pdet__icon--minus' %}
+          </summary>
+          <div class="pp-pdet__body">
+            {{ block.settings.content }}
+          </div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pp-pdet__heading { font-family: var(--pp-font-heading); font-weight: var(--pp-fw-semibold); font-size: var(--pp-fs-h2); line-height: 1.12; letter-spacing: -0.02em; margin: var(--pp-s-2) 0 var(--pp-s-6) 0; color: var(--pp-ink); max-width: 22ch; }
+
+  .pp-pdet__accordion { border-top: var(--pp-border); }
+  .pp-pdet__item { border-bottom: var(--pp-border); }
+  .pp-pdet__summary {
+    list-style: none;
+    cursor: pointer;
+    padding: var(--pp-s-4) 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--pp-font-heading);
+    font-weight: var(--pp-fw-semibold);
+    font-size: 18px;
+    color: var(--pp-ink);
+  }
+  .pp-pdet__summary::-webkit-details-marker { display: none; }
+  .pp-pdet__icon { transition: transform var(--pp-t-fast) var(--pp-ease); }
+  .pp-pdet__icon--minus { display: none; }
+  .pp-pdet__item[open] .pp-pdet__icon--plus { display: none; }
+  .pp-pdet__item[open] .pp-pdet__icon--minus { display: inline-block; }
+
+  .pp-pdet__body {
+    padding: 0 0 var(--pp-s-5) 0;
+    font-size: var(--pp-fs-body);
+    line-height: var(--pp-lh-body);
+    color: var(--pp-ink);
+    max-width: 680px;
+  }
+  .pp-pdet__body p { margin: 0 0 var(--pp-s-3) 0; }
+  .pp-pdet__body p:last-child { margin-bottom: 0; }
+  .pp-pdet__body ul, .pp-pdet__body ol { padding-left: var(--pp-s-5); margin: 0 0 var(--pp-s-3) 0; }
+  .pp-pdet__body li { margin-bottom: var(--pp-s-2); }
+  .pp-pdet__body a { color: var(--pp-ink); text-decoration: underline; text-decoration-color: var(--pp-accent); text-underline-offset: 0.2em; }
+
+  .pp-pdet__fallback { padding: var(--pp-s-5) 0; color: var(--pp-ink); line-height: var(--pp-lh-body); }
+</style>
+
+{% schema %}
+{
+  "name": "PP Product details",
+  "tag": "section",
+  "class": "pp-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Details"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "panel",
+      "name": "Panel",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "Content"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 10,
+  "presets": [
+    {
+      "name": "PP Product details",
+      "blocks": [
+        { "type": "panel", "settings": { "title": "What it is",   "content": "<p>One sentence that says what this product is and does. No marketing fluff.</p>" } },
+        { "type": "panel", "settings": { "title": "Ingredients",  "content": "<p>A clean bulleted list of exactly what is inside. No proprietary blends.</p>" } },
+        { "type": "panel", "settings": { "title": "How to use",   "content": "<p>Simple instructions. Dose, timing, with or without food.</p>" } },
+        { "type": "panel", "settings": { "title": "Why it exists","content": "<p>A short note on the manufacturing choice. Why this form, why this dose, why this batch size.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,36 @@
+{% comment %}
+  pp-money.liquid
+  Price rendering with compare-at support.
+
+  Parameters:
+    price         - money value (e.g. product.price)
+    compare_at    - optional compare at price
+    currency_code - override shop currency (rare)
+    class         - extra class
+    show_unit     - bool, show 'per serving' / 'per day' etc later, default false
+
+  Usage:
+    {% render 'pp-money', price: product.price, compare_at: product.compare_at_price %}
+{% endcomment %}
+
+{%- liquid
+  assign pp_class = 'pp-price'
+  if class
+    assign pp_class = pp_class | append: ' ' | append: class
+  endif
+-%}
+
+<span class="{{ pp_class }}">
+  {%- if compare_at and compare_at > price -%}
+    <span class="pp-price__current">{{ price | money }}</span>
+    <s class="pp-price__compare">{{ compare_at | money }}</s>
+  {%- else -%}
+    <span class="pp-price__current">{{ price | money }}</span>
+  {%- endif -%}
+</span>
+
+<style>
+  .pp-price { display: inline-flex; align-items: baseline; gap: var(--pp-s-2); }
+  .pp-price__current { font-weight: var(--pp-fw-semibold); color: var(--pp-ink); }
+  .pp-price__compare { color: var(--pp-mute); text-decoration: line-through; font-weight: var(--pp-fw-regular); }
+</style>

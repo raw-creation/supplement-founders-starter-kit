@@ -1,0 +1,252 @@
+{% comment %}
+  pp-manifesto.liquid
+  Editorial statement section. Single fluid type size. Hierarchy lives in weight
+  and color, not size jumps. Groups are separated by generous whitespace breaks.
+  IntersectionObserver reveals lines as they scroll into view.
+{% endcomment %}
+
+<section class="pp-manifesto pp-section" aria-label="Manifesto">
+  <div class="pp-container">
+    {% if section.settings.eyebrow != blank %}
+      <p class="pp-eyebrow pp-manifesto__eyebrow">{{ section.settings.eyebrow }}</p>
+    {% endif %}
+
+    <div class="pp-manifesto__lines">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+
+          {%- when 'line' -%}
+            {%- liquid
+              assign weight = block.settings.weight | default: 'regular'
+              assign tone = block.settings.tone | default: 'ink'
+              assign size = block.settings.size | default: 'md'
+            -%}
+            <p
+              class="pp-manifesto__line pp-manifesto__line--{{ size }} pp-manifesto__line--w-{{ weight }} pp-manifesto__line--t-{{ tone }}"
+              {{ block.shopify_attributes }}
+              data-pp-reveal
+            >{{ block.settings.text }}</p>
+
+          {%- when 'break' -%}
+            <span class="pp-manifesto__break pp-manifesto__break--{{ block.settings.size | default: 'md' }}" aria-hidden="true" {{ block.shopify_attributes }}></span>
+
+          {%- when 'cta' -%}
+            <div class="pp-manifesto__cta" {{ block.shopify_attributes }} data-pp-reveal>
+              {% render 'pp-button',
+                label: block.settings.label,
+                href: block.settings.link,
+                variant: block.settings.variant | default: 'primary',
+                size: 'lg'
+              %}
+            </div>
+
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pp-manifesto { background: var(--pp-bg); color: var(--pp-ink); }
+  .pp-manifesto__eyebrow { margin-bottom: var(--pp-s-7); color: var(--pp-mute); }
+
+  .pp-manifesto__lines {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pp-s-4);
+    max-width: 1040px;
+  }
+
+  /* Single fluid size for every line. No size jumps. */
+  .pp-manifesto__line {
+    font-family: var(--pp-font-heading);
+    font-size: var(--pp-fs-statement);
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    margin: 0;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 600ms var(--pp-ease), transform 600ms var(--pp-ease);
+    font-feature-settings: "ss01" on, "cv11" on;
+  }
+  .pp-manifesto__line.is-visible { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .pp-manifesto__line { opacity: 1; transform: none; transition: none; }
+  }
+
+  /* Optional second scale - only used for very-big "anchor" lines. Rare. */
+  .pp-manifesto__line--lg { font-size: var(--pp-fs-statement-lg); }
+
+  /* Hierarchy is carried by WEIGHT and COLOR, not size. */
+  .pp-manifesto__line--w-regular  { font-weight: var(--pp-fw-regular); }
+  .pp-manifesto__line--w-medium   { font-weight: var(--pp-fw-medium); }
+  .pp-manifesto__line--w-semibold { font-weight: var(--pp-fw-semibold); }
+  .pp-manifesto__line--w-bold     { font-weight: var(--pp-fw-bold); letter-spacing: -0.025em; }
+
+  .pp-manifesto__line--t-ink   { color: var(--pp-ink); }
+  .pp-manifesto__line--t-mute  { color: var(--pp-mute); }
+  .pp-manifesto__line--t-accent { color: var(--pp-accent-ink); }
+
+  /* Breaks - generous, responsive. */
+  .pp-manifesto__break { display: block; }
+  .pp-manifesto__break--sm { height: var(--pp-s-4); }
+  .pp-manifesto__break--md { height: var(--pp-s-6); }
+  .pp-manifesto__break--lg { height: var(--pp-s-8); }
+  @media (min-width: 750px) {
+    .pp-manifesto__break--md { height: var(--pp-s-7); }
+    .pp-manifesto__break--lg { height: var(--pp-s-9); }
+  }
+
+  .pp-manifesto__cta {
+    margin-top: var(--pp-s-6);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 600ms var(--pp-ease), transform 600ms var(--pp-ease);
+  }
+  .pp-manifesto__cta.is-visible { opacity: 1; transform: translateY(0); }
+  @media (prefers-reduced-motion: reduce) {
+    .pp-manifesto__cta { opacity: 1; transform: none; transition: none; }
+  }
+</style>
+
+<script>
+  (function () {
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('[data-pp-reveal]').forEach(function (el) { el.classList.add('is-visible'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.15 });
+    document.querySelectorAll('[data-pp-reveal]').forEach(function (el) { io.observe(el); });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "PP Manifesto",
+  "tag": "section",
+  "class": "pp-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "line",
+      "name": "Line",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Line text"
+        },
+        {
+          "type": "select",
+          "id": "weight",
+          "label": "Weight",
+          "info": "Controls hierarchy. Keep the default unless the line is a closing claim.",
+          "options": [
+            { "value": "regular",  "label": "Regular (default body)" },
+            { "value": "medium",   "label": "Medium" },
+            { "value": "semibold", "label": "Semibold" },
+            { "value": "bold",     "label": "Bold (strong claim)" }
+          ],
+          "default": "regular"
+        },
+        {
+          "type": "select",
+          "id": "tone",
+          "label": "Tone",
+          "options": [
+            { "value": "ink",    "label": "Ink (primary)" },
+            { "value": "mute",   "label": "Mute (secondary note)" },
+            { "value": "accent", "label": "Accent green" }
+          ],
+          "default": "ink"
+        },
+        {
+          "type": "select",
+          "id": "size",
+          "label": "Size override",
+          "info": "Leave as Default. Use Large only for 1-2 anchor lines per section.",
+          "options": [
+            { "value": "md", "label": "Default" },
+            { "value": "lg", "label": "Large (rare)" }
+          ],
+          "default": "md"
+        }
+      ]
+    },
+    {
+      "type": "break",
+      "name": "Break",
+      "settings": [
+        {
+          "type": "select",
+          "id": "size",
+          "label": "Size",
+          "options": [
+            { "value": "sm", "label": "Small" },
+            { "value": "md", "label": "Medium" },
+            { "value": "lg", "label": "Large" }
+          ],
+          "default": "md"
+        }
+      ]
+    },
+    {
+      "type": "cta",
+      "name": "CTA",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label" },
+        { "type": "url",  "id": "link",  "label": "Link" },
+        {
+          "type": "select",
+          "id": "variant",
+          "label": "Variant",
+          "options": [
+            { "value": "primary",   "label": "Primary" },
+            { "value": "secondary", "label": "Secondary" }
+          ],
+          "default": "primary"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 24,
+  "presets": [
+    {
+      "name": "PP Manifesto",
+      "blocks": [
+        { "type": "line",  "settings": { "text": "If you buy pills or powders on the internet,",                  "weight": "regular",  "tone": "mute" } },
+        { "type": "line",  "settings": { "text": "stop paying too much for your pills and powders.",              "weight": "bold",     "tone": "ink" } },
+        { "type": "break", "settings": { "size": "lg" } },
+        { "type": "line",  "settings": { "text": "Because we make pills and powders",                             "weight": "regular",  "tone": "mute" } },
+        { "type": "line",  "settings": { "text": "right here in Norfolk.",                                        "weight": "semibold", "tone": "ink" } },
+        { "type": "break", "settings": { "size": "lg" } },
+        { "type": "line",  "settings": { "text": "You can vote on what we make next,",                            "weight": "regular",  "tone": "mute" } },
+        { "type": "line",  "settings": { "text": "and we ship it straight to your doorstep.",                     "weight": "medium",   "tone": "ink" } },
+        { "type": "break", "settings": { "size": "lg" } },
+        { "type": "line",  "settings": { "text": "No influencers. No BS. Just pure products.",                    "weight": "medium",   "tone": "ink" } },
+        { "type": "line",  "settings": { "text": "Made in a certified facility, by a company that has been",      "weight": "regular",  "tone": "mute" } },
+        { "type": "line",  "settings": { "text": "making pills and powders for many of the biggest brands",       "weight": "regular",  "tone": "mute" } },
+        { "type": "line",  "settings": { "text": "you already know, for over 14 years.",                          "weight": "semibold", "tone": "ink" } },
+        { "type": "break", "settings": { "size": "lg" } },
+        { "type": "line",  "settings": { "text": "So we decided to cut out the middleman.",                       "weight": "bold",     "tone": "ink" } },
+        { "type": "line",  "settings": { "text": "Make it directly for you. Ship it straight to your home.",      "weight": "regular",  "tone": "mute" } },
+        { "type": "break", "settings": { "size": "md" } },
+        { "type": "cta",   "settings": { "label": "Shop today's batch",                                            "link": "shopify://collections/all", "variant": "primary" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

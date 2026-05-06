@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Capsules in tray placeholder">
+  <rect width="800" height="800" fill="#F6F6F4"/>
+
+  <!-- Tray outline -->
+  <g stroke="#1C2F23" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="60" y="80" width="680" height="640" rx="12"/>
+    <rect x="80" y="100" width="640" height="600" rx="6"/>
+  </g>
+
+  <!-- Capsule grid: 6 columns x 10 rows = 60 capsules -->
+  <g fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Row generator: each capsule 60x28 with 12px horizontal + 24px vertical gap -->
+    <!-- Row 1 (y=140) -->
+    <g transform="translate(120,140)">
+      <g><rect x="0"   y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(72,0)"> <rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(144,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(216,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(288,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(360,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(432,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(504,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+    </g>
+    <g transform="translate(120,196)">
+      <g><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(72,0)"> <rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(144,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(216,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(288,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(360,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(432,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(504,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+    </g>
+    <g transform="translate(120,252)">
+      <g><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(72,0)"> <rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(144,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(216,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(288,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(360,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(432,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(504,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+    </g>
+    <g transform="translate(120,308)">
+      <g><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(72,0)"> <rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(144,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(216,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(288,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(360,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(432,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(504,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+    </g>
+    <g transform="translate(120,364)">
+      <g><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(72,0)"> <rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(144,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(216,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(288,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(360,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(432,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(504,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+    </g>
+    <g transform="translate(120,420)">
+      <g><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(72,0)"> <rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(144,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(216,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(288,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(360,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(432,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(504,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+    </g>
+    <g transform="translate(120,476)">
+      <g><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(72,0)"> <rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(144,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(216,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(288,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(360,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(432,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(504,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+    </g>
+    <g transform="translate(120,532)">
+      <g><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(72,0)"> <rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(144,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(216,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(288,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(360,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(432,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(504,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+    </g>
+    <g transform="translate(120,588)">
+      <g><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(72,0)"> <rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(144,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(216,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(288,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(360,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(432,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(504,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+    </g>
+    <g transform="translate(120,644)">
+      <g><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(72,0)"> <rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(144,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(216,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(288,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(360,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(432,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+      <g transform="translate(504,0)"><rect x="0" y="0" width="60" height="28" rx="14"/><line x1="30" y1="0" x2="30" y2="28"/></g>
+    </g>
+  </g>
+</svg>

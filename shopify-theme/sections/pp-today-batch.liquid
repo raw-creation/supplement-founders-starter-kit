@@ -1,0 +1,204 @@
+{% comment %}
+  pp-today-batch.liquid
+  Home featured product callout. Single product card with eyebrow "THIS WEEK",
+  product image, descriptor, price, Order CTA, subtext.
+  Admin picks the product via section setting. Can fall back to first in-stock product.
+{% endcomment %}
+
+{%- liquid
+  assign featured = section.settings.product
+  if featured == blank
+    for p in collections.all.products limit: 1
+      assign featured = p
+    endfor
+  endif
+-%}
+
+<section class="pp-today pp-section" aria-label="Featured product">
+  <div class="pp-container">
+    <div class="pp-today__inner">
+
+      <div class="pp-today__media">
+        {%- if featured != blank and featured.featured_image != blank -%}
+          <a href="{{ featured.url }}" class="pp-today__media-link" aria-label="{{ featured.title }}">
+            {% render 'pp-image',
+              image: featured.featured_image,
+              alt: featured.title,
+              sizes: '(min-width: 990px) 480px, 100vw',
+              widths: '480,720,960,1200',
+              class: 'pp-today__img'
+            %}
+          </a>
+        {%- else -%}
+          <img
+            src="{{ 'pp-placeholder-product.svg' | asset_url }}"
+            alt="Featured supplement placeholder"
+            class="pp-today__img pp-today__img--placeholder"
+            width="1200"
+            height="1200"
+            loading="lazy">
+        {%- endif -%}
+      </div>
+
+      <div class="pp-today__body">
+        <p class="pp-eyebrow">{{ section.settings.eyebrow | default: 'THIS WEEK' }}</p>
+
+        {% if featured != blank %}
+          <h2 class="pp-today__heading">
+            <a href="{{ featured.url }}">{{ featured.title }}</a>
+          </h2>
+
+          {%- if section.settings.descriptor != blank -%}
+            <p class="pp-today__descriptor">{{ section.settings.descriptor }}</p>
+          {%- elsif featured.metafields.custom.short_descriptor != blank -%}
+            <p class="pp-today__descriptor">{{ featured.metafields.custom.short_descriptor }}</p>
+          {%- endif -%}
+
+          <div class="pp-today__price">
+            {% render 'pp-money', price: featured.price, compare_at: featured.compare_at_price %}
+            {% if section.settings.show_servings and featured.metafields.custom.servings != blank %}
+              <span class="pp-small">· {{ featured.metafields.custom.servings }} servings</span>
+            {% endif %}
+          </div>
+
+          <div class="pp-today__actions">
+            {% render 'pp-button',
+              label: section.settings.cta_label | default: 'Order',
+              href: featured.url,
+              variant: 'primary',
+              size: 'lg'
+            %}
+          </div>
+
+          {% if section.settings.footnote != blank %}
+            <p class="pp-small pp-today__footnote">{{ section.settings.footnote }}</p>
+          {% endif %}
+        {% else %}
+          <h2 class="pp-today__heading">Pick a product</h2>
+          <p class="pp-today__descriptor">Open theme editor → select a product for this section.</p>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  .pp-today__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--pp-s-6);
+    border: var(--pp-border);
+    padding: var(--pp-s-5);
+  }
+  @media (min-width: 750px) {
+    .pp-today__inner {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--pp-s-7);
+      padding: var(--pp-s-6);
+      align-items: center;
+    }
+  }
+  @media (min-width: 990px) {
+    .pp-today__inner { gap: var(--pp-s-8); padding: var(--pp-s-7); }
+  }
+
+  .pp-today__media-link { display: block; }
+  .pp-today__img { aspect-ratio: 1/1; object-fit: cover; width: 100%; height: auto; background: var(--pp-surface); }
+
+  .pp-today__placeholder {
+    aspect-ratio: 1/1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--pp-s-2);
+    background: var(--pp-surface);
+    border: var(--pp-border);
+  }
+
+  .pp-today__body { display: flex; flex-direction: column; gap: var(--pp-s-4); }
+
+  .pp-today__heading {
+    font-family: var(--pp-font-heading);
+    font-weight: var(--pp-fw-semibold);
+    font-size: var(--pp-fs-h2);
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    margin: 0;
+    max-width: 18ch;
+  }
+  .pp-today__heading a { color: var(--pp-ink); text-decoration: none; }
+  .pp-today__heading a:hover { text-decoration: underline; text-decoration-color: var(--pp-accent); text-underline-offset: 0.2em; }
+
+  .pp-today__descriptor {
+    font-size: var(--pp-fs-lede);
+    line-height: 1.5;
+    color: var(--pp-mute);
+    margin: 0;
+    max-width: 42ch;
+  }
+
+  .pp-today__price {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--pp-s-2);
+    font-size: clamp(20px, 2vw, 24px);
+    margin-top: var(--pp-s-2);
+  }
+  .pp-today__price .pp-small { color: var(--pp-mute); font-size: 14px; }
+
+  .pp-today__actions { margin-top: var(--pp-s-2); }
+  .pp-today__footnote { margin-top: var(--pp-s-2); }
+</style>
+
+{% schema %}
+{
+  "name": "PP Today's batch",
+  "tag": "section",
+  "class": "pp-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "THIS WEEK"
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Featured product",
+      "info": "If empty, we'll try the first product in the catalog."
+    },
+    {
+      "type": "textarea",
+      "id": "descriptor",
+      "label": "Descriptor override",
+      "info": "Otherwise reads product metafield custom.short_descriptor."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_servings",
+      "label": "Show servings count (metafield custom.servings)",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "CTA label",
+      "default": "Order"
+    },
+    {
+      "type": "text",
+      "id": "footnote",
+      "label": "Footnote under CTA",
+      "default": "Ships from Norfolk · Mon-Fri · UK delivery in 1-3 days"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PP Today's batch"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Powder container placeholder">
+  <rect width="800" height="800" fill="#F6F6F4"/>
+
+  <g stroke="#1C2F23" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Workbench line -->
+    <line x1="80" y1="680" x2="720" y2="680"/>
+    <line x1="80" y1="686" x2="720" y2="686" stroke="#8C8C88" stroke-width="1"/>
+
+    <!-- Main stainless cylinder -->
+    <ellipse cx="400" cy="250" rx="180" ry="26"/>
+    <path d="M 220,250 L 220,660 Q 220,680 240,680 L 560,680 Q 580,680 580,660 L 580,250"/>
+    <ellipse cx="400" cy="660" rx="180" ry="18" stroke="#8C8C88" stroke-width="1"/>
+
+    <!-- Horizontal ribbing (texture) -->
+    <line x1="232" y1="360" x2="568" y2="360" stroke="#E5E5E2" stroke-width="1"/>
+    <line x1="232" y1="460" x2="568" y2="460" stroke="#E5E5E2" stroke-width="1"/>
+    <line x1="232" y1="560" x2="568" y2="560" stroke="#E5E5E2" stroke-width="1"/>
+
+    <!-- Label zone (rectangular tag) -->
+    <rect x="300" y="440" width="200" height="100"/>
+    <line x1="310" y1="470" x2="490" y2="470" stroke="#E5E5E2" stroke-width="1"/>
+    <line x1="310" y1="490" x2="460" y2="490" stroke="#E5E5E2" stroke-width="1"/>
+    <line x1="310" y1="510" x2="430" y2="510" stroke="#E5E5E2" stroke-width="1"/>
+
+    <!-- Lid top detail (small handle) -->
+    <rect x="370" y="196" width="60" height="30" rx="2"/>
+    <line x1="400" y1="196" x2="400" y2="170"/>
+    <circle cx="400" cy="165" r="6"/>
+
+    <!-- Scoop leaning to the side -->
+    <path d="M 620,680 L 640,540 Q 642,530 652,530 L 680,530 Q 690,530 690,540 L 690,580 Q 690,600 670,610 L 640,680 Z"/>
+    <line x1="655" y1="555" x2="680" y2="555" stroke="#8C8C88"/>
+
+    <!-- Small measuring container on ground -->
+    <path d="M 120,680 L 120,620 L 180,620 L 180,680 Z"/>
+    <line x1="120" y1="640" x2="180" y2="640" stroke="#E5E5E2"/>
+  </g>
+
+  <!-- Top label -->
+  <text x="400" y="500" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="500" letter-spacing="2" fill="#8C8C88">BATCH · NORFOLK</text>
+
+  <!-- Corner marker -->
+  <g stroke="#8C8C88" stroke-width="1">
+    <line x1="60" y1="60" x2="100" y2="60"/>
+    <line x1="60" y1="60" x2="60" y2="100"/>
+  </g>
+</svg>

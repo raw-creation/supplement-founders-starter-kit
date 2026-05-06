@@ -1,0 +1,132 @@
+{
+  "sections": {
+    "product_hero": {
+      "type": "pp-product-hero",
+      "settings": {
+        "cta_label": "Order"
+      }
+    },
+    "product_details": {
+      "type": "pp-product-details",
+      "blocks": {},
+      "block_order": [],
+      "settings": {
+        "eyebrow": "DETAILS",
+        "heading": "What is inside."
+      }
+    },
+    "factory_strip": {
+      "type": "pp-factory-strip",
+      "blocks": {
+        "i1": {
+          "type": "image",
+          "settings": {
+            "caption": "Capsules in trays",
+            "placeholder": "pp-placeholder-factory-1.svg",
+            "video_url": "https://cdn.shopify.com/videos/c/vp/af1bdb465fa143319e8005e82ef00865/af1bdb465fa143319e8005e82ef00865.HD-1080p-4.8Mbps-82369573.mp4"
+          }
+        },
+        "i2": {
+          "type": "image",
+          "settings": {
+            "caption": "Powder in stainless",
+            "placeholder": "pp-placeholder-factory-2.svg",
+            "video_url": "https://cdn.shopify.com/videos/c/vp/83078a5a9c794fc6b2f453c83f3f1974/83078a5a9c794fc6b2f453c83f3f1974.HD-1080p-4.8Mbps-82369579.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2"
+      ],
+      "settings": {
+        "eyebrow": "MADE HERE",
+        "heading": "We make this, here."
+      }
+    },
+    "faq": {
+      "type": "pp-faq",
+      "blocks": {
+        "q1": {
+          "type": "qa",
+          "settings": {
+            "q": "When will my order ship?",
+            "a": "<p>We dispatch Monday to Friday from our Norfolk workshop. UK orders arrive in 1-3 working days.</p>"
+          }
+        },
+        "q2": {
+          "type": "qa",
+          "settings": {
+            "q": "Where is it made?",
+            "a": "<p>In our own facility in Norfolk, United Kingdom. GMP certified.</p>"
+          }
+        },
+        "q3": {
+          "type": "qa",
+          "settings": {
+            "q": "Do you ship outside the UK?",
+            "a": "<p>Yes, to the EU and US. Delivery times and any duties vary by destination.</p>"
+          }
+        },
+        "q4": {
+          "type": "qa",
+          "settings": {
+            "q": "What does 'we make it' mean?",
+            "a": "<p>We are the manufacturer. Same facility that produces for some of the biggest supplement brands in the UK. We sell directly, without a retail middleman.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ]
+    },
+    "proof_strip": {
+      "type": "pp-proof-strip",
+      "blocks": {
+        "p1": {
+          "type": "proof",
+          "settings": {
+            "text": "Made in certified UK facility"
+          }
+        },
+        "p2": {
+          "type": "proof",
+          "settings": {
+            "text": "14+ years manufacturing"
+          }
+        },
+        "p3": {
+          "type": "proof",
+          "settings": {
+            "text": "No middleman. No influencers. No BS."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ]
+    },
+    "tagline": {
+      "type": "pp-tagline-triplet",
+      "settings": {
+        "align": "center",
+        "size": "md",
+        "video_url": "https://cdn.shopify.com/videos/c/vp/89b19da2d04943e8914421698239e918/89b19da2d04943e8914421698239e918.HD-1080p-3.3Mbps-82369581.mp4",
+        "overlay_opacity": 50
+      }
+    }
+  },
+  "order": [
+    "product_hero",
+    "product_details",
+    "factory_strip",
+    "faq",
+    "proof_strip",
+    "tagline"
+  ]
+}

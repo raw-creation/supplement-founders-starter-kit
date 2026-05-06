@@ -1,0 +1,361 @@
+{
+  "sections": {
+    "hero": {
+      "type": "pp-hero-workshop",
+      "settings": {
+        "eyebrow": "NORFOLK \u00b7 UK",
+        "heading": "Stop paying too much for pills and powders.",
+        "subheading": "We make them. Right here in our Norfolk workshop. And we ship them straight to your door. No middleman. No influencers. No BS.",
+        "cta_primary_label": "Shop today's batch",
+        "cta_primary_link": "shopify://collections/all",
+        "cta_secondary_label": "See how it works",
+        "cta_secondary_link": "shopify://pages/how-it-works",
+        "image_alt": "Pills and Powders workshop in Norfolk",
+        "video_url": "https://cdn.shopify.com/videos/c/vp/70e5581c05324ba5bf2073d1bd2a5cc9/70e5581c05324ba5bf2073d1bd2a5cc9.HD-1080p-3.3Mbps-82369577.mp4"
+      }
+    },
+    "stat_row": {
+      "type": "pp-stat-row",
+      "blocks": {
+        "s1": {
+          "type": "stat",
+          "settings": {
+            "value": "14+",
+            "label": "Years manufacturing"
+          }
+        },
+        "s2": {
+          "type": "stat",
+          "settings": {
+            "value": "Norfolk",
+            "label": "UK workshop"
+          }
+        },
+        "s3": {
+          "type": "stat",
+          "settings": {
+            "value": "Certified",
+            "label": "Production facility"
+          }
+        },
+        "s4": {
+          "type": "stat",
+          "settings": {
+            "value": "Direct",
+            "label": "No middleman"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "how_it_works": {
+      "type": "pp-how-it-works",
+      "blocks": {
+        "vote": {
+          "type": "step",
+          "settings": {
+            "title": "Vote.",
+            "body": "Tell us what to make next."
+          }
+        },
+        "produce": {
+          "type": "step",
+          "settings": {
+            "title": "We produce.",
+            "body": "The winning batch goes into production."
+          }
+        },
+        "ship": {
+          "type": "step",
+          "settings": {
+            "title": "We ship.",
+            "body": "Straight from Norfolk to your door."
+          }
+        }
+      },
+      "block_order": [
+        "vote",
+        "produce",
+        "ship"
+      ],
+      "settings": {
+        "eyebrow": "HOW IT WORKS",
+        "heading": "Three steps. No middleman."
+      }
+    },
+    "today_batch": {
+      "type": "pp-today-batch",
+      "settings": {
+        "eyebrow": "THIS WEEK",
+        "show_servings": true,
+        "cta_label": "Order",
+        "footnote": "Ships from Norfolk \u00b7 Mon-Fri \u00b7 UK delivery in 1-3 days"
+      }
+    },
+    "manifesto": {
+      "type": "pp-manifesto",
+      "blocks": {
+        "l1": {
+          "type": "line",
+          "settings": {
+            "text": "If you buy pills or powders on the internet,",
+            "weight": "regular",
+            "tone": "mute"
+          }
+        },
+        "l2": {
+          "type": "line",
+          "settings": {
+            "text": "stop paying too much for your pills and powders.",
+            "weight": "bold",
+            "tone": "ink"
+          }
+        },
+        "b1": {
+          "type": "break",
+          "settings": {
+            "size": "lg"
+          }
+        },
+        "l3": {
+          "type": "line",
+          "settings": {
+            "text": "Because we make pills and powders",
+            "weight": "regular",
+            "tone": "mute"
+          }
+        },
+        "l4": {
+          "type": "line",
+          "settings": {
+            "text": "right here in Norfolk.",
+            "weight": "semibold",
+            "tone": "ink"
+          }
+        },
+        "b2": {
+          "type": "break",
+          "settings": {
+            "size": "lg"
+          }
+        },
+        "l5": {
+          "type": "line",
+          "settings": {
+            "text": "You can vote on what we make next,",
+            "weight": "regular",
+            "tone": "mute"
+          }
+        },
+        "l6": {
+          "type": "line",
+          "settings": {
+            "text": "and we ship it straight to your doorstep.",
+            "weight": "medium",
+            "tone": "ink"
+          }
+        },
+        "b3": {
+          "type": "break",
+          "settings": {
+            "size": "lg"
+          }
+        },
+        "l7": {
+          "type": "line",
+          "settings": {
+            "text": "No influencers. No BS. Just pure products.",
+            "weight": "medium",
+            "tone": "ink"
+          }
+        },
+        "l8": {
+          "type": "line",
+          "settings": {
+            "text": "Made in a certified facility, by a company that has been",
+            "weight": "regular",
+            "tone": "mute"
+          }
+        },
+        "l9": {
+          "type": "line",
+          "settings": {
+            "text": "making pills and powders for many of the biggest brands",
+            "weight": "regular",
+            "tone": "mute"
+          }
+        },
+        "l10": {
+          "type": "line",
+          "settings": {
+            "text": "you already know, for over 14 years.",
+            "weight": "semibold",
+            "tone": "ink"
+          }
+        },
+        "b4": {
+          "type": "break",
+          "settings": {
+            "size": "lg"
+          }
+        },
+        "l11": {
+          "type": "line",
+          "settings": {
+            "text": "So we decided to cut out the middleman.",
+            "weight": "bold",
+            "tone": "ink"
+          }
+        },
+        "l12": {
+          "type": "line",
+          "settings": {
+            "text": "Make it directly for you. Ship it straight to your home.",
+            "weight": "regular",
+            "tone": "mute"
+          }
+        },
+        "b5": {
+          "type": "break",
+          "settings": {
+            "size": "md"
+          }
+        },
+        "cta": {
+          "type": "cta",
+          "settings": {
+            "label": "Shop today's batch",
+            "link": "shopify://collections/all",
+            "variant": "primary"
+          }
+        }
+      },
+      "block_order": [
+        "l1",
+        "l2",
+        "b1",
+        "l3",
+        "l4",
+        "b2",
+        "l5",
+        "l6",
+        "b3",
+        "l7",
+        "l8",
+        "l9",
+        "l10",
+        "b4",
+        "l11",
+        "l12",
+        "b5",
+        "cta"
+      ]
+    },
+    "feature_pair": {
+      "type": "pp-feature-pair",
+      "settings": {
+        "eyebrow": "THE DIFFERENCE",
+        "heading": "We cut out everything between you and the bottle.",
+        "a_eyebrow": "TRADITIONAL",
+        "a_body": "A brand buys from a manufacturer. Adds packaging, marketing, and retail margin. You pay for all of it.",
+        "b_eyebrow": "PILLSANDPOWDERS",
+        "b_body": "We are the manufacturer. We ship directly. No middleman. No margin stacked on margin.",
+        "footnote": "Same facility. Same certifications. Same formulations we produce for other brands. Fewer hands in between."
+      }
+    },
+    "factory_strip": {
+      "type": "pp-factory-strip",
+      "blocks": {
+        "img_1": {
+          "type": "image",
+          "settings": {
+            "caption": "Capsules in trays",
+            "placeholder": "pp-placeholder-factory-1.svg",
+            "video_url": "https://cdn.shopify.com/videos/c/vp/af1bdb465fa143319e8005e82ef00865/af1bdb465fa143319e8005e82ef00865.HD-1080p-4.8Mbps-82369573.mp4"
+          }
+        },
+        "img_2": {
+          "type": "image",
+          "settings": {
+            "caption": "Powder in stainless",
+            "placeholder": "pp-placeholder-factory-2.svg",
+            "video_url": "https://cdn.shopify.com/videos/c/vp/83078a5a9c794fc6b2f453c83f3f1974/83078a5a9c794fc6b2f453c83f3f1974.HD-1080p-4.8Mbps-82369579.mp4"
+          }
+        },
+        "img_3": {
+          "type": "image",
+          "settings": {
+            "caption": "Labelling line",
+            "placeholder": "pp-placeholder-factory-3.svg",
+            "video_url": "https://cdn.shopify.com/videos/c/vp/a451da54839b4c5d9fad67a9a958bb8f/a451da54839b4c5d9fad67a9a958bb8f.HD-1080p-3.3Mbps-82369584.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "img_1",
+        "img_2",
+        "img_3"
+      ],
+      "settings": {
+        "eyebrow": "THE WORKSHOP",
+        "heading": "We make this, here.",
+        "intro": "Stainless steel. Steady hands. Certified processes. Real production, not stock imagery.",
+        "cta_label": "See the workshop",
+        "cta_link": "shopify://pages/about"
+      }
+    },
+    "proof_strip": {
+      "type": "pp-proof-strip",
+      "blocks": {
+        "p1": {
+          "type": "proof",
+          "settings": {
+            "text": "Made in certified UK facility"
+          }
+        },
+        "p2": {
+          "type": "proof",
+          "settings": {
+            "text": "14+ years manufacturing"
+          }
+        },
+        "p3": {
+          "type": "proof",
+          "settings": {
+            "text": "No middleman. No influencers. No BS."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ]
+    },
+    "tagline": {
+      "type": "pp-tagline-triplet",
+      "settings": {
+        "align": "center",
+        "size": "lg",
+        "video_url": "https://cdn.shopify.com/videos/c/vp/89b19da2d04943e8914421698239e918/89b19da2d04943e8914421698239e918.HD-1080p-3.3Mbps-82369581.mp4",
+        "overlay_opacity": 50
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "stat_row",
+    "how_it_works",
+    "today_batch",
+    "manifesto",
+    "feature_pair",
+    "factory_strip",
+    "proof_strip",
+    "tagline"
+  ]
+}

@@ -1,0 +1,189 @@
+{% comment %}
+  pp-how-it-works.liquid
+  Three step flow: Vote / Produce / Ship. Minimal, numbered, one line per step.
+  Blocks drive content (default preset provides 3 steps).
+{% endcomment %}
+
+<section class="pp-how pp-section" aria-label="How it works">
+  <div class="pp-container">
+
+    {% if section.settings.heading != blank %}
+      <header class="pp-how__header">
+        {% if section.settings.eyebrow != blank %}
+          <p class="pp-eyebrow">{{ section.settings.eyebrow }}</p>
+        {% endif %}
+        <h2 class="pp-how__heading">{{ section.settings.heading }}</h2>
+      </header>
+    {% endif %}
+
+    <ol class="pp-how__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="pp-how__step" {{ block.shopify_attributes }}>
+          <span class="pp-how__num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          <div class="pp-how__body">
+            <h3 class="pp-how__title">{{ block.settings.title }}</h3>
+            {% if block.settings.body != blank %}
+              <p class="pp-how__text">{{ block.settings.body }}</p>
+            {% endif %}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ol>
+
+  </div>
+</section>
+
+<style>
+  .pp-how__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pp-s-2);
+    margin-bottom: var(--pp-s-6);
+  }
+  @media (min-width: 750px) {
+    .pp-how__header { margin-bottom: var(--pp-s-7); }
+  }
+
+  .pp-how__heading {
+    font-family: var(--pp-font-heading);
+    font-weight: var(--pp-fw-semibold);
+    font-size: var(--pp-fs-h2);
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    color: var(--pp-ink);
+    margin: 0;
+    max-width: 22ch;
+  }
+
+  .pp-how__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    border-top: var(--pp-border);
+  }
+  @media (min-width: 750px) {
+    .pp-how__list {
+      grid-template-columns: repeat(3, 1fr);
+      border-top: var(--pp-border);
+    }
+  }
+
+  .pp-how__step {
+    display: flex;
+    gap: var(--pp-s-4);
+    padding: var(--pp-s-5) 0;
+    border-bottom: var(--pp-border);
+    align-items: flex-start;
+  }
+  @media (min-width: 750px) {
+    .pp-how__step {
+      border-bottom: none;
+      padding: var(--pp-s-6) var(--pp-s-5) var(--pp-s-6) 0;
+      border-right: var(--pp-border);
+    }
+    .pp-how__step:last-child { border-right: none; padding-right: 0; }
+    .pp-how__step:not(:first-child) { padding-left: var(--pp-s-5); }
+  }
+
+  .pp-how__num {
+    font-family: var(--pp-font-heading);
+    font-weight: var(--pp-fw-semibold);
+    font-size: 14px;
+    color: var(--pp-accent);
+    letter-spacing: var(--pp-ls-eyebrow);
+    line-height: 1;
+    padding-top: 4px;
+    flex-shrink: 0;
+  }
+
+  .pp-how__body { display: flex; flex-direction: column; gap: var(--pp-s-2); }
+
+  .pp-how__title {
+    font-family: var(--pp-font-heading);
+    font-weight: var(--pp-fw-semibold);
+    font-size: var(--pp-fs-h3);
+    color: var(--pp-ink);
+    margin: 0;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .pp-how__text {
+    font-size: var(--pp-fs-body);
+    line-height: var(--pp-lh-body);
+    color: var(--pp-mute);
+    margin: 0;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "PP How it works",
+  "tag": "section",
+  "class": "pp-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "HOW IT WORKS"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Three steps. No middleman."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Step title"
+        },
+        {
+          "type": "textarea",
+          "id": "body",
+          "label": "One-line description"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "PP How it works",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "title": "Vote.",
+            "body": "Tell us what to make next."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "We produce.",
+            "body": "One winning batch at a time."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "title": "We ship.",
+            "body": "Straight from Norfolk to your door."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://supplementfounders.com/schemas/session-state.schema.json",
+  "title": "StarterKitSessionState",
+  "description": "Persistent session state for the Supplement Founders Starter Kit. Updated by Claude after every meaningful step. Read by resume-session.md when a new session opens.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "last_updated", "completed_steps", "current_step"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0",
+      "description": "Schema version. Bump when the shape changes incompatibly."
+    },
+    "last_updated": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of the last write."
+    },
+    "completed_steps": {
+      "type": "array",
+      "description": "Ordered list of step ids that have finished successfully.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "deps_installed",
+          "env_created",
+          "brief_parsed",
+          "brand_qa_completed",
+          "tokens_generated",
+          "logo_placed",
+          "shopify_connected",
+          "scopes_audited",
+          "theme_pushed",
+          "policies_written",
+          "products_added",
+          "stripe_connected",
+          "klaviyo_connected",
+          "launch_check_passed",
+          "domain_flipped",
+          "password_off"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "current_step": {
+      "type": "string",
+      "description": "The id of the step the user is in the middle of, or 'idle' if waiting.",
+      "examples": ["brief_parsed", "shopify_connecting", "product_2_draft", "idle"]
+    },
+    "current_step_started_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the current step started. Used to detect stalled sessions."
+    },
+    "next_action_hint": {
+      "type": "string",
+      "description": "Plain-English note for the next session about what was about to happen.",
+      "maxLength": 280
+    },
+    "path": {
+      "type": "string",
+      "enum": ["A_brief_upload", "B_qa", "unknown"],
+      "description": "Onboarding path the user picked."
+    },
+    "brand": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "tokens_path": { "type": "string", "default": "brand/tokens.md" },
+        "voice_path": { "type": "string", "default": "brand/voice.md" },
+        "logo_path": { "type": "string" },
+        "primary_color_hex": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" },
+        "font_family": { "type": "string" }
+      }
+    },
+    "shopify": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "store_url": { "type": "string" },
+        "theme_id": { "type": "string" },
+        "theme_role": { "type": "string", "enum": ["main", "unpublished", "development"] },
+        "scopes_granted": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "scopes_missing": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "store_password_active": { "type": "boolean" },
+        "domain_custom": { "type": "string" }
+      }
+    },
+    "products": {
+      "type": "array",
+      "description": "Products added to the store, in order.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["slug", "shopify_id", "status"],
+        "properties": {
+          "slug": { "type": "string" },
+          "display_name": { "type": "string" },
+          "shopify_id": { "type": "string" },
+          "source": { "type": "string", "enum": ["raw_creation_catalog", "custom"] },
+          "status": { "type": "string", "enum": ["draft", "active", "archived"] },
+          "label_pdf_path": { "type": "string" },
+          "hero_image_path": { "type": "string" }
+        }
+      }
+    },
+    "integrations": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stripe_connected": { "type": "boolean" },
+        "klaviyo_connected": { "type": "boolean" },
+        "klaviyo_lists": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "description": "Non-fatal issues the user should know about.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "message", "raised_at"],
+        "properties": {
+          "code": { "type": "string" },
+          "message": { "type": "string" },
+          "raised_at": { "type": "string", "format": "date-time" },
+          "step": { "type": "string" }
+        }
+      }
+    },
+    "machine": {
+      "type": "object",
+      "description": "Snapshot of host machine state captured by bin/start.",
+      "additionalProperties": false,
+      "properties": {
+        "os": { "type": "string", "enum": ["macos", "linux", "windows"] },
+        "arch": { "type": "string", "enum": ["arm64", "x86_64"] },
+        "python_version": { "type": "string" },
+        "node_version": { "type": "string" },
+        "shopify_cli_version": { "type": "string" },
+        "playwright_chromium_installed": { "type": "boolean" }
+      }
+    }
+  }
+}

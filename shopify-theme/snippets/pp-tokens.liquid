@@ -1,0 +1,217 @@
+{% comment %}
+  pp-tokens.liquid
+  Kanonik CSS custom property'ler. Tek kaynak. Ayni hex iki yere yazilmaz.
+  Kaynak: /brand/tokens.md
+  Dokumanlar: /CLAUDE.md - Marka Sistemi bolumu
+{% endcomment %}
+
+<style>
+  :root {
+    /* Colors - base */
+    --pp-bg: {{ settings.pp_color_bg | default: '#FFFFFF' }};
+    --pp-surface: {{ settings.pp_color_surface | default: '#F6F6F4' }};
+    --pp-line: {{ settings.pp_color_line | default: '#E5E5E2' }};
+    --pp-mute: {{ settings.pp_color_mute | default: '#8C8C88' }};
+    --pp-ink: {{ settings.pp_color_ink | default: '#111111' }};
+
+    /* Colors - accent */
+    --pp-accent: {{ settings.pp_color_accent | default: '#2F4A3A' }};
+    --pp-accent-soft: {{ settings.pp_color_accent_soft | default: '#EEF2EC' }};
+    --pp-accent-ink: {{ settings.pp_color_accent_ink | default: '#1C2F23' }};
+
+    /* Typography */
+    --pp-font: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    --pp-font-heading: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
+
+    /* Fluid type scale - single source. clamp(min, preferred, max).
+       Preferred uses vw so type grows linearly with viewport. Min is the
+       mobile floor (750px-) and max is the desktop cap (1440px+). */
+    --pp-fs-h1: clamp(34px, 5.2vw, 60px);
+    --pp-fs-h2: clamp(26px, 3.4vw, 38px);
+    --pp-fs-h3: clamp(20px, 1.8vw, 24px);
+    --pp-fs-lede: clamp(17px, 1.6vw, 20px);
+    --pp-fs-body: clamp(15px, 1.2vw, 16px);
+    --pp-fs-small: 14px;
+    --pp-fs-eyebrow: 12px;
+    --pp-fs-button: 14px;
+
+    /* Manifesto / big statement fluid size - single scale, no step jumps.
+       Hierarchy inside manifesto is carried by weight + color, not size. */
+    --pp-fs-statement: clamp(24px, 3.6vw, 44px);
+    --pp-fs-statement-lg: clamp(32px, 5vw, 60px);
+
+    /* Legacy aliases kept for sections that still reference the old names.
+       Safe to remove once all sections migrate. */
+    --pp-fs-h1-d: 48px;
+    --pp-fs-h1-m: 36px;
+    --pp-fs-h2-d: 32px;
+    --pp-fs-h2-m: 26px;
+    --pp-fs-h3-d: 22px;
+    --pp-fs-h3-m: 20px;
+
+    --pp-fw-light: 300;
+    --pp-fw-regular: 400;
+    --pp-fw-medium: 500;
+    --pp-fw-semibold: 600;
+    --pp-fw-bold: 700;
+
+    --pp-lh-heading: 1.15;
+    --pp-lh-body: 1.55;
+    --pp-lh-tight: 1;
+
+    --pp-ls-heading: -0.01em;
+    --pp-ls-eyebrow: 0.08em;
+    --pp-ls-button: 0.02em;
+
+    /* Spacing - 4px base */
+    --pp-s-1: 4px;
+    --pp-s-2: 8px;
+    --pp-s-3: 12px;
+    --pp-s-4: 16px;
+    --pp-s-5: 24px;
+    --pp-s-6: 32px;
+    --pp-s-7: 48px;
+    --pp-s-8: 64px;
+    --pp-s-9: 96px;
+    --pp-s-10: 128px;
+
+    /* Radius - default 0 for factory feel */
+    --pp-radius-0: 0;
+    --pp-radius-1: 2px;
+    --pp-radius-pill: 999px;
+
+    /* Borders */
+    --pp-border-width: 1px;
+    --pp-border: 1px solid var(--pp-line);
+    --pp-border-ink: 1px solid var(--pp-ink);
+    --pp-border-accent: 1px solid var(--pp-accent);
+
+    /* Motion */
+    --pp-t-fast: 120ms;
+    --pp-t-base: 180ms;
+    --pp-t-slow: 280ms;
+    --pp-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+    /* Z-index scale */
+    --pp-z-base: 1;
+    --pp-z-dropdown: 10;
+    --pp-z-header: 50;
+    --pp-z-drawer: 100;
+    --pp-z-modal: 200;
+    --pp-z-toast: 300;
+
+    /* Container widths */
+    --pp-container-wide: 1200px;
+    --pp-container: 960px;
+    --pp-container-text: 720px;
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body.pp {
+    font-family: var(--pp-font);
+    font-size: var(--pp-fs-body);
+    font-weight: var(--pp-fw-regular);
+    line-height: var(--pp-lh-body);
+    color: var(--pp-ink);
+    background: var(--pp-bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Heading family/weight is global. Margin reset is scoped to pp-sections only,
+     so Dawn-rendered prose (policies, search results, stock pages) keeps natural spacing. */
+  .pp h1, .pp h2, .pp h3, .pp h4, .pp h5, .pp h6 {
+    font-family: var(--pp-font-heading);
+    font-weight: var(--pp-fw-semibold);
+    line-height: var(--pp-lh-heading);
+    letter-spacing: var(--pp-ls-heading);
+  }
+  .pp-shopify-section :is(h1, h2, h3, h4, h5, h6),
+  .pp-header :is(h1, h2, h3, h4, h5, h6),
+  .pp-footer :is(h1, h2, h3, h4, h5, h6) { margin: 0; }
+  .pp-shopify-section p,
+  .pp-header p { margin: 0; }
+  /* pp-footer p intentionally NOT reset - footer columns use their own margins */
+
+  /* pp-typed heading sizes are fine globally (only matter where explicit tags are used) */
+  .pp h1 { font-size: var(--pp-fs-h1); }
+  .pp h2 { font-size: var(--pp-fs-h2); }
+  .pp h3 { font-size: var(--pp-fs-h3); }
+
+  /* Prose rhythm for Dawn-rendered rich text (.rte wrapper: policies, page bodies, articles).
+     Scoped to .rte only so pp-sections (which don't use .rte) stay untouched. */
+  .pp .rte :is(h1, h2, h3, h4, h5, h6):not(:first-child) { margin-top: 1.8em; }
+  .pp .rte :is(h1, h2, h3, h4, h5, h6) + p,
+  .pp .rte :is(h1, h2, h3, h4, h5, h6) + ul,
+  .pp .rte :is(h1, h2, h3, h4, h5, h6) + ol { margin-top: 0.6em; }
+  .pp .rte :is(h2, h3) { font-size: var(--pp-fs-h3); letter-spacing: -0.01em; }
+  .pp .rte p { margin: 0 0 1em 0; line-height: 1.6; max-width: 68ch; }
+  .pp .rte ul, .pp .rte ol { margin: 0 0 1.1em 1.4em; line-height: 1.6; max-width: 68ch; }
+  .pp .rte li { margin-bottom: 0.4em; }
+  .pp .rte a { color: var(--pp-ink); text-decoration: underline; text-decoration-color: var(--pp-accent); text-underline-offset: 0.22em; }
+
+  /* Give policy + page containers reasonable vertical breathing room */
+  .pp .shopify-policy__container,
+  .pp .shopify-policy__body { padding-top: var(--pp-s-8); padding-bottom: var(--pp-s-8); }
+  .pp .shopify-policy__title h1 {
+    font-size: var(--pp-fs-h1);
+    letter-spacing: -0.025em;
+    line-height: 1.08;
+    margin: 0 0 var(--pp-s-6) 0;
+  }
+  /* Scope inherited link color to pp-* sections only.
+     Leaving Dawn defaults untouched on pages we didn't brand (cart, 404, search, etc.). */
+  .pp-shopify-section a,
+  .pp-header a,
+  .pp-footer a { color: inherit; text-decoration: none; }
+  .pp-shopify-section a:hover,
+  .pp-header a:hover,
+  .pp-footer a:hover { text-decoration: underline; text-decoration-color: var(--pp-accent); text-underline-offset: 0.2em; }
+
+  .pp-eyebrow {
+    font-size: var(--pp-fs-eyebrow);
+    font-weight: var(--pp-fw-medium);
+    letter-spacing: var(--pp-ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--pp-mute);
+  }
+
+  .pp-small { font-size: var(--pp-fs-small); color: var(--pp-mute); }
+
+  .pp-container {
+    max-width: var(--pp-container-wide);
+    margin: 0 auto;
+    padding-left: var(--pp-s-4);
+    padding-right: var(--pp-s-4);
+  }
+  @media (min-width: 750px) {
+    .pp-container { padding-left: var(--pp-s-5); padding-right: var(--pp-s-5); }
+  }
+
+  .pp-container-narrow { max-width: var(--pp-container); margin: 0 auto; padding-left: var(--pp-s-4); padding-right: var(--pp-s-4); }
+  .pp-container-text   { max-width: var(--pp-container-text); margin: 0 auto; padding-left: var(--pp-s-4); padding-right: var(--pp-s-4); }
+
+  .pp-section {
+    padding-top: var(--pp-s-7);
+    padding-bottom: var(--pp-s-7);
+  }
+  @media (min-width: 750px) {
+    .pp-section { padding-top: var(--pp-s-8); padding-bottom: var(--pp-s-8); }
+  }
+
+  :focus-visible { outline: 2px solid var(--pp-accent); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: 0ms !important;
+      animation-duration: 0ms !important;
+    }
+  }
+
+  ::selection { background: var(--pp-accent-soft); color: var(--pp-accent-ink); }
+
+  img, svg { display: block; max-width: 100%; }
+  button { font-family: inherit; }
+  button, input, select, textarea { font-family: inherit; }
+</style>

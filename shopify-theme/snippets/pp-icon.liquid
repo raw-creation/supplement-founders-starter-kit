@@ -1,0 +1,43 @@
+{% comment %}
+  pp-icon.liquid
+  Inline SVG icon set. currentColor, 1.5 stroke at 24 viewBox.
+
+  Parameters:
+    name  - 'cart' | 'user' | 'arrow-right' | 'plus' | 'minus' | 'check' | 'close' | 'chevron-down' | 'chevron-up' | 'menu'
+    size  - number (default 20)
+    class - extra class
+
+  Usage:
+    {% render 'pp-icon', name: 'cart', size: 20 %}
+{% endcomment %}
+
+{%- liquid
+  assign pp_size = size | default: 20
+  assign pp_class = 'pp-icon'
+  if class
+    assign pp_class = pp_class | append: ' ' | append: class
+  endif
+-%}
+
+{%- case name -%}
+  {%- when 'cart' -%}
+    <svg class="{{ pp_class }}" width="{{ pp_size }}" height="{{ pp_size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 5h2.5l2 12h11l1.5-8H7"/><circle cx="9" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>
+  {%- when 'user' -%}
+    <svg class="{{ pp_class }}" width="{{ pp_size }}" height="{{ pp_size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+  {%- when 'arrow-right' -%}
+    <svg class="{{ pp_class }}" width="{{ pp_size }}" height="{{ pp_size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+  {%- when 'plus' -%}
+    <svg class="{{ pp_class }}" width="{{ pp_size }}" height="{{ pp_size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg>
+  {%- when 'minus' -%}
+    <svg class="{{ pp_class }}" width="{{ pp_size }}" height="{{ pp_size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg>
+  {%- when 'check' -%}
+    <svg class="{{ pp_class }}" width="{{ pp_size }}" height="{{ pp_size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12l5 5 9-11"/></svg>
+  {%- when 'close' -%}
+    <svg class="{{ pp_class }}" width="{{ pp_size }}" height="{{ pp_size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  {%- when 'chevron-down' -%}
+    <svg class="{{ pp_class }}" width="{{ pp_size }}" height="{{ pp_size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg>
+  {%- when 'chevron-up' -%}
+    <svg class="{{ pp_class }}" width="{{ pp_size }}" height="{{ pp_size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 15l6-6 6 6"/></svg>
+  {%- when 'menu' -%}
+    <svg class="{{ pp_class }}" width="{{ pp_size }}" height="{{ pp_size }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+{%- endcase -%}

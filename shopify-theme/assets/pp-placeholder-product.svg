@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1200" role="img" aria-label="Supplement bottle placeholder">
+  <rect width="1200" height="1200" fill="#F6F6F4"/>
+
+  <!-- Subtle horizontal hairline (counter) -->
+  <line x1="0" y1="1020" x2="1200" y2="1020" stroke="#E5E5E2" stroke-width="1"/>
+
+  <g stroke="#111111" stroke-width="3" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Bottle body -->
+    <path d="M 420,1020 L 420,400 Q 420,360 460,360 L 740,360 Q 780,360 780,400 L 780,1020 Z"/>
+
+    <!-- Bottle shoulders highlight (inner line, subtle) -->
+    <path d="M 440,402 Q 440,380 462,380 L 738,380 Q 760,380 760,402" stroke="#E5E5E2" stroke-width="1.5" fill="none"/>
+
+    <!-- Bottle neck -->
+    <path d="M 500,360 L 500,300 L 700,300 L 700,360"/>
+
+    <!-- Bottle cap (darker) -->
+    <path d="M 490,300 L 490,240 Q 490,230 500,230 L 700,230 Q 710,230 710,240 L 710,300 Z" fill="#111111"/>
+
+    <!-- Cap ridges -->
+    <g stroke="#8C8C88" stroke-width="1">
+      <line x1="510" y1="250" x2="510" y2="290"/>
+      <line x1="530" y1="250" x2="530" y2="290"/>
+      <line x1="550" y1="250" x2="550" y2="290"/>
+      <line x1="570" y1="250" x2="570" y2="290"/>
+      <line x1="590" y1="250" x2="590" y2="290"/>
+      <line x1="610" y1="250" x2="610" y2="290"/>
+      <line x1="630" y1="250" x2="630" y2="290"/>
+      <line x1="650" y1="250" x2="650" y2="290"/>
+      <line x1="670" y1="250" x2="670" y2="290"/>
+      <line x1="690" y1="250" x2="690" y2="290"/>
+    </g>
+  </g>
+
+  <!-- Label area -->
+  <g>
+    <rect x="460" y="560" width="280" height="380" fill="#FFFFFF" stroke="#E5E5E2" stroke-width="1.5"/>
+    <line x1="480" y1="600" x2="720" y2="600" stroke="#E5E5E2" stroke-width="1"/>
+
+    <!-- Label typography -->
+    <text x="600" y="640" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="2.2" fill="#8C8C88">PILLSANDPOWDERS</text>
+    <text x="600" y="708" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="36" font-weight="600" letter-spacing="-0.5" fill="#111111">Product name</text>
+    <text x="600" y="752" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="400" fill="#8C8C88">400mg / capsule</text>
+
+    <line x1="510" y1="800" x2="690" y2="800" stroke="#E5E5E2" stroke-width="1"/>
+
+    <text x="600" y="850" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="500" letter-spacing="0.8" fill="#111111">60 CAPSULES</text>
+    <text x="600" y="880" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="400" letter-spacing="1.4" fill="#8C8C88">MADE IN NORFOLK · UK</text>
+
+    <!-- Small batch code corner -->
+    <text x="720" y="920" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="400" letter-spacing="1" fill="#8C8C88">B001</text>
+  </g>
+
+  <!-- Two capsules at the base -->
+  <g stroke="#111111" stroke-width="2.5" fill="#FFFFFF" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Capsule 1 -->
+    <path d="M 220,1020 Q 200,1020 200,1000 Q 200,980 220,980 L 350,980 Q 370,980 370,1000 Q 370,1020 350,1020 Z"/>
+    <line x1="285" y1="980" x2="285" y2="1020"/>
+
+    <!-- Capsule 2 (slightly rotated feel - just offset) -->
+    <path d="M 840,1020 Q 820,1020 820,1000 Q 820,980 840,980 L 970,980 Q 990,980 990,1000 Q 990,1020 970,1020 Z"/>
+    <line x1="905" y1="980" x2="905" y2="1020"/>
+  </g>
+</svg>

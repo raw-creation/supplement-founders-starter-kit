@@ -1,0 +1,96 @@
+{% comment %}
+  pp-proof-strip.liquid
+  Trust strip: 3 single-line proof statements separated by middots.
+  "Made in certified UK facility  ·  14+ years manufacturing  ·  No middleman"
+{% endcomment %}
+
+<section class="pp-proof" aria-label="Credentials">
+  <div class="pp-container">
+    <ul class="pp-proof__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="pp-proof__item" {{ block.shopify_attributes }}>
+          <span class="pp-proof__text">{{ block.settings.text }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .pp-proof {
+    padding-top: var(--pp-s-6);
+    padding-bottom: var(--pp-s-6);
+    border-top: var(--pp-border);
+    border-bottom: var(--pp-border);
+  }
+
+  .pp-proof__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--pp-s-3);
+  }
+  @media (min-width: 750px) {
+    .pp-proof__list { flex-direction: row; gap: var(--pp-s-6); flex-wrap: wrap; }
+  }
+
+  .pp-proof__item {
+    display: inline-flex;
+    align-items: center;
+    text-align: center;
+  }
+  @media (min-width: 750px) {
+    .pp-proof__item:not(:last-child)::after {
+      content: '·';
+      color: var(--pp-mute);
+      margin-left: var(--pp-s-6);
+      font-size: 20px;
+    }
+  }
+
+  .pp-proof__text {
+    font-size: var(--pp-fs-small);
+    font-weight: var(--pp-fw-medium);
+    letter-spacing: var(--pp-ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--pp-mute);
+    line-height: 1.2;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "PP Proof strip",
+  "tag": "section",
+  "class": "pp-shopify-section",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "proof",
+      "name": "Proof line",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Line"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "PP Proof strip",
+      "blocks": [
+        { "type": "proof", "settings": { "text": "Made in certified UK facility" } },
+        { "type": "proof", "settings": { "text": "14+ years manufacturing" } },
+        { "type": "proof", "settings": { "text": "No middleman" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

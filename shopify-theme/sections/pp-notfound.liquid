@@ -1,0 +1,105 @@
+{% comment %}
+  pp-notfound.liquid
+  Branded 404 / page-not-found section. Minimal, calm, sober.
+  Used by templates/404.json to bypass Dawn's default main-404 section.
+{% endcomment %}
+
+<section class="pp-notfound pp-section" aria-label="Page not found">
+  <div class="pp-container-narrow pp-notfound__inner">
+    {% if section.settings.eyebrow != blank %}
+      <p class="pp-eyebrow pp-notfound__eyebrow">{{ section.settings.eyebrow }}</p>
+    {% endif %}
+
+    {% if section.settings.heading != blank %}
+      <h1 class="pp-notfound__heading">{{ section.settings.heading }}</h1>
+    {% endif %}
+
+    {% if section.settings.body != blank %}
+      <p class="pp-notfound__body">{{ section.settings.body }}</p>
+    {% endif %}
+
+    <div class="pp-notfound__actions">
+      {% if section.settings.cta_primary_label != blank %}
+        {% render 'pp-button',
+          label: section.settings.cta_primary_label,
+          href: section.settings.cta_primary_link | default: routes.root_url,
+          variant: 'primary',
+          size: 'lg'
+        %}
+      {% endif %}
+      {% if section.settings.cta_secondary_label != blank %}
+        {% render 'pp-button',
+          label: section.settings.cta_secondary_label,
+          href: section.settings.cta_secondary_link | default: routes.all_products_collection_url,
+          variant: 'link'
+        %}
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pp-notfound {
+    padding-top: var(--pp-s-9);
+    padding-bottom: var(--pp-s-9);
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+  }
+  @media (min-width: 750px) {
+    .pp-notfound { padding-top: var(--pp-s-10); padding-bottom: var(--pp-s-10); }
+  }
+  .pp-notfound__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--pp-s-4);
+    text-align: center;
+    align-items: center;
+  }
+  .pp-notfound__eyebrow { margin: 0; }
+  .pp-notfound__heading {
+    font-family: var(--pp-font-heading);
+    font-weight: var(--pp-fw-semibold);
+    font-size: var(--pp-fs-h1);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--pp-ink);
+    margin: 0;
+    max-width: 16ch;
+  }
+  .pp-notfound__body {
+    font-size: var(--pp-fs-lede);
+    color: var(--pp-mute);
+    line-height: 1.55;
+    max-width: 46ch;
+    margin: 0;
+  }
+  .pp-notfound__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--pp-s-5);
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: var(--pp-s-3);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "PP Not found",
+  "tag": "section",
+  "class": "pp-shopify-section",
+  "settings": [
+    { "type": "text",     "id": "eyebrow", "label": "Eyebrow", "default": "404" },
+    { "type": "text",     "id": "heading", "label": "Heading", "default": "Page not found." },
+    { "type": "textarea", "id": "body",    "label": "Body",    "default": "The page you followed may have moved, or you might have reached a batch we have already shipped out. Head back and try again." },
+    { "type": "header",   "content": "Primary CTA" },
+    { "type": "text", "id": "cta_primary_label", "label": "Label", "default": "Back to home" },
+    { "type": "url",  "id": "cta_primary_link",  "label": "Link" },
+    { "type": "header",   "content": "Secondary CTA" },
+    { "type": "text", "id": "cta_secondary_label", "label": "Label", "default": "Shop today's batch" },
+    { "type": "url",  "id": "cta_secondary_link",  "label": "Link" }
+  ],
+  "presets": [ { "name": "PP Not found" } ]
+}
+{% endschema %}

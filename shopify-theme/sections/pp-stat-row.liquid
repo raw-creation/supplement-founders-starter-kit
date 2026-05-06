@@ -1,0 +1,119 @@
+{% comment %}
+  pp-stat-row.liquid
+  Row of large numeric / credibility statements.
+  "14 YEARS · NORFOLK · CERTIFIED · DIRECT"
+{% endcomment %}
+
+<section class="pp-stats pp-section" aria-label="Credentials">
+  <div class="pp-container">
+    {% if section.settings.eyebrow != blank %}
+      <p class="pp-eyebrow pp-stats__eyebrow">{{ section.settings.eyebrow }}</p>
+    {% endif %}
+
+    <ul class="pp-stats__grid" role="list">
+      {%- for block in section.blocks -%}
+        <li class="pp-stats__item" {{ block.shopify_attributes }}>
+          <p class="pp-stats__value">{{ block.settings.value }}</p>
+          <p class="pp-stats__label">{{ block.settings.label }}</p>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .pp-stats__eyebrow { margin-bottom: var(--pp-s-5); }
+
+  .pp-stats__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--pp-s-5);
+    border-top: var(--pp-border);
+    border-bottom: var(--pp-border);
+  }
+  @media (min-width: 750px) { .pp-stats__grid { grid-template-columns: repeat(4, 1fr); } }
+
+  .pp-stats__item {
+    padding: var(--pp-s-6) 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--pp-s-2);
+    align-items: flex-start;
+    position: relative;
+  }
+  @media (min-width: 750px) {
+    .pp-stats__item { padding: var(--pp-s-7) var(--pp-s-5) var(--pp-s-7) 0; }
+    .pp-stats__item:not(:last-child) { border-right: var(--pp-border); }
+    .pp-stats__item:not(:first-child) { padding-left: var(--pp-s-5); }
+  }
+
+  .pp-stats__value {
+    font-family: var(--pp-font-heading);
+    font-weight: var(--pp-fw-semibold);
+    font-size: clamp(34px, 4.6vw, 56px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--pp-ink);
+    margin: 0;
+  }
+
+  .pp-stats__label {
+    font-size: var(--pp-fs-small);
+    font-weight: var(--pp-fw-medium);
+    letter-spacing: var(--pp-ls-eyebrow);
+    text-transform: uppercase;
+    color: var(--pp-mute);
+    line-height: 1.3;
+    margin: 0;
+  }
+</style>
+
+{% schema %}
+{
+  "name": "PP Stat row",
+  "tag": "section",
+  "class": "pp-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value (big)",
+          "default": "14+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Years manufacturing"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "PP Stat row",
+      "blocks": [
+        { "type": "stat", "settings": { "value": "14+",        "label": "Years manufacturing" } },
+        { "type": "stat", "settings": { "value": "Norfolk",    "label": "UK workshop" } },
+        { "type": "stat", "settings": { "value": "Certified",  "label": "Production facility" } },
+        { "type": "stat", "settings": { "value": "Direct",     "label": "No middleman" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

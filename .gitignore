@@ -1,0 +1,50 @@
+# Secrets
+.env
+.env.local
+*.token
+*.key
+
+# Runtime state
+.memory/session-state.json
+.work/
+.cache/
+
+# Customer-confidential docs that lived alongside earlier dev runs.
+# A fresh kit downloader does not need (or have rights to) these.
+Project Brief/
+
+# Per-brand generated output. The kit creates this on first run via the
+# brand-setup or brief-parse skills. Shipping the dev workspace's brand/
+# would confuse new users with someone else's tokens, voice, and logo.
+brand/
+
+# Build artifacts
+products/*/label.pdf
+products/*/hero.jpg
+products/*/.tmp/
+docs/out/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*~
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# Node
+node_modules/
+npm-debug.log
+
+# Logs
+*.log

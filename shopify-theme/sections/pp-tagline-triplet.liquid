@@ -1,0 +1,187 @@
+{% comment %}
+  pp-tagline-triplet.liquid
+  Brand signature: three lines in ritual order. Reused on home, vote page, landing pages.
+  Pulls default from settings.pp_tagline_* but section can override locally.
+  Optional: video background with dark overlay (forces white text).
+{% endcomment %}
+
+{%- liquid
+  assign line_1 = section.settings.line_1 | default: settings.pp_tagline_1
+  assign line_2 = section.settings.line_2 | default: settings.pp_tagline_2
+  assign line_3 = section.settings.line_3 | default: settings.pp_tagline_3
+  assign align = section.settings.align | default: 'center'
+  assign size = section.settings.size | default: 'md'
+  assign has_video = false
+  if section.settings.video_url != blank
+    assign has_video = true
+  endif
+  assign overlay = section.settings.overlay_opacity | default: 35
+-%}
+
+<section
+  class="pp-tagline pp-tagline--{{ align }} pp-tagline--{{ size }}{% if has_video %} pp-tagline--video{% endif %} pp-section"
+  aria-label="Tagline"
+  {% if has_video %}style="--pp-tagline-overlay: {{ overlay | divided_by: 100.0 }};"{% endif %}>
+
+  {%- if has_video -%}
+    <video
+      class="pp-tagline__video"
+      autoplay loop muted playsinline preload="auto"
+      {% if section.settings.poster_image != blank %}poster="{{ section.settings.poster_image | image_url: width: 1600 }}"{% endif %}
+      aria-hidden="true">
+      <source src="{{ section.settings.video_url }}" type="video/mp4">
+    </video>
+    <div class="pp-tagline__overlay" aria-hidden="true"></div>
+  {%- endif -%}
+
+  <div class="pp-container-narrow pp-tagline__inner">
+    <div class="pp-tagline__stack">
+      {% if line_1 != blank %}<p class="pp-tagline__line pp-tagline__line--1">{{ line_1 }}</p>{% endif %}
+      {% if line_2 != blank %}<p class="pp-tagline__line pp-tagline__line--2">{{ line_2 }}</p>{% endif %}
+      {% if line_3 != blank %}<p class="pp-tagline__line pp-tagline__line--3">{{ line_3 }}</p>{% endif %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .pp-tagline__stack { display: flex; flex-direction: column; gap: var(--pp-s-2); }
+  .pp-tagline--center .pp-tagline__stack { text-align: center; }
+  .pp-tagline--left   .pp-tagline__stack { text-align: left; max-width: 720px; }
+
+  .pp-tagline__line {
+    font-family: var(--pp-font-heading);
+    font-weight: var(--pp-fw-semibold);
+    line-height: 1.2;
+    letter-spacing: -0.018em;
+    color: var(--pp-ink);
+    margin: 0;
+  }
+
+  .pp-tagline--sm .pp-tagline__line { font-size: clamp(18px, 2.2vw, 24px); }
+  .pp-tagline--md .pp-tagline__line { font-size: clamp(22px, 2.9vw, 32px); }
+  .pp-tagline--lg .pp-tagline__line { font-size: clamp(28px, 4vw, 44px); }
+
+  .pp-tagline__line--3 {
+    font-weight: var(--pp-fw-regular);
+    color: var(--pp-mute);
+    font-size: var(--pp-fs-body);
+    letter-spacing: 0;
+  }
+  .pp-tagline--sm .pp-tagline__line--3 { font-size: 15px; }
+  .pp-tagline--md .pp-tagline__line--3 { font-size: var(--pp-fs-lede); }
+  .pp-tagline--lg .pp-tagline__line--3 { font-size: clamp(16px, 1.4vw, 20px); }
+
+  .pp-tagline--video {
+    position: relative;
+    overflow: hidden;
+    padding-top: var(--pp-s-9);
+    padding-bottom: var(--pp-s-9);
+    min-height: 420px;
+    display: flex;
+    align-items: center;
+  }
+  @media (min-width: 750px) {
+    .pp-tagline--video { min-height: 520px; padding-top: var(--pp-s-10); padding-bottom: var(--pp-s-10); }
+  }
+  .pp-tagline__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+  .pp-tagline__overlay {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at center, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 75%),
+      rgba(0, 0, 0, var(--pp-tagline-overlay, 0.5));
+    z-index: 1;
+  }
+  .pp-tagline--video .pp-tagline__inner { position: relative; z-index: 2; width: 100%; }
+  .pp-tagline--video .pp-tagline__line,
+  .pp-tagline--video .pp-tagline__line--3 {
+    color: #ffffff;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+</style>
+
+{% schema %}
+{
+  "name": "PP Tagline triplet",
+  "tag": "section",
+  "class": "pp-shopify-section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Leave lines blank to fall back to the brand-wide tagline set in Theme settings → Pills & Powders brand."
+    },
+    {
+      "type": "text",
+      "id": "line_1",
+      "label": "Line 1 override"
+    },
+    {
+      "type": "text",
+      "id": "line_2",
+      "label": "Line 2 override"
+    },
+    {
+      "type": "text",
+      "id": "line_3",
+      "label": "Line 3 override"
+    },
+    {
+      "type": "select",
+      "id": "align",
+      "label": "Alignment",
+      "options": [
+        { "value": "center", "label": "Center" },
+        { "value": "left", "label": "Left" }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "select",
+      "id": "size",
+      "label": "Size",
+      "options": [
+        { "value": "sm", "label": "Small" },
+        { "value": "md", "label": "Medium" },
+        { "value": "lg", "label": "Large (hero)" }
+      ],
+      "default": "md"
+    },
+    {
+      "type": "header",
+      "content": "Video background (optional)"
+    },
+    {
+      "type": "url",
+      "id": "video_url",
+      "label": "Video URL (MP4)",
+      "info": "Shopify Files CDN URL. When set: plays autoplay/loop/muted behind the text with a dark overlay, text turns white."
+    },
+    {
+      "type": "image_picker",
+      "id": "poster_image",
+      "label": "Poster image (first-frame fallback)"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Overlay darkness (%)",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "default": 50
+    }
+  ],
+  "presets": [
+    {
+      "name": "PP Tagline triplet"
+    }
+  ]
+}
+{% endschema %}

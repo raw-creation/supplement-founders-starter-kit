@@ -1,0 +1,52 @@
+{
+  "sections": {
+    "grid": {
+      "type": "pp-collection-grid",
+      "settings": {
+        "helper": "We make a small range. This week's batch is highlighted."
+      }
+    },
+    "proof": {
+      "type": "pp-proof-strip",
+      "blocks": {
+        "p1": {
+          "type": "proof",
+          "settings": {
+            "text": "Made in certified UK facility"
+          }
+        },
+        "p2": {
+          "type": "proof",
+          "settings": {
+            "text": "14+ years manufacturing"
+          }
+        },
+        "p3": {
+          "type": "proof",
+          "settings": {
+            "text": "No middleman. No influencers. No BS."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ]
+    },
+    "tagline": {
+      "type": "pp-tagline-triplet",
+      "settings": {
+        "align": "center",
+        "size": "md",
+        "video_url": "https://cdn.shopify.com/videos/c/vp/89b19da2d04943e8914421698239e918/89b19da2d04943e8914421698239e918.HD-1080p-3.3Mbps-82369581.mp4",
+        "overlay_opacity": 50
+      }
+    }
+  },
+  "order": [
+    "grid",
+    "proof",
+    "tagline"
+  ]
+}

@@ -1,0 +1,300 @@
+{% comment %}
+  pp-header.liquid
+  Site header. Logo left, nav center (vote accented), cart right.
+  Mobile: hamburger drawer (no search).
+{% endcomment %}
+
+<header class="pp-header" role="banner" aria-label="Site header">
+  <div class="pp-header__inner pp-container">
+
+    <a href="{{ routes.root_url }}" class="pp-header__logo" aria-label="{{ shop.name }} — home">
+      {%- if section.settings.logo != blank -%}
+        {% render 'pp-image',
+          image: section.settings.logo,
+          alt: shop.name,
+          loading: 'eager',
+          fetchpriority: 'high',
+          class: 'pp-header__logo-img',
+          widths: '120,200,300,400'
+        %}
+      {%- else -%}
+        {{ 'pp-logo.svg' | inline_asset_content }}
+      {%- endif -%}
+    </a>
+
+    <nav class="pp-header__nav" aria-label="Primary">
+      <ul role="list">
+        {%- if section.blocks.size > 0 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'nav_link' -%}
+              {%- assign is_vote = false -%}
+              {%- if block.settings.accent or block.settings.url contains '/vote' -%}
+                {%- assign is_vote = true -%}
+              {%- endif -%}
+              {%- assign current_url = request.path -%}
+              {%- assign is_current = false -%}
+              {%- if block.settings.url == current_url -%}{%- assign is_current = true -%}{%- endif -%}
+              <li {{ block.shopify_attributes }}>
+                <a href="{{ block.settings.url }}" class="pp-header__link{% if is_vote %} pp-header__link--accent{% endif %}"{% if is_current %} aria-current="page"{% endif %}>
+                  {{ block.settings.title }}
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- elsif section.settings.menu != blank and section.settings.menu.links.size > 0 -%}
+          {%- for link in section.settings.menu.links -%}
+            {%- assign is_vote = false -%}
+            {%- if link.url contains '/vote' or link.title contains 'Vote' -%}{%- assign is_vote = true -%}{%- endif -%}
+            <li>
+              <a href="{{ link.url }}" class="pp-header__link{% if is_vote %} pp-header__link--accent{% endif %}"{% if link.active %} aria-current="page"{% endif %}>
+                {{ link.title }}
+              </a>
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+    </nav>
+
+    <div class="pp-header__end">
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+           class="pp-header__icon"
+           aria-label="{%- if customer -%}Account{%- else -%}Sign in{%- endif -%}">
+          {% render 'pp-icon', name: 'user', size: 22 %}
+        </a>
+      {%- endif -%}
+
+      <a href="{{ routes.cart_url }}" class="pp-header__icon pp-header__cart" aria-label="Cart, {{ cart.item_count }} items">
+        {% render 'pp-icon', name: 'cart', size: 22 %}
+        <span class="pp-header__cart-count" data-pp-cart-count>{{ cart.item_count }}</span>
+      </a>
+
+      <button type="button" class="pp-header__burger" aria-label="Open menu" aria-expanded="false" data-pp-burger>
+        {% render 'pp-icon', name: 'menu', size: 22 %}
+      </button>
+    </div>
+  </div>
+
+  <div class="pp-header__drawer" id="pp-header-drawer" aria-hidden="true" data-pp-drawer>
+    <div class="pp-header__drawer-inner">
+      <nav aria-label="Mobile primary">
+        <ul role="list">
+          {%- if section.blocks.size > 0 -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'nav_link' -%}
+                <li><a href="{{ block.settings.url }}" class="pp-header__drawer-link">{{ block.settings.title }}</a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- elsif section.settings.menu != blank -%}
+            {%- for link in section.settings.menu.links -%}
+              <li><a href="{{ link.url }}" class="pp-header__drawer-link">{{ link.title }}</a></li>
+            {%- endfor -%}
+          {%- endif -%}
+          <li><a href="{{ routes.cart_url }}" class="pp-header__drawer-link">Cart ({{ cart.item_count }})</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<style>
+  .pp-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--pp-z-header);
+    background: var(--pp-bg);
+    border-bottom: var(--pp-border);
+  }
+  .pp-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--pp-s-5);
+    height: 64px;
+  }
+  @media (min-width: 990px) {
+    .pp-header__inner { height: 72px; }
+  }
+
+  .pp-header__logo {
+    display: inline-flex;
+    align-items: center;
+    color: var(--pp-ink);
+    flex-shrink: 0;
+  }
+  .pp-header__logo svg,
+  .pp-header__logo .pp-header__logo-img {
+    height: 30px;
+    width: auto;
+    display: block;
+  }
+  @media (min-width: 990px) {
+    .pp-header__logo svg,
+    .pp-header__logo .pp-header__logo-img { height: 34px; }
+  }
+
+  .pp-header__nav { display: none; }
+  @media (min-width: 990px) {
+    .pp-header__nav { display: block; flex: 1; }
+    .pp-header__nav ul { display: flex; justify-content: center; gap: var(--pp-s-6); margin: 0; padding: 0; list-style: none; }
+  }
+
+  .pp-header__link {
+    font-size: var(--pp-fs-small);
+    font-weight: var(--pp-fw-regular);
+    color: var(--pp-ink);
+    padding: var(--pp-s-2) 0;
+    text-decoration: none;
+    transition: color var(--pp-t-fast) var(--pp-ease);
+  }
+  .pp-header__link:hover { text-decoration: underline; text-decoration-color: var(--pp-accent); text-underline-offset: 0.3em; }
+  .pp-header__link[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--pp-accent); text-underline-offset: 0.3em; }
+  .pp-header__link--accent { color: var(--pp-accent-ink); }
+
+  .pp-header__end { display: flex; align-items: center; gap: var(--pp-s-2); flex-shrink: 0; }
+
+  .pp-header__icon {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--pp-s-1);
+    color: var(--pp-ink);
+    padding: var(--pp-s-2);
+    min-width: 44px;
+    min-height: 44px;
+    justify-content: center;
+    text-decoration: none;
+  }
+  .pp-header__cart { }
+  .pp-header__cart-count {
+    font-size: var(--pp-fs-small);
+    font-weight: var(--pp-fw-medium);
+  }
+  .pp-header__cart-count:empty::before,
+  .pp-header__cart-count[data-empty]::before { content: '0'; }
+
+  .pp-header__burger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    color: var(--pp-ink);
+    cursor: pointer;
+    padding: var(--pp-s-2);
+    min-width: 44px;
+    min-height: 44px;
+  }
+  @media (min-width: 990px) {
+    .pp-header__burger { display: none; }
+  }
+
+  .pp-header__drawer {
+    position: fixed;
+    inset: 64px 0 0 0;
+    background: var(--pp-bg);
+    transform: translateX(-100%);
+    transition: transform var(--pp-t-base) var(--pp-ease);
+    z-index: calc(var(--pp-z-header) - 1);
+    overflow-y: auto;
+  }
+  .pp-header__drawer[data-open] { transform: translateX(0); }
+  .pp-header__drawer-inner { padding: var(--pp-s-6) var(--pp-s-4); }
+  .pp-header__drawer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--pp-s-4); }
+  .pp-header__drawer-link {
+    display: block;
+    font-size: 20px;
+    font-weight: var(--pp-fw-semibold);
+    color: var(--pp-ink);
+    text-decoration: none;
+    padding: var(--pp-s-2) 0;
+  }
+</style>
+
+<script>
+  (function () {
+    var burger = document.querySelector('[data-pp-burger]');
+    var drawer = document.querySelector('[data-pp-drawer]');
+    if (!burger || !drawer) return;
+    burger.addEventListener('click', function () {
+      var open = drawer.hasAttribute('data-open');
+      if (open) {
+        drawer.removeAttribute('data-open');
+        drawer.setAttribute('aria-hidden', 'true');
+        burger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      } else {
+        drawer.setAttribute('data-open', '');
+        drawer.setAttribute('aria-hidden', 'false');
+        burger.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "PP Header",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo (overrides default pp-logo.svg)",
+      "info": "Leave blank to use the built-in wordmark SVG."
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "paragraph",
+      "content": "Add nav links as blocks below. If no blocks, the header falls back to the Shopify main-menu."
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Fallback Shopify menu",
+      "info": "Only used when there are no nav_link blocks below."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "nav_link",
+      "name": "Nav link",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "URL"
+        },
+        {
+          "type": "checkbox",
+          "id": "accent",
+          "label": "Accent color (use for Vote)",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "PP Header",
+      "blocks": [
+        { "type": "nav_link", "settings": { "title": "Shop",          "url": "shopify://collections/all" } },
+        { "type": "nav_link", "settings": { "title": "Vote",          "url": "shopify://pages/vote", "accent": true } },
+        { "type": "nav_link", "settings": { "title": "How it works",  "url": "shopify://pages/how-it-works" } },
+        { "type": "nav_link", "settings": { "title": "About",         "url": "shopify://pages/about" } }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "groups": ["header"]
+  }
+}
+{% endschema %}

@@ -1,0 +1,179 @@
+<section class="pp-contact pp-section" aria-label="Contact">
+  <div class="pp-container-narrow">
+
+    <header class="pp-contact__header">
+      {% if section.settings.eyebrow != blank %}
+        <p class="pp-eyebrow">{{ section.settings.eyebrow }}</p>
+      {% endif %}
+      {% if section.settings.heading != blank %}
+        <h1 class="pp-contact__heading">{{ section.settings.heading }}</h1>
+      {% endif %}
+      {% if section.settings.intro != blank %}
+        <p class="pp-contact__intro">{{ section.settings.intro }}</p>
+      {% endif %}
+    </header>
+
+    <div class="pp-contact__grid">
+      <div class="pp-contact__meta">
+        {% if section.settings.email != blank %}
+          <div class="pp-contact__meta-row">
+            <p class="pp-eyebrow">Email</p>
+            <a href="mailto:{{ section.settings.email }}" class="pp-contact__link">{{ section.settings.email }}</a>
+          </div>
+        {% endif %}
+        {% if section.settings.hours != blank %}
+          <div class="pp-contact__meta-row">
+            <p class="pp-eyebrow">Hours</p>
+            <p>{{ section.settings.hours }}</p>
+          </div>
+        {% endif %}
+        {% if section.settings.address != blank %}
+          <div class="pp-contact__meta-row">
+            <p class="pp-eyebrow">Address</p>
+            <p>{{ section.settings.address }}</p>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="pp-contact__form-wrap">
+        {%- form 'contact', id: 'ContactForm', class: 'pp-contact__form', novalidate: 'novalidate' -%}
+
+          {%- if form.posted_successfully? -%}
+            <p class="pp-contact__success" role="status">Got it. We read every message and reply within one working day.</p>
+          {%- endif -%}
+
+          {%- if form.errors -%}
+            <div class="pp-contact__errors" role="alert">
+              <p>There was a problem with your submission.</p>
+              <ul>
+                {%- for field in form.errors -%}
+                  <li>{{ form.errors.messages[field] }}</li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+
+          <div class="pp-contact__row">
+            <label class="pp-contact__label">
+              <span>Name</span>
+              <input type="text" name="contact[name]" required class="pp-contact__input" autocomplete="name">
+            </label>
+            <label class="pp-contact__label">
+              <span>Email</span>
+              <input type="email" name="contact[email]" required class="pp-contact__input" autocomplete="email">
+            </label>
+          </div>
+
+          <label class="pp-contact__label">
+            <span>Message</span>
+            <textarea name="contact[body]" rows="5" required class="pp-contact__input pp-contact__textarea"></textarea>
+          </label>
+
+          <div class="pp-contact__submit">
+            {% render 'pp-button', label: 'Send', type: 'submit', variant: 'primary', size: 'lg' %}
+          </div>
+
+        {%- endform -%}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .pp-contact__header { display: flex; flex-direction: column; gap: var(--pp-s-3); margin-bottom: var(--pp-s-7); max-width: 640px; }
+  .pp-contact__heading { font-family: var(--pp-font-heading); font-weight: var(--pp-fw-semibold); font-size: var(--pp-fs-h1); line-height: 1.08; letter-spacing: -0.025em; margin: 0; color: var(--pp-ink); max-width: 18ch; }
+  .pp-contact__intro { font-size: var(--pp-fs-lede); color: var(--pp-mute); line-height: 1.55; margin: 0; max-width: 54ch; }
+
+  .pp-contact__grid { display: grid; grid-template-columns: 1fr; gap: var(--pp-s-7); }
+  @media (min-width: 750px) { .pp-contact__grid { grid-template-columns: 280px 1fr; gap: var(--pp-s-8); } }
+
+  .pp-contact__meta { display: flex; flex-direction: column; gap: var(--pp-s-5); }
+  .pp-contact__meta-row { display: flex; flex-direction: column; gap: var(--pp-s-1); }
+  .pp-contact__link { color: var(--pp-ink); text-decoration: underline; text-decoration-color: var(--pp-accent); text-underline-offset: 0.2em; }
+
+  .pp-contact__form { display: flex; flex-direction: column; gap: var(--pp-s-4); }
+  .pp-contact__row { display: grid; grid-template-columns: 1fr; gap: var(--pp-s-4); }
+  @media (min-width: 750px) { .pp-contact__row { grid-template-columns: 1fr 1fr; } }
+  .pp-contact__label { display: flex; flex-direction: column; gap: var(--pp-s-2); font-size: var(--pp-fs-small); color: var(--pp-ink); font-weight: var(--pp-fw-medium); }
+  .pp-contact__input {
+    font-family: var(--pp-font);
+    font-size: var(--pp-fs-body);
+    padding: var(--pp-s-3) var(--pp-s-4);
+    border: var(--pp-border-ink);
+    background: var(--pp-bg);
+    color: var(--pp-ink);
+    border-radius: var(--pp-radius-0);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .pp-contact__input:focus { outline: 2px solid var(--pp-accent); outline-offset: 2px; }
+  .pp-contact__textarea { min-height: 140px; resize: vertical; line-height: var(--pp-lh-body); }
+  .pp-contact__submit { margin-top: var(--pp-s-2); }
+
+  .pp-contact__success {
+    padding: var(--pp-s-4);
+    background: var(--pp-accent-soft);
+    color: var(--pp-accent-ink);
+    border-left: 2px solid var(--pp-accent);
+    margin-bottom: var(--pp-s-4);
+  }
+  .pp-contact__errors {
+    padding: var(--pp-s-4);
+    border: 1px solid var(--pp-ink);
+    color: var(--pp-ink);
+    margin-bottom: var(--pp-s-4);
+  }
+  .pp-contact__errors ul { list-style: disc; padding-left: var(--pp-s-5); margin-top: var(--pp-s-2); }
+</style>
+
+{% schema %}
+{
+  "name": "PP Contact",
+  "tag": "section",
+  "class": "pp-shopify-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "CONTACT"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Say hello."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Intro",
+      "default": "We are a small team. We read every message."
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Email",
+      "default": "hello@pillsandpowders.com"
+    },
+    {
+      "type": "text",
+      "id": "hours",
+      "label": "Hours",
+      "default": "Mon-Fri, 9-5 UK time"
+    },
+    {
+      "type": "text",
+      "id": "address",
+      "label": "Address",
+      "default": "Norfolk, United Kingdom"
+    }
+  ],
+  "presets": [
+    {
+      "name": "PP Contact"
+    }
+  ]
+}
+{% endschema %}

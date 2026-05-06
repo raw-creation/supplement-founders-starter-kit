@@ -1,0 +1,223 @@
+{
+  "sections": {
+    "intro": {
+      "type": "pp-rich-text",
+      "blocks": {
+        "h": {
+          "type": "heading",
+          "settings": {
+            "text": "How it works",
+            "level": "h1",
+            "size": "lg"
+          }
+        },
+        "p": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Three steps. No middleman. No influencers. Just pills and powders, made in our Norfolk workshop, shipped direct.</p>",
+            "size": "lg"
+          }
+        }
+      },
+      "block_order": [
+        "h",
+        "p"
+      ],
+      "settings": {
+        "eyebrow": "OUR PROCESS",
+        "container": "narrow"
+      }
+    },
+    "how_it_works": {
+      "type": "pp-how-it-works",
+      "blocks": {
+        "vote": {
+          "type": "step",
+          "settings": {
+            "title": "Vote.",
+            "body": "Open the vote each week. Pick a product. Tell us anything we should know."
+          }
+        },
+        "produce": {
+          "type": "step",
+          "settings": {
+            "title": "We produce.",
+            "body": "The winning product goes into production. One batch, one formulation, certified UK facility."
+          }
+        },
+        "ship": {
+          "type": "step",
+          "settings": {
+            "title": "We ship.",
+            "body": "Straight from our Norfolk workshop to your door. No retail stops. No warehouses in between."
+          }
+        }
+      },
+      "block_order": [
+        "vote",
+        "produce",
+        "ship"
+      ],
+      "settings": {
+        "eyebrow": "THE CYCLE",
+        "heading": "Vote. Produce. Ship."
+      }
+    },
+    "stat_row": {
+      "type": "pp-stat-row",
+      "blocks": {
+        "s1": {
+          "type": "stat",
+          "settings": {
+            "value": "Weekly",
+            "label": "Vote opens every week"
+          }
+        },
+        "s2": {
+          "type": "stat",
+          "settings": {
+            "value": "Norfolk",
+            "label": "UK workshop"
+          }
+        },
+        "s3": {
+          "type": "stat",
+          "settings": {
+            "value": "Certified",
+            "label": "Manufacturing facility"
+          }
+        },
+        "s4": {
+          "type": "stat",
+          "settings": {
+            "value": "1-3 days",
+            "label": "UK delivery"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ]
+    },
+    "pair": {
+      "type": "pp-feature-pair",
+      "settings": {
+        "eyebrow": "WHY WE DO IT THIS WAY",
+        "heading": "We cut out everything between you and the bottle.",
+        "a_eyebrow": "TRADITIONAL SUPPLEMENTS",
+        "a_body": "Pass through manufacturer, brand, marketing, distribution, and retail. Each step adds cost and noise.",
+        "b_eyebrow": "PILLSANDPOWDERS",
+        "b_body": "We are the manufacturer. You are the customer. Nothing in between."
+      }
+    },
+    "why": {
+      "type": "pp-rich-text",
+      "blocks": {
+        "h": {
+          "type": "heading",
+          "settings": {
+            "text": "Why we do it this way",
+            "level": "h2",
+            "size": "md"
+          }
+        },
+        "p1": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Traditional supplements pass through manufacturer, brand, distribution, and retail before they reach you. Each stop adds cost. Each stop adds noise.</p>"
+          }
+        },
+        "p2": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>We are the manufacturer. Same facility. Same certifications. Same formulations we produce for some of the biggest names in the UK. Shipped directly from us to you.</p>"
+          }
+        },
+        "stmt": {
+          "type": "statement",
+          "settings": {
+            "text": "No influencers. No BS."
+          }
+        },
+        "cta": {
+          "type": "button",
+          "settings": {
+            "label": "Vote this week",
+            "link": "shopify://pages/vote",
+            "variant": "primary"
+          }
+        }
+      },
+      "block_order": [
+        "h",
+        "p1",
+        "p2",
+        "stmt",
+        "cta"
+      ],
+      "settings": {
+        "container": "text"
+      }
+    },
+    "factory": {
+      "type": "pp-factory-strip",
+      "blocks": {
+        "i1": {
+          "type": "image",
+          "settings": {
+            "caption": "Capsules in trays",
+            "placeholder": "pp-placeholder-factory-1.svg",
+            "video_url": "https://cdn.shopify.com/videos/c/vp/af1bdb465fa143319e8005e82ef00865/af1bdb465fa143319e8005e82ef00865.HD-1080p-4.8Mbps-82369573.mp4"
+          }
+        },
+        "i2": {
+          "type": "image",
+          "settings": {
+            "caption": "Powder in stainless",
+            "placeholder": "pp-placeholder-factory-2.svg",
+            "video_url": "https://cdn.shopify.com/videos/c/vp/83078a5a9c794fc6b2f453c83f3f1974/83078a5a9c794fc6b2f453c83f3f1974.HD-1080p-4.8Mbps-82369579.mp4"
+          }
+        },
+        "i3": {
+          "type": "image",
+          "settings": {
+            "caption": "Labelling line",
+            "placeholder": "pp-placeholder-factory-3.svg",
+            "video_url": "https://cdn.shopify.com/videos/c/vp/a451da54839b4c5d9fad67a9a958bb8f/a451da54839b4c5d9fad67a9a958bb8f.HD-1080p-3.3Mbps-82369584.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3"
+      ],
+      "settings": {
+        "heading": "The workshop.",
+        "cta_label": "About us",
+        "cta_link": "shopify://pages/about"
+      }
+    },
+    "tagline": {
+      "type": "pp-tagline-triplet",
+      "settings": {
+        "align": "center",
+        "size": "md",
+        "video_url": "https://cdn.shopify.com/videos/c/vp/89b19da2d04943e8914421698239e918/89b19da2d04943e8914421698239e918.HD-1080p-3.3Mbps-82369581.mp4",
+        "overlay_opacity": 50
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "how_it_works",
+    "stat_row",
+    "pair",
+    "why",
+    "factory",
+    "tagline"
+  ]
+}

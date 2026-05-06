@@ -1,0 +1,36 @@
+{
+  "sections": {
+    "pp-empty": {
+      "type": "pp-cart-empty",
+      "settings": {
+        "eyebrow": "Your cart",
+        "heading": "Nothing in the bag yet.",
+        "body": "Start with today's batch, or vote on what we should produce next.",
+        "cta_primary_label": "Shop today's batch",
+        "cta_primary_link": "shopify://collections/all",
+        "cta_secondary_label": "Vote on the next one",
+        "cta_secondary_link": "shopify://pages/vote"
+      }
+    },
+    "cart-items": {
+      "type": "main-cart-items",
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "cart-footer": {
+      "type": "main-cart-footer",
+      "blocks": {
+        "subtotal": { "type": "subtotal" },
+        "buttons":  { "type": "buttons" }
+      },
+      "block_order": ["subtotal", "buttons"]
+    }
+  },
+  "order": [
+    "pp-empty",
+    "cart-items",
+    "cart-footer"
+  ]
+}

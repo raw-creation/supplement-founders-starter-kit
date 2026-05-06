@@ -1,0 +1,154 @@
+{
+  "sections": {
+    "intro": {
+      "type": "pp-rich-text",
+      "blocks": {
+        "h": {
+          "type": "heading",
+          "settings": {
+            "text": "Vote on what we make next.",
+            "level": "h1",
+            "size": "lg"
+          }
+        },
+        "p": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<p>Voting closes every Friday. The winning product goes into production the following week. We announce the result in our newsletter.</p>",
+            "size": "lg"
+          }
+        }
+      },
+      "block_order": [
+        "h",
+        "p"
+      ],
+      "settings": {
+        "eyebrow": "VOTE",
+        "container": "narrow"
+      }
+    },
+    "vote": {
+      "type": "pp-custom-embed",
+      "blocks": {
+        "c1": {
+          "type": "choice",
+          "settings": {
+            "label": "Vitamin D3 + K2"
+          }
+        },
+        "c2": {
+          "type": "choice",
+          "settings": {
+            "label": "Zinc + Copper"
+          }
+        },
+        "c3": {
+          "type": "choice",
+          "settings": {
+            "label": "Ashwagandha"
+          }
+        },
+        "c4": {
+          "type": "choice",
+          "settings": {
+            "label": "Omega 3 (algae)"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "eyebrow": "THIS WEEK",
+        "heading": "What should we make next?",
+        "helper": "Pick the supplement you want us to produce. Submit your vote. The winner goes into production the following week.",
+        "show_freetext": true,
+        "submit_label": "Submit vote",
+        "footnote": "We read every vote and every suggestion. Results are shared the Saturday after voting closes."
+      }
+    },
+    "how": {
+      "type": "pp-how-it-works",
+      "blocks": {
+        "vote": {
+          "type": "step",
+          "settings": {
+            "title": "Vote.",
+            "body": "You pick. Top choice wins."
+          }
+        },
+        "produce": {
+          "type": "step",
+          "settings": {
+            "title": "We produce.",
+            "body": "Batch goes into our Norfolk line."
+          }
+        },
+        "ship": {
+          "type": "step",
+          "settings": {
+            "title": "We ship.",
+            "body": "Straight to your door the week after."
+          }
+        }
+      },
+      "block_order": [
+        "vote",
+        "produce",
+        "ship"
+      ],
+      "settings": {
+        "eyebrow": "WHAT HAPPENS NEXT",
+        "heading": "Three steps."
+      }
+    },
+    "proof": {
+      "type": "pp-proof-strip",
+      "blocks": {
+        "p1": {
+          "type": "proof",
+          "settings": {
+            "text": "Made in certified UK facility"
+          }
+        },
+        "p2": {
+          "type": "proof",
+          "settings": {
+            "text": "14+ years manufacturing"
+          }
+        },
+        "p3": {
+          "type": "proof",
+          "settings": {
+            "text": "No middleman. No influencers. No BS."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3"
+      ]
+    },
+    "tagline": {
+      "type": "pp-tagline-triplet",
+      "settings": {
+        "align": "center",
+        "size": "md",
+        "video_url": "https://cdn.shopify.com/videos/c/vp/89b19da2d04943e8914421698239e918/89b19da2d04943e8914421698239e918.HD-1080p-3.3Mbps-82369581.mp4",
+        "overlay_opacity": 50
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "vote",
+    "how",
+    "proof",
+    "tagline"
+  ]
+}

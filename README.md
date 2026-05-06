@@ -87,8 +87,9 @@ starter-kit/
 
 ## Help and support
 
-- For Starter Kit questions: `manual.supplementfounders.com` (full written guide).
-- For brand or strategy advice: `supplementfounders.com` (community + agency option if you'd rather we do this for you).
+- The full written manual is distributed as a lead-magnet PDF behind the email opt-in at `supplementfounders.com`.
+- Community: `skool.com/supplement-founders` (free) and `t.me/+82YNC0l4Sjs1YWVk` (Telegram).
+- For brand, strategy, or done-for-you build advice: `supplementfounders.com`.
 
 ---
 
